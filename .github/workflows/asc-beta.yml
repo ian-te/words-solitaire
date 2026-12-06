@@ -1,0 +1,56 @@
+# Opens a TestFlight build to anyone with a link, through the App Store Connect API
+# (tools/ci/asc_beta.py): makes the external group with a public link if it is not
+# there, adds the build and sends it to Beta App Review. build.yml calls it after
+# every TestFlight upload; it can also be run by hand from the Actions tab.
+# Needs the secrets ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (as for TestFlight).
+# Optional secrets with the test information Apple asks for before the first review:
+# BETA_FEEDBACK_EMAIL, BETA_CONTACT_FIRST_NAME, BETA_CONTACT_LAST_NAME,
+# BETA_CONTACT_EMAIL, BETA_CONTACT_PHONE (or fill TestFlight > Test Information once).
+name: testflight public link
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Build number (empty: the newest build)"
+        type: string
+        default: ""
+      group:
+        description: "Tester group"
+        type: string
+        default: "Public testers"
+  workflow_call:
+    inputs:
+      build:
+        type: string
+        default: ""
+      group:
+        type: string
+        default: "Public testers"
+
+jobs:
+  public-link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BETA_FEEDBACK_EMAIL: ${{ secrets.BETA_FEEDBACK_EMAIL }}
+      BETA_CONTACT_FIRST_NAME: ${{ secrets.BETA_CONTACT_FIRST_NAME }}
+      BETA_CONTACT_LAST_NAME: ${{ secrets.BETA_CONTACT_LAST_NAME }}
+      BETA_CONTACT_EMAIL: ${{ secrets.BETA_CONTACT_EMAIL }}
+      BETA_CONTACT_PHONE: ${{ secrets.BETA_CONTACT_PHONE }}
+      BETA_DESCRIPTION: "A word-sorting solitaire: put the category cards into the slots and collect their words. Russian, English and Dutch."
+      BUILD: ${{ inputs.build }}
+      GROUP: ${{ inputs.group }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip without App Store Connect secrets
+        if: env.ASC_KEY_ID == '' || env.ASC_ISSUER_ID == '' || env.ASC_KEY_P8 == ''
+        run: echo "::notice::ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8 not set, skipping"
+      - name: Add the build to the public group
+        if: env.ASC_KEY_ID != '' && env.ASC_ISSUER_ID != '' && env.ASC_KEY_P8 != ''
+        run: |
+          python3 -m pip install --quiet pyjwt cryptography
+          python3 tools/ci/asc_beta.py

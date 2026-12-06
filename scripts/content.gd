@@ -103,13 +103,17 @@ static func _make(n: int, wl: String, cl: String, use_emoji: bool, rng: RandomNu
 			continue
 		if c.has("lang") and wordplay >= 2:
 			continue
+		# a category's name must not also be a word on the table (and the reverse)
+		var cname = String(c.name[c.lang if c.has("lang") else cl]).to_lower()
+		if used.has(cname):
+			continue
 		var items = c.items.duplicate()
 		_shuffle(items, rng)
 		var k = clamp(p.words + rng.randi_range(-1, 1), 3, items.size())
 		var picked = []
 		for it in items:
 			var key = String(it.w[wl]).to_lower()
-			if used.has(key):
+			if used.has(key) or key == cname:
 				continue
 			picked.append(it)
 			if picked.size() >= k:
@@ -118,6 +122,7 @@ static func _make(n: int, wl: String, cl: String, use_emoji: bool, rng: RandomNu
 			continue
 		for it in picked:
 			used[String(it.w[wl]).to_lower()] = true
+		used[cname] = true
 		if c.has("lang"):
 			wordplay += 1
 		chosen.append([c, picked])

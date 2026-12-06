@@ -49,6 +49,12 @@ Without a set of secrets its job says so and is skipped (the APK gets a throwawa
   version, or push a tag. The app `xyz.iante.wordpatience` must exist in App Store Connect
   first. The job revokes the development certificates the API key made, which is shared
   with other apps on the same Apple account: do not run two iPhone builds at once.
+- **Public TestFlight link**: after each upload `asc-beta.yml` (`tools/ci/asc_beta.py`) adds the
+  build to the external group "Public testers" (made on the first run, public link on) and
+  sends it to Beta App Review; the link is printed in the run's summary. Apple wants test
+  information before the first review: set the optional secrets `BETA_FEEDBACK_EMAIL` and
+  `BETA_CONTACT_FIRST_NAME` / `_LAST_NAME` / `_EMAIL` / `_PHONE`, or fill in TestFlight >
+  Test Information on the website once.
 - **Web address**: `word-patience.<subdomain>.workers.dev`; for a custom domain see
   `deploy/cloudflare/wrangler.jsonc`.
 

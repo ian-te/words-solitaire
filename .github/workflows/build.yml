@@ -352,3 +352,13 @@ jobs:
       version: ${{ inputs.release != '' && inputs.release || github.ref_name }}
       build: ${{ format('{0}', github.run_number) }}
     secrets: inherit
+
+  # After every TestFlight upload: the build goes to the external group with the
+  # public link (made on the first run) and to Beta App Review.
+  testflight-public-link:
+    needs: ios-testflight
+    if: needs.ios-testflight.result == 'success'
+    uses: ./.github/workflows/asc-beta.yml
+    with:
+      build: ${{ format('{0}', github.run_number) }}
+    secrets: inherit

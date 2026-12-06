@@ -4084,6 +4084,1712 @@
 ]
 },
 {
+"id": "a_sleep",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Сон",
+"en": "Sleep",
+"nl": "Slapen"
+},
+"items": [
+{
+"w": {
+"ru": "подушка",
+"en": "pillow",
+"nl": "kussen"
+}
+},
+{
+"w": {
+"ru": "одеяло",
+"en": "blanket",
+"nl": "deken"
+}
+},
+{
+"w": {
+"ru": "пижама",
+"en": "pyjamas",
+"nl": "pyjama"
+}
+},
+{
+"w": {
+"ru": "колыбельная",
+"en": "lullaby",
+"nl": "slaapliedje"
+}
+},
+{
+"w": {
+"ru": "будильник",
+"en": "alarm clock",
+"nl": "wekker"
+},
+"e": "23f0"
+},
+{
+"w": {
+"ru": "матрас",
+"en": "mattress",
+"nl": "matras"
+}
+},
+{
+"w": {
+"ru": "сновидение",
+"en": "dream",
+"nl": "droom"
+}
+}
+]
+},
+{
+"id": "a_beach",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Пляж",
+"en": "Beach",
+"nl": "Strand"
+},
+"items": [
+{
+"w": {
+"ru": "песок",
+"en": "sand",
+"nl": "zand"
+}
+},
+{
+"w": {
+"ru": "волна",
+"en": "wave",
+"nl": "branding"
+},
+"e": "1f30a"
+},
+{
+"w": {
+"ru": "зонтик",
+"en": "parasol",
+"nl": "parasol"
+},
+"e": "26f1"
+},
+{
+"w": {
+"ru": "ракушка",
+"en": "seashell",
+"nl": "schelp"
+},
+"e": "1f41a"
+},
+{
+"w": {
+"ru": "шезлонг",
+"en": "deckchair",
+"nl": "strandstoel"
+}
+},
+{
+"w": {
+"ru": "полотенце",
+"en": "towel",
+"nl": "handdoek"
+}
+},
+{
+"w": {
+"ru": "купальник",
+"en": "swimsuit",
+"nl": "badpak"
+},
+"e": "1fa71"
+}
+]
+},
+{
+"id": "a_wedding",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Свадьба",
+"en": "Wedding",
+"nl": "Bruiloft"
+},
+"items": [
+{
+"w": {
+"ru": "невеста",
+"en": "bride",
+"nl": "bruid"
+}
+},
+{
+"w": {
+"ru": "жених",
+"en": "groom",
+"nl": "bruidegom"
+}
+},
+{
+"w": {
+"ru": "кольцо",
+"en": "ring",
+"nl": "ring"
+},
+"e": "1f48d"
+},
+{
+"w": {
+"ru": "букет",
+"en": "bouquet",
+"nl": "boeket"
+},
+"e": "1f490"
+},
+{
+"w": {
+"ru": "фата",
+"en": "veil",
+"nl": "sluier"
+}
+},
+{
+"w": {
+"ru": "тост",
+"en": "toast",
+"nl": "toost"
+}
+},
+{
+"w": {
+"ru": "свидетель",
+"en": "best man",
+"nl": "getuige"
+}
+}
+]
+},
+{
+"id": "a_circus",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Цирк",
+"en": "Circus",
+"nl": "Circus"
+},
+"items": [
+{
+"w": {
+"ru": "клоун",
+"en": "clown",
+"nl": "clown"
+},
+"e": "1f921"
+},
+{
+"w": {
+"ru": "жонглёр",
+"en": "juggler",
+"nl": "jongleur"
+}
+},
+{
+"w": {
+"ru": "акробат",
+"en": "acrobat",
+"nl": "acrobaat"
+}
+},
+{
+"w": {
+"ru": "шатёр",
+"en": "big top",
+"nl": "circustent"
+},
+"e": "1f3aa"
+},
+{
+"w": {
+"ru": "фокусник",
+"en": "magician",
+"nl": "goochelaar"
+}
+},
+{
+"w": {
+"ru": "манеж",
+"en": "arena",
+"nl": "piste"
+}
+},
+{
+"w": {
+"ru": "дрессировщик",
+"en": "tamer",
+"nl": "temmer"
+}
+}
+]
+},
+{
+"id": "a_camping",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Поход",
+"en": "Camping",
+"nl": "Kamperen"
+},
+"items": [
+{
+"w": {
+"ru": "палатка",
+"en": "tent",
+"nl": "tent"
+},
+"e": "26fa"
+},
+{
+"w": {
+"ru": "костёр",
+"en": "campfire",
+"nl": "kampvuur"
+},
+"e": "1f525"
+},
+{
+"w": {
+"ru": "спальник",
+"en": "sleeping bag",
+"nl": "slaapzak"
+}
+},
+{
+"w": {
+"ru": "компас",
+"en": "compass",
+"nl": "kompas"
+},
+"e": "1f9ed"
+},
+{
+"w": {
+"ru": "фонарик",
+"en": "torch",
+"nl": "zaklamp"
+},
+"e": "1f526"
+},
+{
+"w": {
+"ru": "термос",
+"en": "flask",
+"nl": "thermosfles"
+}
+},
+{
+"w": {
+"ru": "карта",
+"en": "map",
+"nl": "landkaart"
+},
+"e": "1f5fa"
+}
+]
+},
+{
+"id": "a_medicine",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Медицина",
+"en": "Medicine",
+"nl": "Geneeskunde"
+},
+"items": [
+{
+"w": {
+"ru": "шприц",
+"en": "syringe",
+"nl": "spuit"
+},
+"e": "1f489"
+},
+{
+"w": {
+"ru": "таблетка",
+"en": "pill",
+"nl": "pil"
+},
+"e": "1f48a"
+},
+{
+"w": {
+"ru": "бинт",
+"en": "bandage",
+"nl": "verband"
+}
+},
+{
+"w": {
+"ru": "термометр",
+"en": "thermometer",
+"nl": "thermometer"
+},
+"e": "1f321"
+},
+{
+"w": {
+"ru": "рецепт",
+"en": "prescription",
+"nl": "recept"
+}
+},
+{
+"w": {
+"ru": "скальпель",
+"en": "scalpel",
+"nl": "scalpel"
+}
+},
+{
+"w": {
+"ru": "пластырь",
+"en": "plaster",
+"nl": "pleister"
+},
+"e": "1fa79"
+}
+]
+},
+{
+"id": "a_airport",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Аэропорт",
+"en": "Airport",
+"nl": "Luchthaven"
+},
+"items": [
+{
+"w": {
+"ru": "багаж",
+"en": "luggage",
+"nl": "bagage"
+},
+"e": "1f9f3"
+},
+{
+"w": {
+"ru": "паспорт",
+"en": "passport",
+"nl": "paspoort"
+}
+},
+{
+"w": {
+"ru": "таможня",
+"en": "customs",
+"nl": "douane"
+}
+},
+{
+"w": {
+"ru": "рейс",
+"en": "flight",
+"nl": "vlucht"
+}
+},
+{
+"w": {
+"ru": "посадка",
+"en": "boarding",
+"nl": "instappen"
+}
+},
+{
+"w": {
+"ru": "терминал",
+"en": "terminal",
+"nl": "terminal"
+}
+},
+{
+"w": {
+"ru": "билет",
+"en": "ticket",
+"nl": "ticket"
+},
+"e": "1f3ab"
+}
+]
+},
+{
+"id": "a_winter",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Зима",
+"en": "Winter",
+"nl": "Winter"
+},
+"items": [
+{
+"w": {
+"ru": "снеговик",
+"en": "snowman",
+"nl": "sneeuwpop"
+},
+"e": "26c4"
+},
+{
+"w": {
+"ru": "санки",
+"en": "sledge",
+"nl": "slee"
+},
+"e": "1f6f7"
+},
+{
+"w": {
+"ru": "коньки",
+"en": "skates",
+"nl": "schaatsen"
+},
+"e": "26f8"
+},
+{
+"w": {
+"ru": "сугроб",
+"en": "snowdrift",
+"nl": "sneeuwhoop"
+}
+},
+{
+"w": {
+"ru": "варежки",
+"en": "mittens",
+"nl": "wanten"
+}
+},
+{
+"w": {
+"ru": "мороз",
+"en": "frost",
+"nl": "vorst"
+}
+},
+{
+"w": {
+"ru": "сосулька",
+"en": "icicle",
+"nl": "ijspegel"
+}
+}
+]
+},
+{
+"id": "a_pirates",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Пираты",
+"en": "Pirates",
+"nl": "Piraten"
+},
+"items": [
+{
+"w": {
+"ru": "сокровище",
+"en": "treasure",
+"nl": "schat"
+}
+},
+{
+"w": {
+"ru": "якорь",
+"en": "anchor",
+"nl": "anker"
+},
+"e": "2693"
+},
+{
+"w": {
+"ru": "сабля",
+"en": "cutlass",
+"nl": "sabel"
+}
+},
+{
+"w": {
+"ru": "ром",
+"en": "rum",
+"nl": "rum"
+}
+},
+{
+"w": {
+"ru": "череп",
+"en": "skull",
+"nl": "schedel"
+},
+"e": "1f480"
+},
+{
+"w": {
+"ru": "повязка",
+"en": "eyepatch",
+"nl": "ooglapje"
+}
+},
+{
+"w": {
+"ru": "флаг",
+"en": "flag",
+"nl": "vlag"
+},
+"e": "1f3f4"
+},
+{
+"w": {
+"ru": "сундук",
+"en": "chest",
+"nl": "kist"
+}
+}
+]
+},
+{
+"id": "a_detective",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Детектив",
+"en": "Detective",
+"nl": "Detective"
+},
+"items": [
+{
+"w": {
+"ru": "улика",
+"en": "clue",
+"nl": "aanwijzing"
+}
+},
+{
+"w": {
+"ru": "алиби",
+"en": "alibi",
+"nl": "alibi"
+}
+},
+{
+"w": {
+"ru": "лупа",
+"en": "magnifier",
+"nl": "vergrootglas"
+},
+"e": "1f50d"
+},
+{
+"w": {
+"ru": "подозреваемый",
+"en": "suspect",
+"nl": "verdachte"
+}
+},
+{
+"w": {
+"ru": "отпечаток",
+"en": "fingerprint",
+"nl": "vingerafdruk"
+}
+},
+{
+"w": {
+"ru": "мотив",
+"en": "motive",
+"nl": "motief"
+}
+},
+{
+"w": {
+"ru": "допрос",
+"en": "interrogation",
+"nl": "verhoor"
+}
+}
+]
+},
+{
+"id": "a_theatre",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Театр",
+"en": "Theatre",
+"nl": "Theater"
+},
+"items": [
+{
+"w": {
+"ru": "сцена",
+"en": "stage",
+"nl": "podium"
+}
+},
+{
+"w": {
+"ru": "занавес",
+"en": "curtain",
+"nl": "doek"
+}
+},
+{
+"w": {
+"ru": "антракт",
+"en": "interval",
+"nl": "pauze"
+}
+},
+{
+"w": {
+"ru": "суфлёр",
+"en": "prompter",
+"nl": "souffleur"
+}
+},
+{
+"w": {
+"ru": "декорации",
+"en": "scenery",
+"nl": "decor"
+}
+},
+{
+"w": {
+"ru": "аплодисменты",
+"en": "applause",
+"nl": "applaus"
+},
+"e": "1f44f"
+},
+{
+"w": {
+"ru": "премьера",
+"en": "premiere",
+"nl": "première"
+}
+},
+{
+"w": {
+"ru": "маска",
+"en": "mask",
+"nl": "masker"
+},
+"e": "1f3ad"
+}
+]
+},
+{
+"id": "a_bakery",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Пекарня",
+"en": "Bakery",
+"nl": "Bakkerij"
+},
+"items": [
+{
+"w": {
+"ru": "хлеб",
+"en": "bread",
+"nl": "brood"
+},
+"e": "1f35e"
+},
+{
+"w": {
+"ru": "багет",
+"en": "baguette",
+"nl": "stokbrood"
+},
+"e": "1f956"
+},
+{
+"w": {
+"ru": "круассан",
+"en": "croissant",
+"nl": "croissant"
+},
+"e": "1f950"
+},
+{
+"w": {
+"ru": "мука",
+"en": "flour",
+"nl": "meel"
+}
+},
+{
+"w": {
+"ru": "дрожжи",
+"en": "yeast",
+"nl": "gist"
+}
+},
+{
+"w": {
+"ru": "тесто",
+"en": "dough",
+"nl": "deeg"
+}
+},
+{
+"w": {
+"ru": "крендель",
+"en": "pretzel",
+"nl": "krakeling"
+},
+"e": "1f968"
+},
+{
+"w": {
+"ru": "бублик",
+"en": "bagel",
+"nl": "bagel"
+},
+"e": "1f96f"
+}
+]
+},
+{
+"id": "a_birthday",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "День рождения",
+"en": "Birthday",
+"nl": "Verjaardag"
+},
+"items": [
+{
+"w": {
+"ru": "подарок",
+"en": "present",
+"nl": "cadeau"
+},
+"e": "1f381"
+},
+{
+"w": {
+"ru": "свечи",
+"en": "candles",
+"nl": "kaarsjes"
+},
+"e": "1f56f"
+},
+{
+"w": {
+"ru": "шарик",
+"en": "balloon",
+"nl": "ballon"
+},
+"e": "1f388"
+},
+{
+"w": {
+"ru": "открытка",
+"en": "card",
+"nl": "wenskaart"
+}
+},
+{
+"w": {
+"ru": "гости",
+"en": "guests",
+"nl": "gasten"
+}
+},
+{
+"w": {
+"ru": "хлопушка",
+"en": "party popper",
+"nl": "confettikanon"
+},
+"e": "1f389"
+},
+{
+"w": {
+"ru": "сюрприз",
+"en": "surprise",
+"nl": "verrassing"
+}
+}
+]
+},
+{
+"id": "a_garden",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Сад",
+"en": "Garden",
+"nl": "Tuin"
+},
+"items": [
+{
+"w": {
+"ru": "лейка",
+"en": "watering can",
+"nl": "gieter"
+}
+},
+{
+"w": {
+"ru": "грабли",
+"en": "rake",
+"nl": "hark"
+}
+},
+{
+"w": {
+"ru": "лопата",
+"en": "spade",
+"nl": "schop"
+}
+},
+{
+"w": {
+"ru": "грядка",
+"en": "flower bed",
+"nl": "perk"
+}
+},
+{
+"w": {
+"ru": "теплица",
+"en": "greenhouse",
+"nl": "kas"
+}
+},
+{
+"w": {
+"ru": "семена",
+"en": "seeds",
+"nl": "zaden"
+}
+},
+{
+"w": {
+"ru": "шланг",
+"en": "hose",
+"nl": "tuinslang"
+}
+},
+{
+"w": {
+"ru": "газон",
+"en": "lawn",
+"nl": "gazon"
+}
+}
+]
+},
+{
+"id": "a_hygiene",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Гигиена",
+"en": "Hygiene",
+"nl": "Hygiëne"
+},
+"items": [
+{
+"w": {
+"ru": "мыло",
+"en": "soap",
+"nl": "zeep"
+},
+"e": "1f9fc"
+},
+{
+"w": {
+"ru": "шампунь",
+"en": "shampoo",
+"nl": "shampoo"
+}
+},
+{
+"w": {
+"ru": "зубная щётка",
+"en": "toothbrush",
+"nl": "tandenborstel"
+},
+"e": "1faa5"
+},
+{
+"w": {
+"ru": "расчёска",
+"en": "comb",
+"nl": "kam"
+}
+},
+{
+"w": {
+"ru": "бритва",
+"en": "razor",
+"nl": "scheermes"
+},
+"e": "1fa92"
+},
+{
+"w": {
+"ru": "губка",
+"en": "sponge",
+"nl": "spons"
+},
+"e": "1f9fd"
+},
+{
+"w": {
+"ru": "душ",
+"en": "shower",
+"nl": "douche"
+},
+"e": "1f6bf"
+}
+]
+},
+{
+"id": "a_post",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Почта",
+"en": "Post",
+"nl": "Post"
+},
+"items": [
+{
+"w": {
+"ru": "конверт",
+"en": "envelope",
+"nl": "envelop"
+},
+"e": "2709"
+},
+{
+"w": {
+"ru": "марка",
+"en": "stamp",
+"nl": "postzegel"
+}
+},
+{
+"w": {
+"ru": "посылка",
+"en": "parcel",
+"nl": "pakket"
+},
+"e": "1f4e6"
+},
+{
+"w": {
+"ru": "почтальон",
+"en": "postman",
+"nl": "postbode"
+}
+},
+{
+"w": {
+"ru": "адрес",
+"en": "address",
+"nl": "adres"
+}
+},
+{
+"w": {
+"ru": "индекс",
+"en": "postcode",
+"nl": "postcode"
+}
+},
+{
+"w": {
+"ru": "телеграмма",
+"en": "telegram",
+"nl": "telegram"
+}
+}
+]
+},
+{
+"id": "a_bank",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Банк",
+"en": "Banking",
+"nl": "Bankzaken"
+},
+"items": [
+{
+"w": {
+"ru": "кредит",
+"en": "loan",
+"nl": "lening"
+}
+},
+{
+"w": {
+"ru": "вклад",
+"en": "deposit",
+"nl": "storting"
+}
+},
+{
+"w": {
+"ru": "процент",
+"en": "interest",
+"nl": "rente"
+}
+},
+{
+"w": {
+"ru": "сейф",
+"en": "safe",
+"nl": "kluis"
+}
+},
+{
+"w": {
+"ru": "банкомат",
+"en": "cash machine",
+"nl": "geldautomaat"
+},
+"e": "1f3e7"
+},
+{
+"w": {
+"ru": "счёт",
+"en": "account",
+"nl": "rekening"
+}
+},
+{
+"w": {
+"ru": "ипотека",
+"en": "mortgage",
+"nl": "hypotheek"
+}
+}
+]
+},
+{
+"id": "a_court",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Суд",
+"en": "Court",
+"nl": "Rechtbank"
+},
+"items": [
+{
+"w": {
+"ru": "приговор",
+"en": "verdict",
+"nl": "vonnis"
+}
+},
+{
+"w": {
+"ru": "адвокат",
+"en": "lawyer",
+"nl": "advocaat"
+}
+},
+{
+"w": {
+"ru": "прокурор",
+"en": "prosecutor",
+"nl": "aanklager"
+}
+},
+{
+"w": {
+"ru": "присяжные",
+"en": "jury",
+"nl": "jury"
+}
+},
+{
+"w": {
+"ru": "закон",
+"en": "law",
+"nl": "wet"
+}
+},
+{
+"w": {
+"ru": "иск",
+"en": "lawsuit",
+"nl": "rechtszaak"
+}
+},
+{
+"w": {
+"ru": "мантия",
+"en": "robe",
+"nl": "toga"
+}
+}
+]
+},
+{
+"id": "a_knights",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Рыцари",
+"en": "Knights",
+"nl": "Ridders"
+},
+"items": [
+{
+"w": {
+"ru": "меч",
+"en": "sword",
+"nl": "zwaard"
+},
+"e": "1f5e1"
+},
+{
+"w": {
+"ru": "щит",
+"en": "shield",
+"nl": "schild"
+},
+"e": "1f6e1"
+},
+{
+"w": {
+"ru": "доспехи",
+"en": "armour",
+"nl": "harnas"
+}
+},
+{
+"w": {
+"ru": "турнир",
+"en": "tournament",
+"nl": "toernooi"
+}
+},
+{
+"w": {
+"ru": "копьё",
+"en": "lance",
+"nl": "lans"
+}
+},
+{
+"w": {
+"ru": "шлем",
+"en": "helmet",
+"nl": "helm"
+}
+},
+{
+"w": {
+"ru": "герб",
+"en": "coat of arms",
+"nl": "wapenschild"
+}
+}
+]
+},
+{
+"id": "a_coffee",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Кофейня",
+"en": "Coffee shop",
+"nl": "Koffiebar"
+},
+"items": [
+{
+"w": {
+"ru": "эспрессо",
+"en": "espresso",
+"nl": "espresso"
+}
+},
+{
+"w": {
+"ru": "латте",
+"en": "latte",
+"nl": "latte"
+}
+},
+{
+"w": {
+"ru": "капучино",
+"en": "cappuccino",
+"nl": "cappuccino"
+}
+},
+{
+"w": {
+"ru": "бариста",
+"en": "barista",
+"nl": "barista"
+}
+},
+{
+"w": {
+"ru": "зёрна",
+"en": "beans",
+"nl": "bonen"
+}
+},
+{
+"w": {
+"ru": "сироп",
+"en": "syrup",
+"nl": "siroop"
+}
+},
+{
+"w": {
+"ru": "пенка",
+"en": "foam",
+"nl": "schuim"
+}
+},
+{
+"w": {
+"ru": "кофемолка",
+"en": "grinder",
+"nl": "koffiemolen"
+}
+}
+]
+},
+{
+"id": "a_casino",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Казино",
+"en": "Casino",
+"nl": "Casino"
+},
+"items": [
+{
+"w": {
+"ru": "рулетка",
+"en": "roulette",
+"nl": "roulette"
+}
+},
+{
+"w": {
+"ru": "фишка",
+"en": "chip",
+"nl": "fiche"
+}
+},
+{
+"w": {
+"ru": "крупье",
+"en": "croupier",
+"nl": "croupier"
+}
+},
+{
+"w": {
+"ru": "джекпот",
+"en": "jackpot",
+"nl": "jackpot"
+}
+},
+{
+"w": {
+"ru": "ставка",
+"en": "bet",
+"nl": "inzet"
+}
+},
+{
+"w": {
+"ru": "блеф",
+"en": "bluff",
+"nl": "bluf"
+}
+},
+{
+"w": {
+"ru": "кости",
+"en": "dice",
+"nl": "dobbelstenen"
+},
+"e": "1f3b2"
+}
+]
+},
+{
+"id": "a_library",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Библиотека",
+"en": "Library",
+"nl": "Bibliotheek"
+},
+"items": [
+{
+"w": {
+"ru": "книга",
+"en": "book",
+"nl": "boek"
+},
+"e": "1f4d6"
+},
+{
+"w": {
+"ru": "каталог",
+"en": "catalogue",
+"nl": "catalogus"
+}
+},
+{
+"w": {
+"ru": "читатель",
+"en": "reader",
+"nl": "lezer"
+}
+},
+{
+"w": {
+"ru": "тишина",
+"en": "quiet",
+"nl": "stilte"
+}
+},
+{
+"w": {
+"ru": "закладка",
+"en": "bookmark",
+"nl": "boekenlegger"
+},
+"e": "1f516"
+},
+{
+"w": {
+"ru": "абонемент",
+"en": "library card",
+"nl": "lenerspas"
+}
+},
+{
+"w": {
+"ru": "том",
+"en": "volume",
+"nl": "deel"
+}
+},
+{
+"w": {
+"ru": "рукопись",
+"en": "manuscript",
+"nl": "manuscript"
+}
+}
+]
+},
+{
+"id": "a_football",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Футбольный матч",
+"en": "Football match",
+"nl": "Voetbalwedstrijd"
+},
+"items": [
+{
+"w": {
+"ru": "гол",
+"en": "goal",
+"nl": "doelpunt"
+},
+"e": "1f945"
+},
+{
+"w": {
+"ru": "вратарь",
+"en": "goalkeeper",
+"nl": "keeper"
+}
+},
+{
+"w": {
+"ru": "пенальти",
+"en": "penalty",
+"nl": "strafschop"
+}
+},
+{
+"w": {
+"ru": "офсайд",
+"en": "offside",
+"nl": "buitenspel"
+}
+},
+{
+"w": {
+"ru": "арбитр",
+"en": "referee",
+"nl": "scheidsrechter"
+}
+},
+{
+"w": {
+"ru": "свисток",
+"en": "whistle",
+"nl": "fluitje"
+}
+},
+{
+"w": {
+"ru": "тайм",
+"en": "half",
+"nl": "helft"
+}
+},
+{
+"w": {
+"ru": "болельщик",
+"en": "fan",
+"nl": "supporter"
+}
+}
+]
+},
+{
+"id": "a_christmas",
+"tier": 1,
+"tag": "assoc",
+"name": {
+"ru": "Рождество",
+"en": "Christmas",
+"nl": "Kerst"
+},
+"items": [
+{
+"w": {
+"ru": "ёлка",
+"en": "Christmas tree",
+"nl": "kerstboom"
+},
+"e": "1f384"
+},
+{
+"w": {
+"ru": "гирлянда",
+"en": "fairy lights",
+"nl": "lichtjes"
+}
+},
+{
+"w": {
+"ru": "олень",
+"en": "reindeer",
+"nl": "rendier"
+},
+"e": "1f98c"
+},
+{
+"w": {
+"ru": "мишура",
+"en": "tinsel",
+"nl": "engelenhaar"
+}
+},
+{
+"w": {
+"ru": "колокольчик",
+"en": "bell",
+"nl": "kerstklok"
+},
+"e": "1f514"
+},
+{
+"w": {
+"ru": "камин",
+"en": "fireplace",
+"nl": "open haard"
+}
+},
+{
+"w": {
+"ru": "венок",
+"en": "wreath",
+"nl": "krans"
+}
+}
+]
+},
+{
+"id": "a_photo",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Фотография",
+"en": "Photography",
+"nl": "Fotografie"
+},
+"items": [
+{
+"w": {
+"ru": "объектив",
+"en": "lens",
+"nl": "lens"
+}
+},
+{
+"w": {
+"ru": "вспышка",
+"en": "flash",
+"nl": "flits"
+}
+},
+{
+"w": {
+"ru": "штатив",
+"en": "tripod",
+"nl": "statief"
+}
+},
+{
+"w": {
+"ru": "плёнка",
+"en": "film",
+"nl": "filmrolletje"
+},
+"e": "1f39e"
+},
+{
+"w": {
+"ru": "кадр",
+"en": "frame",
+"nl": "beeld"
+}
+},
+{
+"w": {
+"ru": "выдержка",
+"en": "exposure",
+"nl": "belichting"
+}
+},
+{
+"w": {
+"ru": "фокус",
+"en": "focus",
+"nl": "scherpte"
+}
+},
+{
+"w": {
+"ru": "негатив",
+"en": "negative",
+"nl": "negatief"
+}
+}
+]
+},
+{
+"id": "a_sailing",
+"tier": 2,
+"tag": "assoc",
+"name": {
+"ru": "Мореплавание",
+"en": "Sailing",
+"nl": "Zeilen"
+},
+"items": [
+{
+"w": {
+"ru": "парус",
+"en": "sail",
+"nl": "zeil"
+},
+"e": "26f5"
+},
+{
+"w": {
+"ru": "мачта",
+"en": "mast",
+"nl": "mast"
+}
+},
+{
+"w": {
+"ru": "штурвал",
+"en": "helm",
+"nl": "roer"
+}
+},
+{
+"w": {
+"ru": "палуба",
+"en": "deck",
+"nl": "dek"
+}
+},
+{
+"w": {
+"ru": "канат",
+"en": "rope",
+"nl": "touw"
+}
+},
+{
+"w": {
+"ru": "маяк",
+"en": "lighthouse",
+"nl": "vuurtoren"
+}
+},
+{
+"w": {
+"ru": "шторм",
+"en": "storm",
+"nl": "storm"
+}
+},
+{
+"w": {
+"ru": "каюта",
+"en": "cabin",
+"nl": "kajuit"
+}
+}
+]
+},
+{
 "id": "wp_ru_0",
 "tier": 3,
 "tag": "wordplay",
