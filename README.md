@@ -55,6 +55,18 @@ Without a set of secrets its job says so and is skipped (the APK gets a throwawa
   information before the first review: set the optional secrets `BETA_FEEDBACK_EMAIL` and
   `BETA_CONTACT_FIRST_NAME` / `_LAST_NAME` / `_EMAIL` / `_PHONE`, or fill in TestFlight >
   Test Information on the website once.
+- **App Store page**: everything on it is in `docs/store/listing.json` (name, subtitle,
+  description, keywords and links in English, Russian and Dutch; category, age rating,
+  price, copyright, notes for App Review) and `docs/store/screenshots/<language>/`.
+  Actions > "app store metadata" sends it all to App Store Connect
+  (`tools/ci/asc_metadata.py`); `docs/store/app-store-listing.md` is the same for reading.
+  Only App Privacy ("Data Not Collected") has no API and is answered on the website.
+  The icon is `icon.svg` and travels with the build.
+- **Website** (`site/build.py`): home, support and privacy pages plus the web game under
+  `/play/`, published to GitHub Pages by the `pages` job once Settings > Pages > Source is
+  set to "GitHub Actions": https://ian-te.github.io/words-solitaire/
+- **Store screenshots** are the web build opened at a level with some moves already made:
+  `index.html?level=12&lang=en&play=22` (402x874 at 3x gives 1206x2622).
 - **Web address**: `word-patience.<subdomain>.workers.dev`; for a custom domain see
   `deploy/cloudflare/wrangler.jsonc`.
 

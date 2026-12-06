@@ -195,8 +195,8 @@
 сок;juice;sap;1f9c3
 лимонад;lemonade;limonade
 какао;cocoa;chocolademelk
-вино;wine;wijn;1f377
-пиво;beer;bier;1f37a
+вода;water;water;1f4a7
+смузи;smoothie;smoothie
 @sweets|1|food|Сладости|Sweets|Zoetigheid
 торт;cake;taart;1f370
 мороженое;ice cream;ijs;1f368
@@ -580,7 +580,7 @@
 сокровище;treasure;schat
 якорь;anchor;anker;2693
 сабля;cutlass;sabel
-ром;rum;rum
+пушка;cannon;kanon
 череп;skull;schedel;1f480
 повязка;eyepatch;ooglapje
 флаг;flag;vlag;1f3f4

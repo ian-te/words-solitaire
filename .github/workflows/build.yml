@@ -362,3 +362,49 @@ jobs:
     with:
       build: ${{ format('{0}', github.run_number) }}
     secrets: inherit
+
+  # The website (site/): home, support and the privacy policy in three languages, plus
+  # the web build under /play/, on GitHub Pages. The App Store's support and privacy
+  # links point here. Needs Pages switched on once: Settings > Pages > Source:
+  # GitHub Actions; until then the job just says so.
+  pages:
+    needs: build
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is Pages switched on?
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages is not set to 'GitHub Actions' (Settings > Pages > Source), skipping the website"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          name: wordpatience-web
+          path: build/site/play
+
+      - name: Build the website
+        if: steps.gate.outputs.run == 'true'
+        run: python3 site/build.py build/site
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: build/site
+
+      - uses: actions/deploy-pages@v4
+        if: steps.gate.outputs.run == 'true'

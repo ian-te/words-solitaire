@@ -95,6 +95,23 @@ func _debug_start() -> bool:
 		S.theme = args.theme
 	_apply_theme()
 	start_level(max(1, int(args.level)))
+	# play=N makes the first N moves of a winning line at once (store screenshots)
+	for i in int(args.get("play", "0")):
+		var sol = game.solve(30, i + 1)
+		if sol.is_empty():
+			break
+		if sol[0].has("draw"):
+			game.draw()
+		else:
+			var ev = game.apply_move(sol[0].src, sol[0].dst)
+			if ev.completed >= 0:
+				board.done_pos[ev.completed] = board.slot_pos(ev.slot)
+	board.relayout(false)
+	_update_hud()
+	if game.is_won():
+		_win()
+	elif args.has("hint"):
+		board.do_hint()
 	return true
 
 
