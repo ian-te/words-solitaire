@@ -1,0 +1,354 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release version, e.g. 0.2.0: tag v0.2.0, GitHub release and TestFlight upload (empty: just build)"
+        type: string
+        default: ""
+      only_ios:
+        description: "Only the iPhone/TestFlight job (skip the Linux web/Android build)"
+        type: boolean
+        default: false
+
+env:
+  GODOT_VERSION: "4.5.1"
+  # One version everywhere (tools/ci/set_version.sh): the APK, the iPhone build, the
+  # tag and release, and the game's settings all show the same one. A manual run with
+  # "release" 1.2.3 or a pushed tag v1.2.3 is 1.2.3; every other build, including
+  # each push to main (published as a release), is <series>.<run number>, the series
+  # being config/version in project.godot. The run number is the build number.
+
+jobs:
+  build:
+    if: ${{ !inputs.only_ios }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write   # attach files to releases on tags
+    steps:
+      - name: Check the release version
+        if: inputs.release != ''
+        env:
+          REL: ${{ inputs.release }}
+        run: |
+          [[ "$REL" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::release must look like 0.2.0, got '$REL'"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - name: Set the version
+        env:
+          REL: ${{ inputs.release }}
+        run: tools/ci/set_version.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot and export templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-web-android
+
+      - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          V=${GODOT_VERSION}
+          BASE=https://github.com/godotengine/godot/releases/download/${V}-stable
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSfL -o godot.zip "$BASE/Godot_v${V}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && mv "Godot_v${V}-stable_linux.x86_64" godot && rm godot.zip
+          curl -sSfL -o templates.tpz "$BASE/Godot_v${V}-stable_export_templates.tpz"
+          # only the templates this project exports with
+          unzip -q templates.tpz 'templates/android_*' 'templates/web_nothreads_*' 'templates/version.txt'
+          rm templates.tpz
+
+      - name: Set up Godot
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          T=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$T" ~/.config/godot
+          cp ~/godot/templates/* "$T/"
+          keytool -genkeypair -keystore ~/debug.keystore -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat > ~/.config/godot/editor_settings-4.5.tres <<CFG
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          export/android/debug_keystore = "$HOME/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          CFG
+          sed -i 's/^ *//' ~/.config/godot/editor_settings-4.5.tres
+          echo "GODOT=$HOME/godot/godot" >> "$GITHUB_ENV"
+          # The APK is signed with one key (tools/android/set-keystore.sh stores it as
+          # secrets), so every build installs over the last and keeps the progress.
+          # Without the secrets: a throwaway key, as before (uninstall to update).
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > ~/release.keystore
+            KS_PASS=$ANDROID_KEYSTORE_PASSWORD
+            KS_ALIAS=wordpatience
+          else
+            echo "::warning::ANDROID_KEYSTORE_* secrets not set: signing with a throwaway key (run tools/android/set-keystore.sh)"
+            KS_PASS=android
+            KS_ALIAS=wordpatience
+            keytool -genkeypair -keystore ~/release.keystore -storetype PKCS12 -storepass "$KS_PASS" -alias "$KS_ALIAS" \
+              -keyalg RSA -validity 10000 -dname "CN=Word Patience throwaway"
+          fi
+          echo "::add-mask::$KS_PASS"
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/release.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$KS_ALIAS"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$KS_PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Import project
+        run: $GODOT --headless --path . --import
+
+      - name: Test the levels (every deal of levels 1-150 is winnable, in each language)
+        run: $GODOT --headless --path . -s tests/test_levels.gd
+
+      - name: Test the game (levels played through the real board to the win dialog)
+        run: $GODOT --headless --path . -s tests/test_ui.gd
+
+      - name: Export web
+        run: |
+          mkdir -p build/web
+          $GODOT --headless --path . --export-release "Web" build/web/index.html
+          test -s build/web/index.wasm
+
+      - name: Export Android APK
+        run: |
+          mkdir -p build/android
+          # a release build: the debug template runs GDScript with extra checks
+          $GODOT --headless --path . --export-release "Android" build/android/wordpatience.apk
+          test -s build/android/wordpatience.apk
+          # which key signed it (the same for every build once the secrets are set);
+          # Godot has already verified the signature, so this only reports
+          keytool -printcert -jarfile build/android/wordpatience.apk 2>/dev/null | grep -E "Owner:|SHA256:" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordpatience-web
+          path: build/web
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordpatience-android
+          path: build/android/wordpatience.apk
+
+      - name: Publish a release (every push to main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists (re-run), leaving it alone"
+            exit 0
+          fi
+          cd build && rm -f wordpatience-web.zip && (cd web && zip -qr ../wordpatience-web.zip .)
+          gh release create "$TAG" android/wordpatience.apk wordpatience-web.zip \
+            --target "$GITHUB_SHA" --title "Word Patience ${TAG#v}" --generate-notes --latest
+          echo "::notice::published release $TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+      - name: Release files for tags (or a manual run with a release version)
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release != ''
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          cd build && (cd web && zip -qr ../wordpatience-web.zip .)
+          # the release may already exist (made on GitHub along with its tag): then just add the files
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" android/wordpatience.apk wordpatience-web.zip --clobber
+          else
+            # for a manual run this also creates the tag, on the commit that was built
+            gh release create "$TAG" android/wordpatience.apk wordpatience-web.zip \
+              --target "$GITHUB_SHA" --title "Word Patience ${TAG#v}" --generate-notes
+          fi
+          echo "::notice::release $TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  # Publish the web build to Cloudflare Workers on every push to main (and on
+  # a manual run of this workflow on main).
+  # Needs the repository secrets CLOUDFLARE_API_TOKEN (permission: Workers
+  # Scripts edit) and CLOUDFLARE_ACCOUNT_ID; without them the job just says so.
+  deploy-web:
+    needs: build
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip without Cloudflare secrets
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set, skipping the web deploy"
+
+      - uses: actions/download-artifact@v4
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        with:
+          name: wordpatience-web
+          path: build/web
+
+      - name: Prepare files (gzip the engine, drop .import files, check sizes)
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: deploy/cloudflare/prepare.sh build/web
+
+      - name: Deploy to Cloudflare Workers
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: deploy/cloudflare
+          wranglerVersion: "4.158.0"
+          command: deploy
+
+  # Build the iPhone app on a Mac runner (new Xcode) and upload it to TestFlight.
+  # Needs the repository secrets APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and
+  # ASC_KEY_P8 (the App Store Connect API key, the whole .p8 file); without them
+  # the job just says so. Runs only for releases, once the tests have passed: a
+  # pushed tag v0.2.0, or a manual run with "release" set to 0.2.0 (which makes the
+  # tag and GitHub release itself); the version is what testers see. A manual run
+  # without a release version uploads too, as <series>.<run number>.
+  # Not on every push to main.
+  ios-testflight:
+    needs: build
+    if: >-
+      always() && (needs.build.result == 'success' || needs.build.result == 'skipped') &&
+      (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - name: Skip without Apple secrets
+        id: gate
+        run: |
+          if [ -z "$APPLE_TEAM_ID" ] || [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8" ]; then
+            echo "::notice::APPLE_TEAM_ID / ASC_* secrets not set, skipping the TestFlight build"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - name: Use the newest Xcode
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+
+      - name: Download Godot and the iOS template
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          V=${GODOT_VERSION}
+          BASE=https://github.com/godotengine/godot/releases/download/${V}-stable
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSfL -o godot.zip "$BASE/Godot_v${V}-stable_macos.universal.zip"
+          unzip -q godot.zip
+          curl -sSfL -o templates.tpz "$BASE/Godot_v${V}-stable_export_templates.tpz"
+          T="$HOME/Library/Application Support/Godot/export_templates/${V}.stable"
+          mkdir -p "$T"
+          unzip -q -o templates.tpz 'templates/ios.zip' 'templates/version.txt' -d tpl
+          cp tpl/templates/* "$T/"
+          echo "GODOT=$HOME/godot/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+
+      - name: Export the Xcode project
+        if: steps.gate.outputs.run == 'true'
+        env:
+          REL: ${{ inputs.release }}
+        run: |
+          set -euo pipefail
+          sed -i '' "s/^application\/app_store_team_id=.*/application\/app_store_team_id=\"$APPLE_TEAM_ID\"/" export_presets.cfg
+          # the same version as the APK and the release (what testers see), and the
+          # run number as the build number
+          tools/ci/set_version.sh
+          grep -E '^application/(short_version|version)=' export_presets.cfg
+          "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
+          mkdir -p build/ios
+          "$GODOT" --headless --path . --export-release "iOS" build/ios/wordpatience.ipa
+          test -d build/ios/wordpatience.xcodeproj
+
+      # Every fresh runner gets a new Apple Development certificate from automatic
+      # signing; they pile up to Apple's limit and the archive fails. Revoke those
+      # earlier runs left (only the ones the API key made), and this run's afterwards.
+      - name: Revoke development certificates left by earlier runs
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
+          python3 tools/ci/asc_certs.py --revoke
+
+      - name: Archive and upload to TestFlight
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s' "$ASC_KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          sed -i '' 's/^ *//' "$RUNNER_TEMP/export.plist"
+          # the build number must grow with every upload
+          xcodebuild -project build/ios/wordpatience.xcodeproj -scheme wordpatience -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/ios/wordpatience.xcarchive \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_IDENTITY="Apple Development" CURRENT_PROJECT_VERSION="$BUILD" "${AUTH[@]}" archive
+          xcodebuild -exportArchive -archivePath build/ios/wordpatience.xcarchive \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath build/ios/out "${AUTH[@]}"
+
+      - name: Revoke this run's development certificate
+        if: always() && steps.gate.outputs.run == 'true'
+        run: python3 tools/ci/asc_certs.py --revoke
+
+  # After a release upload: the App Store version gets the release's number (or is
+  # created) and the build is attached to it, so nothing needs typing on the website.
+  app-store-version:
+    needs: ios-testflight
+    if: >-
+      needs.ios-testflight.result == 'success' &&
+      (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release != ''))
+    uses: ./.github/workflows/asc-version.yml
+    with:
+      version: ${{ inputs.release != '' && inputs.release || github.ref_name }}
+      build: ${{ format('{0}', github.run_number) }}
+    secrets: inherit

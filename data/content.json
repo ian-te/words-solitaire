@@ -1,0 +1,5289 @@
+{
+"categories": [
+{
+"id": "fruits",
+"tier": 1,
+"tag": "food",
+"name": {
+"ru": "Фрукты",
+"en": "Fruit",
+"nl": "Fruit"
+},
+"items": [
+{
+"w": {
+"ru": "яблоко",
+"en": "apple",
+"nl": "appel"
+},
+"e": "1f34e"
+},
+{
+"w": {
+"ru": "банан",
+"en": "banana",
+"nl": "banaan"
+},
+"e": "1f34c"
+},
+{
+"w": {
+"ru": "груша",
+"en": "pear",
+"nl": "peer"
+},
+"e": "1f350"
+},
+{
+"w": {
+"ru": "персик",
+"en": "peach",
+"nl": "perzik"
+},
+"e": "1f351"
+},
+{
+"w": {
+"ru": "апельсин",
+"en": "orange",
+"nl": "sinaasappel"
+},
+"e": "1f34a"
+},
+{
+"w": {
+"ru": "лимон",
+"en": "lemon",
+"nl": "citroen"
+},
+"e": "1f34b"
+},
+{
+"w": {
+"ru": "ананас",
+"en": "pineapple",
+"nl": "ananas"
+},
+"e": "1f34d"
+},
+{
+"w": {
+"ru": "манго",
+"en": "mango",
+"nl": "mango"
+},
+"e": "1f96d"
+}
+]
+},
+{
+"id": "vegetables",
+"tier": 1,
+"tag": "food",
+"name": {
+"ru": "Овощи",
+"en": "Vegetables",
+"nl": "Groenten"
+},
+"items": [
+{
+"w": {
+"ru": "морковь",
+"en": "carrot",
+"nl": "wortel"
+},
+"e": "1f955"
+},
+{
+"w": {
+"ru": "картофель",
+"en": "potato",
+"nl": "aardappel"
+},
+"e": "1f954"
+},
+{
+"w": {
+"ru": "огурец",
+"en": "cucumber",
+"nl": "komkommer"
+},
+"e": "1f952"
+},
+{
+"w": {
+"ru": "лук",
+"en": "onion",
+"nl": "ui"
+},
+"e": "1f9c5"
+},
+{
+"w": {
+"ru": "чеснок",
+"en": "garlic",
+"nl": "knoflook"
+},
+"e": "1f9c4"
+},
+{
+"w": {
+"ru": "баклажан",
+"en": "eggplant",
+"nl": "aubergine"
+},
+"e": "1f346"
+},
+{
+"w": {
+"ru": "брокколи",
+"en": "broccoli",
+"nl": "broccoli"
+},
+"e": "1f966"
+},
+{
+"w": {
+"ru": "помидор",
+"en": "tomato",
+"nl": "tomaat"
+},
+"e": "1f345"
+}
+]
+},
+{
+"id": "berries",
+"tier": 1,
+"tag": "food",
+"name": {
+"ru": "Ягоды",
+"en": "Berries",
+"nl": "Bessen"
+},
+"items": [
+{
+"w": {
+"ru": "клубника",
+"en": "strawberry",
+"nl": "aardbei"
+},
+"e": "1f353"
+},
+{
+"w": {
+"ru": "вишня",
+"en": "cherry",
+"nl": "kers"
+},
+"e": "1f352"
+},
+{
+"w": {
+"ru": "черника",
+"en": "blueberry",
+"nl": "bosbes"
+},
+"e": "1fad0"
+},
+{
+"w": {
+"ru": "виноград",
+"en": "grape",
+"nl": "druif"
+},
+"e": "1f347"
+},
+{
+"w": {
+"ru": "малина",
+"en": "raspberry",
+"nl": "framboos"
+}
+},
+{
+"w": {
+"ru": "смородина",
+"en": "currant",
+"nl": "aalbes"
+}
+},
+{
+"w": {
+"ru": "клюква",
+"en": "cranberry",
+"nl": "veenbes"
+}
+},
+{
+"w": {
+"ru": "крыжовник",
+"en": "gooseberry",
+"nl": "kruisbes"
+}
+}
+]
+},
+{
+"id": "farm",
+"tier": 1,
+"tag": "animals",
+"name": {
+"ru": "Домашние животные",
+"en": "Farm animals & pets",
+"nl": "Huis- en boerderijdieren"
+},
+"items": [
+{
+"w": {
+"ru": "собака",
+"en": "dog",
+"nl": "hond"
+},
+"e": "1f415"
+},
+{
+"w": {
+"ru": "кошка",
+"en": "cat",
+"nl": "kat"
+},
+"e": "1f408"
+},
+{
+"w": {
+"ru": "корова",
+"en": "cow",
+"nl": "koe"
+},
+"e": "1f404"
+},
+{
+"w": {
+"ru": "лошадь",
+"en": "horse",
+"nl": "paard"
+},
+"e": "1f40e"
+},
+{
+"w": {
+"ru": "свинья",
+"en": "pig",
+"nl": "varken"
+},
+"e": "1f416"
+},
+{
+"w": {
+"ru": "овца",
+"en": "sheep",
+"nl": "schaap"
+},
+"e": "1f411"
+},
+{
+"w": {
+"ru": "коза",
+"en": "goat",
+"nl": "geit"
+},
+"e": "1f410"
+},
+{
+"w": {
+"ru": "кролик",
+"en": "rabbit",
+"nl": "konijn"
+},
+"e": "1f407"
+}
+]
+},
+{
+"id": "wild",
+"tier": 1,
+"tag": "animals",
+"name": {
+"ru": "Дикие звери",
+"en": "Wild animals",
+"nl": "Wilde dieren"
+},
+"items": [
+{
+"w": {
+"ru": "лев",
+"en": "lion",
+"nl": "leeuw"
+},
+"e": "1f981"
+},
+{
+"w": {
+"ru": "тигр",
+"en": "tiger",
+"nl": "tijger"
+},
+"e": "1f405"
+},
+{
+"w": {
+"ru": "слон",
+"en": "elephant",
+"nl": "olifant"
+},
+"e": "1f418"
+},
+{
+"w": {
+"ru": "жираф",
+"en": "giraffe",
+"nl": "giraf"
+},
+"e": "1f992"
+},
+{
+"w": {
+"ru": "зебра",
+"en": "zebra",
+"nl": "zebra"
+},
+"e": "1f993"
+},
+{
+"w": {
+"ru": "волк",
+"en": "wolf",
+"nl": "wolf"
+},
+"e": "1f43a"
+},
+{
+"w": {
+"ru": "медведь",
+"en": "bear",
+"nl": "beer"
+},
+"e": "1f43b"
+},
+{
+"w": {
+"ru": "лиса",
+"en": "fox",
+"nl": "vos"
+},
+"e": "1f98a"
+}
+]
+},
+{
+"id": "birds",
+"tier": 1,
+"tag": "animals",
+"name": {
+"ru": "Птицы",
+"en": "Birds",
+"nl": "Vogels"
+},
+"items": [
+{
+"w": {
+"ru": "орёл",
+"en": "eagle",
+"nl": "adelaar"
+},
+"e": "1f985"
+},
+{
+"w": {
+"ru": "сова",
+"en": "owl",
+"nl": "uil"
+},
+"e": "1f989"
+},
+{
+"w": {
+"ru": "утка",
+"en": "duck",
+"nl": "eend"
+},
+"e": "1f986"
+},
+{
+"w": {
+"ru": "лебедь",
+"en": "swan",
+"nl": "zwaan"
+},
+"e": "1f9a2"
+},
+{
+"w": {
+"ru": "попугай",
+"en": "parrot",
+"nl": "papegaai"
+},
+"e": "1f99c"
+},
+{
+"w": {
+"ru": "пингвин",
+"en": "penguin",
+"nl": "pinguïn"
+},
+"e": "1f427"
+},
+{
+"w": {
+"ru": "павлин",
+"en": "peacock",
+"nl": "pauw"
+},
+"e": "1f99a"
+},
+{
+"w": {
+"ru": "фламинго",
+"en": "flamingo",
+"nl": "flamingo"
+},
+"e": "1f9a9"
+}
+]
+},
+{
+"id": "sea",
+"tier": 1,
+"tag": "animals",
+"name": {
+"ru": "Морские обитатели",
+"en": "Sea creatures",
+"nl": "Zeedieren"
+},
+"items": [
+{
+"w": {
+"ru": "кит",
+"en": "whale",
+"nl": "walvis"
+},
+"e": "1f40b"
+},
+{
+"w": {
+"ru": "дельфин",
+"en": "dolphin",
+"nl": "dolfijn"
+},
+"e": "1f42c"
+},
+{
+"w": {
+"ru": "акула",
+"en": "shark",
+"nl": "haai"
+},
+"e": "1f988"
+},
+{
+"w": {
+"ru": "осьминог",
+"en": "octopus",
+"nl": "octopus"
+},
+"e": "1f419"
+},
+{
+"w": {
+"ru": "краб",
+"en": "crab",
+"nl": "krab"
+},
+"e": "1f980"
+},
+{
+"w": {
+"ru": "кальмар",
+"en": "squid",
+"nl": "inktvis"
+},
+"e": "1f991"
+},
+{
+"w": {
+"ru": "тюлень",
+"en": "seal",
+"nl": "zeehond"
+},
+"e": "1f9ad"
+},
+{
+"w": {
+"ru": "медуза",
+"en": "jellyfish",
+"nl": "kwal"
+},
+"e": "1fabc"
+}
+]
+},
+{
+"id": "insects",
+"tier": 1,
+"tag": "animals",
+"name": {
+"ru": "Насекомые",
+"en": "Insects",
+"nl": "Insecten"
+},
+"items": [
+{
+"w": {
+"ru": "муравей",
+"en": "ant",
+"nl": "mier"
+},
+"e": "1f41c"
+},
+{
+"w": {
+"ru": "пчела",
+"en": "bee",
+"nl": "bij"
+},
+"e": "1f41d"
+},
+{
+"w": {
+"ru": "бабочка",
+"en": "butterfly",
+"nl": "vlinder"
+},
+"e": "1f98b"
+},
+{
+"w": {
+"ru": "божья коровка",
+"en": "ladybug",
+"nl": "lieveheersbeestje"
+},
+"e": "1f41e"
+},
+{
+"w": {
+"ru": "комар",
+"en": "mosquito",
+"nl": "mug"
+},
+"e": "1f99f"
+},
+{
+"w": {
+"ru": "муха",
+"en": "fly",
+"nl": "vlieg"
+},
+"e": "1fab0"
+},
+{
+"w": {
+"ru": "сверчок",
+"en": "cricket",
+"nl": "krekel"
+},
+"e": "1f997"
+},
+{
+"w": {
+"ru": "жук",
+"en": "beetle",
+"nl": "kever"
+},
+"e": "1fab2"
+}
+]
+},
+{
+"id": "clothes",
+"tier": 1,
+"tag": "things",
+"name": {
+"ru": "Одежда",
+"en": "Clothes",
+"nl": "Kleding"
+},
+"items": [
+{
+"w": {
+"ru": "футболка",
+"en": "T-shirt",
+"nl": "T-shirt"
+},
+"e": "1f455"
+},
+{
+"w": {
+"ru": "джинсы",
+"en": "jeans",
+"nl": "spijkerbroek"
+},
+"e": "1f456"
+},
+{
+"w": {
+"ru": "платье",
+"en": "dress",
+"nl": "jurk"
+},
+"e": "1f457"
+},
+{
+"w": {
+"ru": "пальто",
+"en": "coat",
+"nl": "jas"
+},
+"e": "1f9e5"
+},
+{
+"w": {
+"ru": "шарф",
+"en": "scarf",
+"nl": "sjaal"
+},
+"e": "1f9e3"
+},
+{
+"w": {
+"ru": "носки",
+"en": "socks",
+"nl": "sokken"
+},
+"e": "1f9e6"
+},
+{
+"w": {
+"ru": "перчатки",
+"en": "gloves",
+"nl": "handschoenen"
+},
+"e": "1f9e4"
+},
+{
+"w": {
+"ru": "шорты",
+"en": "shorts",
+"nl": "korte broek"
+},
+"e": "1fa73"
+}
+]
+},
+{
+"id": "transport",
+"tier": 1,
+"tag": "things",
+"name": {
+"ru": "Транспорт",
+"en": "Transport",
+"nl": "Vervoer"
+},
+"items": [
+{
+"w": {
+"ru": "автомобиль",
+"en": "car",
+"nl": "auto"
+},
+"e": "1f697"
+},
+{
+"w": {
+"ru": "автобус",
+"en": "bus",
+"nl": "bus"
+},
+"e": "1f68c"
+},
+{
+"w": {
+"ru": "поезд",
+"en": "train",
+"nl": "trein"
+},
+"e": "1f686"
+},
+{
+"w": {
+"ru": "трамвай",
+"en": "tram",
+"nl": "tram"
+},
+"e": "1f68a"
+},
+{
+"w": {
+"ru": "велосипед",
+"en": "bicycle",
+"nl": "fiets"
+},
+"e": "1f6b2"
+},
+{
+"w": {
+"ru": "самолёт",
+"en": "airplane",
+"nl": "vliegtuig"
+},
+"e": "2708"
+},
+{
+"w": {
+"ru": "корабль",
+"en": "ship",
+"nl": "schip"
+},
+"e": "1f6a2"
+},
+{
+"w": {
+"ru": "вертолёт",
+"en": "helicopter",
+"nl": "helikopter"
+},
+"e": "1f681"
+}
+]
+},
+{
+"id": "instruments",
+"tier": 1,
+"tag": "music",
+"name": {
+"ru": "Музыкальные инструменты",
+"en": "Musical instruments",
+"nl": "Muziekinstrumenten"
+},
+"items": [
+{
+"w": {
+"ru": "гитара",
+"en": "guitar",
+"nl": "gitaar"
+},
+"e": "1f3b8"
+},
+{
+"w": {
+"ru": "скрипка",
+"en": "violin",
+"nl": "viool"
+},
+"e": "1f3bb"
+},
+{
+"w": {
+"ru": "пианино",
+"en": "piano",
+"nl": "piano"
+},
+"e": "1f3b9"
+},
+{
+"w": {
+"ru": "барабан",
+"en": "drum",
+"nl": "trommel"
+},
+"e": "1f941"
+},
+{
+"w": {
+"ru": "труба",
+"en": "trumpet",
+"nl": "trompet"
+},
+"e": "1f3ba"
+},
+{
+"w": {
+"ru": "саксофон",
+"en": "saxophone",
+"nl": "saxofoon"
+},
+"e": "1f3b7"
+},
+{
+"w": {
+"ru": "аккордеон",
+"en": "accordion",
+"nl": "accordeon"
+},
+"e": "1fa97"
+},
+{
+"w": {
+"ru": "флейта",
+"en": "flute",
+"nl": "fluit"
+},
+"e": "1fa88"
+}
+]
+},
+{
+"id": "tools",
+"tier": 1,
+"tag": "things",
+"name": {
+"ru": "Инструменты мастера",
+"en": "Tools",
+"nl": "Gereedschap"
+},
+"items": [
+{
+"w": {
+"ru": "молоток",
+"en": "hammer",
+"nl": "hamer"
+},
+"e": "1f528"
+},
+{
+"w": {
+"ru": "пила",
+"en": "saw",
+"nl": "zaag"
+},
+"e": "1fa9a"
+},
+{
+"w": {
+"ru": "отвёртка",
+"en": "screwdriver",
+"nl": "schroevendraaier"
+},
+"e": "1fa9b"
+},
+{
+"w": {
+"ru": "гаечный ключ",
+"en": "wrench",
+"nl": "moersleutel"
+},
+"e": "1f527"
+},
+{
+"w": {
+"ru": "топор",
+"en": "axe",
+"nl": "bijl"
+},
+"e": "1fa93"
+},
+{
+"w": {
+"ru": "плоскогубцы",
+"en": "pliers",
+"nl": "tang"
+}
+},
+{
+"w": {
+"ru": "дрель",
+"en": "drill",
+"nl": "boormachine"
+}
+},
+{
+"w": {
+"ru": "стамеска",
+"en": "chisel",
+"nl": "beitel"
+}
+}
+]
+},
+{
+"id": "furniture",
+"tier": 1,
+"tag": "home",
+"name": {
+"ru": "Мебель",
+"en": "Furniture",
+"nl": "Meubels"
+},
+"items": [
+{
+"w": {
+"ru": "стул",
+"en": "chair",
+"nl": "stoel"
+},
+"e": "1fa91"
+},
+{
+"w": {
+"ru": "кровать",
+"en": "bed",
+"nl": "bed"
+},
+"e": "1f6cf"
+},
+{
+"w": {
+"ru": "диван",
+"en": "sofa",
+"nl": "bank"
+},
+"e": "1f6cb"
+},
+{
+"w": {
+"ru": "стол",
+"en": "table",
+"nl": "tafel"
+}
+},
+{
+"w": {
+"ru": "шкаф",
+"en": "wardrobe",
+"nl": "kledingkast"
+}
+},
+{
+"w": {
+"ru": "полка",
+"en": "shelf",
+"nl": "plank"
+}
+},
+{
+"w": {
+"ru": "кресло",
+"en": "armchair",
+"nl": "fauteuil"
+}
+},
+{
+"w": {
+"ru": "табурет",
+"en": "stool",
+"nl": "kruk"
+}
+}
+]
+},
+{
+"id": "kitchen",
+"tier": 1,
+"tag": "home",
+"name": {
+"ru": "Посуда",
+"en": "Kitchenware",
+"nl": "Keukengerei"
+},
+"items": [
+{
+"w": {
+"ru": "вилка",
+"en": "fork",
+"nl": "vork"
+}
+},
+{
+"w": {
+"ru": "ложка",
+"en": "spoon",
+"nl": "lepel"
+},
+"e": "1f944"
+},
+{
+"w": {
+"ru": "нож",
+"en": "knife",
+"nl": "mes"
+},
+"e": "1f52a"
+},
+{
+"w": {
+"ru": "тарелка",
+"en": "plate",
+"nl": "bord"
+}
+},
+{
+"w": {
+"ru": "чашка",
+"en": "cup",
+"nl": "kopje"
+}
+},
+{
+"w": {
+"ru": "сковорода",
+"en": "frying pan",
+"nl": "koekenpan"
+},
+"e": "1f373"
+},
+{
+"w": {
+"ru": "кастрюля",
+"en": "saucepan",
+"nl": "kookpan"
+}
+},
+{
+"w": {
+"ru": "чайник",
+"en": "teapot",
+"nl": "theepot"
+},
+"e": "1fad6"
+}
+]
+},
+{
+"id": "sports",
+"tier": 1,
+"tag": "sport",
+"name": {
+"ru": "Виды спорта",
+"en": "Sports",
+"nl": "Sporten"
+},
+"items": [
+{
+"w": {
+"ru": "футбол",
+"en": "football",
+"nl": "voetbal"
+},
+"e": "26bd"
+},
+{
+"w": {
+"ru": "баскетбол",
+"en": "basketball",
+"nl": "basketbal"
+},
+"e": "1f3c0"
+},
+{
+"w": {
+"ru": "теннис",
+"en": "tennis",
+"nl": "tennis"
+},
+"e": "1f3be"
+},
+{
+"w": {
+"ru": "волейбол",
+"en": "volleyball",
+"nl": "volleybal"
+},
+"e": "1f3d0"
+},
+{
+"w": {
+"ru": "хоккей",
+"en": "hockey",
+"nl": "hockey"
+},
+"e": "1f3d2"
+},
+{
+"w": {
+"ru": "бокс",
+"en": "boxing",
+"nl": "boksen"
+},
+"e": "1f94a"
+},
+{
+"w": {
+"ru": "плавание",
+"en": "swimming",
+"nl": "zwemmen"
+}
+},
+{
+"w": {
+"ru": "гольф",
+"en": "golf",
+"nl": "golf"
+},
+"e": "26f3"
+}
+]
+},
+{
+"id": "weather",
+"tier": 1,
+"tag": "nature",
+"name": {
+"ru": "Погода",
+"en": "Weather",
+"nl": "Weer"
+},
+"items": [
+{
+"w": {
+"ru": "дождь",
+"en": "rain",
+"nl": "regen"
+},
+"e": "1f327"
+},
+{
+"w": {
+"ru": "снег",
+"en": "snow",
+"nl": "sneeuw"
+},
+"e": "2744"
+},
+{
+"w": {
+"ru": "ветер",
+"en": "wind",
+"nl": "wind"
+},
+"e": "1f32c"
+},
+{
+"w": {
+"ru": "туман",
+"en": "fog",
+"nl": "mist"
+},
+"e": "1f32b"
+},
+{
+"w": {
+"ru": "гроза",
+"en": "thunderstorm",
+"nl": "onweer"
+},
+"e": "26c8"
+},
+{
+"w": {
+"ru": "град",
+"en": "hail",
+"nl": "hagel"
+}
+},
+{
+"w": {
+"ru": "радуга",
+"en": "rainbow",
+"nl": "regenboog"
+},
+"e": "1f308"
+},
+{
+"w": {
+"ru": "смерч",
+"en": "tornado",
+"nl": "tornado"
+},
+"e": "1f32a"
+}
+]
+},
+{
+"id": "jobs",
+"tier": 1,
+"tag": "people",
+"name": {
+"ru": "Профессии",
+"en": "Professions",
+"nl": "Beroepen"
+},
+"items": [
+{
+"w": {
+"ru": "врач",
+"en": "doctor",
+"nl": "dokter"
+}
+},
+{
+"w": {
+"ru": "учитель",
+"en": "teacher",
+"nl": "leraar"
+}
+},
+{
+"w": {
+"ru": "повар",
+"en": "chef",
+"nl": "kok"
+}
+},
+{
+"w": {
+"ru": "пилот",
+"en": "pilot",
+"nl": "piloot"
+}
+},
+{
+"w": {
+"ru": "пожарный",
+"en": "firefighter",
+"nl": "brandweerman"
+}
+},
+{
+"w": {
+"ru": "фермер",
+"en": "farmer",
+"nl": "boer"
+}
+},
+{
+"w": {
+"ru": "судья",
+"en": "judge",
+"nl": "rechter"
+}
+},
+{
+"w": {
+"ru": "художник",
+"en": "painter",
+"nl": "schilder"
+}
+}
+]
+},
+{
+"id": "body",
+"tier": 1,
+"tag": "people",
+"name": {
+"ru": "Части тела",
+"en": "Body parts",
+"nl": "Lichaamsdelen"
+},
+"items": [
+{
+"w": {
+"ru": "рука",
+"en": "hand",
+"nl": "hand"
+}
+},
+{
+"w": {
+"ru": "нога",
+"en": "leg",
+"nl": "been"
+},
+"e": "1f9b5"
+},
+{
+"w": {
+"ru": "ухо",
+"en": "ear",
+"nl": "oor"
+},
+"e": "1f442"
+},
+{
+"w": {
+"ru": "нос",
+"en": "nose",
+"nl": "neus"
+},
+"e": "1f443"
+},
+{
+"w": {
+"ru": "глаз",
+"en": "eye",
+"nl": "oog"
+},
+"e": "1f441"
+},
+{
+"w": {
+"ru": "зуб",
+"en": "tooth",
+"nl": "tand"
+},
+"e": "1f9b7"
+},
+{
+"w": {
+"ru": "колено",
+"en": "knee",
+"nl": "knie"
+}
+},
+{
+"w": {
+"ru": "плечо",
+"en": "shoulder",
+"nl": "schouder"
+}
+}
+]
+},
+{
+"id": "family",
+"tier": 1,
+"tag": "people",
+"name": {
+"ru": "Семья",
+"en": "Family",
+"nl": "Familie"
+},
+"items": [
+{
+"w": {
+"ru": "мать",
+"en": "mother",
+"nl": "moeder"
+}
+},
+{
+"w": {
+"ru": "отец",
+"en": "father",
+"nl": "vader"
+}
+},
+{
+"w": {
+"ru": "сестра",
+"en": "sister",
+"nl": "zus"
+}
+},
+{
+"w": {
+"ru": "брат",
+"en": "brother",
+"nl": "broer"
+}
+},
+{
+"w": {
+"ru": "бабушка",
+"en": "grandmother",
+"nl": "oma"
+}
+},
+{
+"w": {
+"ru": "дедушка",
+"en": "grandfather",
+"nl": "opa"
+}
+},
+{
+"w": {
+"ru": "тётя",
+"en": "aunt",
+"nl": "tante"
+}
+},
+{
+"w": {
+"ru": "дядя",
+"en": "uncle",
+"nl": "oom"
+}
+}
+]
+},
+{
+"id": "flowers",
+"tier": 1,
+"tag": "plants",
+"name": {
+"ru": "Цветы",
+"en": "Flowers",
+"nl": "Bloemen"
+},
+"items": [
+{
+"w": {
+"ru": "роза",
+"en": "rose",
+"nl": "roos"
+},
+"e": "1f339"
+},
+{
+"w": {
+"ru": "тюльпан",
+"en": "tulip",
+"nl": "tulp"
+},
+"e": "1f337"
+},
+{
+"w": {
+"ru": "подсолнух",
+"en": "sunflower",
+"nl": "zonnebloem"
+},
+"e": "1f33b"
+},
+{
+"w": {
+"ru": "ромашка",
+"en": "daisy",
+"nl": "madeliefje"
+},
+"e": "1f33c"
+},
+{
+"w": {
+"ru": "лилия",
+"en": "lily",
+"nl": "lelie"
+}
+},
+{
+"w": {
+"ru": "орхидея",
+"en": "orchid",
+"nl": "orchidee"
+}
+},
+{
+"w": {
+"ru": "нарцисс",
+"en": "daffodil",
+"nl": "narcis"
+}
+},
+{
+"w": {
+"ru": "пион",
+"en": "peony",
+"nl": "pioenroos"
+}
+}
+]
+},
+{
+"id": "trees",
+"tier": 1,
+"tag": "plants",
+"name": {
+"ru": "Деревья",
+"en": "Trees",
+"nl": "Bomen"
+},
+"items": [
+{
+"w": {
+"ru": "дуб",
+"en": "oak",
+"nl": "eik"
+}
+},
+{
+"w": {
+"ru": "берёза",
+"en": "birch",
+"nl": "berk"
+}
+},
+{
+"w": {
+"ru": "сосна",
+"en": "pine",
+"nl": "den"
+},
+"e": "1f332"
+},
+{
+"w": {
+"ru": "клён",
+"en": "maple",
+"nl": "esdoorn"
+},
+"e": "1f341"
+},
+{
+"w": {
+"ru": "пальма",
+"en": "palm",
+"nl": "palm"
+},
+"e": "1f334"
+},
+{
+"w": {
+"ru": "ива",
+"en": "willow",
+"nl": "wilg"
+}
+},
+{
+"w": {
+"ru": "ель",
+"en": "spruce",
+"nl": "spar"
+}
+},
+{
+"w": {
+"ru": "липа",
+"en": "linden",
+"nl": "linde"
+}
+}
+]
+},
+{
+"id": "drinks",
+"tier": 1,
+"tag": "food",
+"name": {
+"ru": "Напитки",
+"en": "Drinks",
+"nl": "Dranken"
+},
+"items": [
+{
+"w": {
+"ru": "чай",
+"en": "tea",
+"nl": "thee"
+},
+"e": "1f375"
+},
+{
+"w": {
+"ru": "кофе",
+"en": "coffee",
+"nl": "koffie"
+},
+"e": "2615"
+},
+{
+"w": {
+"ru": "молоко",
+"en": "milk",
+"nl": "melk"
+},
+"e": "1f95b"
+},
+{
+"w": {
+"ru": "сок",
+"en": "juice",
+"nl": "sap"
+},
+"e": "1f9c3"
+},
+{
+"w": {
+"ru": "лимонад",
+"en": "lemonade",
+"nl": "limonade"
+}
+},
+{
+"w": {
+"ru": "какао",
+"en": "cocoa",
+"nl": "chocolademelk"
+}
+},
+{
+"w": {
+"ru": "вино",
+"en": "wine",
+"nl": "wijn"
+},
+"e": "1f377"
+},
+{
+"w": {
+"ru": "пиво",
+"en": "beer",
+"nl": "bier"
+},
+"e": "1f37a"
+}
+]
+},
+{
+"id": "sweets",
+"tier": 1,
+"tag": "food",
+"name": {
+"ru": "Сладости",
+"en": "Sweets",
+"nl": "Zoetigheid"
+},
+"items": [
+{
+"w": {
+"ru": "торт",
+"en": "cake",
+"nl": "taart"
+},
+"e": "1f370"
+},
+{
+"w": {
+"ru": "мороженое",
+"en": "ice cream",
+"nl": "ijs"
+},
+"e": "1f368"
+},
+{
+"w": {
+"ru": "шоколад",
+"en": "chocolate",
+"nl": "chocolade"
+},
+"e": "1f36b"
+},
+{
+"w": {
+"ru": "конфета",
+"en": "candy",
+"nl": "snoepje"
+},
+"e": "1f36c"
+},
+{
+"w": {
+"ru": "печенье",
+"en": "cookie",
+"nl": "koekje"
+},
+"e": "1f36a"
+},
+{
+"w": {
+"ru": "пончик",
+"en": "donut",
+"nl": "donut"
+},
+"e": "1f369"
+},
+{
+"w": {
+"ru": "мёд",
+"en": "honey",
+"nl": "honing"
+},
+"e": "1f36f"
+},
+{
+"w": {
+"ru": "леденец",
+"en": "lollipop",
+"nl": "lolly"
+},
+"e": "1f36d"
+}
+]
+},
+{
+"id": "school",
+"tier": 1,
+"tag": "things",
+"name": {
+"ru": "Школьные принадлежности",
+"en": "School supplies",
+"nl": "Schoolspullen"
+},
+"items": [
+{
+"w": {
+"ru": "карандаш",
+"en": "pencil",
+"nl": "potlood"
+},
+"e": "270f"
+},
+{
+"w": {
+"ru": "ручка",
+"en": "pen",
+"nl": "pen"
+},
+"e": "1f58a"
+},
+{
+"w": {
+"ru": "линейка",
+"en": "ruler",
+"nl": "liniaal"
+},
+"e": "1f4cf"
+},
+{
+"w": {
+"ru": "ластик",
+"en": "eraser",
+"nl": "gum"
+}
+},
+{
+"w": {
+"ru": "тетрадь",
+"en": "notebook",
+"nl": "schrift"
+}
+},
+{
+"w": {
+"ru": "ножницы",
+"en": "scissors",
+"nl": "schaar"
+},
+"e": "2702"
+},
+{
+"w": {
+"ru": "рюкзак",
+"en": "backpack",
+"nl": "rugzak"
+},
+"e": "1f392"
+},
+{
+"w": {
+"ru": "клей",
+"en": "glue",
+"nl": "lijm"
+}
+}
+]
+},
+{
+"id": "shapes",
+"tier": 1,
+"tag": "abstract",
+"name": {
+"ru": "Фигуры",
+"en": "Shapes",
+"nl": "Vormen"
+},
+"items": [
+{
+"w": {
+"ru": "круг",
+"en": "circle",
+"nl": "cirkel"
+}
+},
+{
+"w": {
+"ru": "квадрат",
+"en": "square",
+"nl": "vierkant"
+}
+},
+{
+"w": {
+"ru": "треугольник",
+"en": "triangle",
+"nl": "driehoek"
+}
+},
+{
+"w": {
+"ru": "прямоугольник",
+"en": "rectangle",
+"nl": "rechthoek"
+}
+},
+{
+"w": {
+"ru": "овал",
+"en": "oval",
+"nl": "ovaal"
+}
+},
+{
+"w": {
+"ru": "ромб",
+"en": "rhombus",
+"nl": "ruit"
+}
+},
+{
+"w": {
+"ru": "трапеция",
+"en": "trapezoid",
+"nl": "trapezium"
+}
+}
+]
+},
+{
+"id": "days",
+"tier": 1,
+"tag": "time",
+"name": {
+"ru": "Дни недели",
+"en": "Days of the week",
+"nl": "Dagen van de week"
+},
+"items": [
+{
+"w": {
+"ru": "понедельник",
+"en": "Monday",
+"nl": "maandag"
+}
+},
+{
+"w": {
+"ru": "вторник",
+"en": "Tuesday",
+"nl": "dinsdag"
+}
+},
+{
+"w": {
+"ru": "среда",
+"en": "Wednesday",
+"nl": "woensdag"
+}
+},
+{
+"w": {
+"ru": "четверг",
+"en": "Thursday",
+"nl": "donderdag"
+}
+},
+{
+"w": {
+"ru": "пятница",
+"en": "Friday",
+"nl": "vrijdag"
+}
+},
+{
+"w": {
+"ru": "суббота",
+"en": "Saturday",
+"nl": "zaterdag"
+}
+},
+{
+"w": {
+"ru": "воскресенье",
+"en": "Sunday",
+"nl": "zondag"
+}
+}
+]
+},
+{
+"id": "months",
+"tier": 1,
+"tag": "time",
+"name": {
+"ru": "Месяцы",
+"en": "Months",
+"nl": "Maanden"
+},
+"items": [
+{
+"w": {
+"ru": "январь",
+"en": "January",
+"nl": "januari"
+}
+},
+{
+"w": {
+"ru": "март",
+"en": "March",
+"nl": "maart"
+}
+},
+{
+"w": {
+"ru": "май",
+"en": "May",
+"nl": "mei"
+}
+},
+{
+"w": {
+"ru": "июль",
+"en": "July",
+"nl": "juli"
+}
+},
+{
+"w": {
+"ru": "август",
+"en": "August",
+"nl": "augustus"
+}
+},
+{
+"w": {
+"ru": "октябрь",
+"en": "October",
+"nl": "oktober"
+}
+},
+{
+"w": {
+"ru": "декабрь",
+"en": "December",
+"nl": "december"
+}
+}
+]
+},
+{
+"id": "gadgets",
+"tier": 1,
+"tag": "home",
+"name": {
+"ru": "Электроника",
+"en": "Electronics",
+"nl": "Elektronica"
+},
+"items": [
+{
+"w": {
+"ru": "телефон",
+"en": "phone",
+"nl": "telefoon"
+},
+"e": "1f4f1"
+},
+{
+"w": {
+"ru": "ноутбук",
+"en": "laptop",
+"nl": "laptop"
+},
+"e": "1f4bb"
+},
+{
+"w": {
+"ru": "телевизор",
+"en": "television",
+"nl": "televisie"
+},
+"e": "1f4fa"
+},
+{
+"w": {
+"ru": "фотоаппарат",
+"en": "camera",
+"nl": "camera"
+},
+"e": "1f4f7"
+},
+{
+"w": {
+"ru": "радио",
+"en": "radio",
+"nl": "radio"
+},
+"e": "1f4fb"
+},
+{
+"w": {
+"ru": "принтер",
+"en": "printer",
+"nl": "printer"
+},
+"e": "1f5a8"
+},
+{
+"w": {
+"ru": "наушники",
+"en": "headphones",
+"nl": "koptelefoon"
+},
+"e": "1f3a7"
+},
+{
+"w": {
+"ru": "планшет",
+"en": "tablet",
+"nl": "tablet"
+}
+}
+]
+},
+{
+"id": "buildings",
+"tier": 1,
+"tag": "places",
+"name": {
+"ru": "Здания",
+"en": "Buildings",
+"nl": "Gebouwen"
+},
+"items": [
+{
+"w": {
+"ru": "школа",
+"en": "school",
+"nl": "school"
+},
+"e": "1f3eb"
+},
+{
+"w": {
+"ru": "больница",
+"en": "hospital",
+"nl": "ziekenhuis"
+},
+"e": "1f3e5"
+},
+{
+"w": {
+"ru": "банк",
+"en": "bank",
+"nl": "bankgebouw"
+},
+"e": "1f3e6"
+},
+{
+"w": {
+"ru": "церковь",
+"en": "church",
+"nl": "kerk"
+},
+"e": "26ea"
+},
+{
+"w": {
+"ru": "замок",
+"en": "castle",
+"nl": "kasteel"
+},
+"e": "1f3f0"
+},
+{
+"w": {
+"ru": "завод",
+"en": "factory",
+"nl": "fabriek"
+},
+"e": "1f3ed"
+},
+{
+"w": {
+"ru": "отель",
+"en": "hotel",
+"nl": "hotel"
+},
+"e": "1f3e8"
+},
+{
+"w": {
+"ru": "стадион",
+"en": "stadium",
+"nl": "stadion"
+},
+"e": "1f3df"
+}
+]
+},
+{
+"id": "rooms",
+"tier": 1,
+"tag": "home",
+"name": {
+"ru": "Комнаты",
+"en": "Rooms",
+"nl": "Kamers"
+},
+"items": [
+{
+"w": {
+"ru": "кухня",
+"en": "kitchen",
+"nl": "keuken"
+}
+},
+{
+"w": {
+"ru": "спальня",
+"en": "bedroom",
+"nl": "slaapkamer"
+}
+},
+{
+"w": {
+"ru": "ванная",
+"en": "bathroom",
+"nl": "badkamer"
+}
+},
+{
+"w": {
+"ru": "чердак",
+"en": "attic",
+"nl": "zolder"
+}
+},
+{
+"w": {
+"ru": "подвал",
+"en": "cellar",
+"nl": "kelder"
+}
+},
+{
+"w": {
+"ru": "прихожая",
+"en": "hallway",
+"nl": "gang"
+}
+},
+{
+"w": {
+"ru": "гостиная",
+"en": "lounge",
+"nl": "woonkamer"
+}
+},
+{
+"w": {
+"ru": "балкон",
+"en": "balcony",
+"nl": "balkon"
+}
+}
+]
+},
+{
+"id": "countries",
+"tier": 1,
+"tag": "geo",
+"name": {
+"ru": "Страны",
+"en": "Countries",
+"nl": "Landen"
+},
+"items": [
+{
+"w": {
+"ru": "Франция",
+"en": "France",
+"nl": "Frankrijk"
+},
+"e": "1f1eb-1f1f7"
+},
+{
+"w": {
+"ru": "Италия",
+"en": "Italy",
+"nl": "Italië"
+},
+"e": "1f1ee-1f1f9"
+},
+{
+"w": {
+"ru": "Япония",
+"en": "Japan",
+"nl": "Japan"
+},
+"e": "1f1ef-1f1f5"
+},
+{
+"w": {
+"ru": "Бразилия",
+"en": "Brazil",
+"nl": "Brazilië"
+},
+"e": "1f1e7-1f1f7"
+},
+{
+"w": {
+"ru": "Канада",
+"en": "Canada",
+"nl": "Canada"
+},
+"e": "1f1e8-1f1e6"
+},
+{
+"w": {
+"ru": "Египет",
+"en": "Egypt",
+"nl": "Egypte"
+},
+"e": "1f1ea-1f1ec"
+},
+{
+"w": {
+"ru": "Индия",
+"en": "India",
+"nl": "India"
+},
+"e": "1f1ee-1f1f3"
+},
+{
+"w": {
+"ru": "Норвегия",
+"en": "Norway",
+"nl": "Noorwegen"
+},
+"e": "1f1f3-1f1f4"
+}
+]
+},
+{
+"id": "planets",
+"tier": 1,
+"tag": "space",
+"name": {
+"ru": "Планеты",
+"en": "Planets",
+"nl": "Planeten"
+},
+"items": [
+{
+"w": {
+"ru": "Меркурий",
+"en": "Mercury",
+"nl": "Mercurius"
+}
+},
+{
+"w": {
+"ru": "Венера",
+"en": "Venus",
+"nl": "Venus"
+}
+},
+{
+"w": {
+"ru": "Марс",
+"en": "Mars",
+"nl": "Mars"
+}
+},
+{
+"w": {
+"ru": "Юпитер",
+"en": "Jupiter",
+"nl": "Jupiter"
+}
+},
+{
+"w": {
+"ru": "Сатурн",
+"en": "Saturn",
+"nl": "Saturnus"
+},
+"e": "1fa90"
+},
+{
+"w": {
+"ru": "Уран",
+"en": "Uranus",
+"nl": "Uranus"
+}
+},
+{
+"w": {
+"ru": "Нептун",
+"en": "Neptune",
+"nl": "Neptunus"
+}
+},
+{
+"w": {
+"ru": "Земля",
+"en": "Earth",
+"nl": "Aarde"
+},
+"e": "1f30d"
+}
+]
+},
+{
+"id": "landforms",
+"tier": 1,
+"tag": "nature",
+"name": {
+"ru": "Рельеф",
+"en": "Landscape",
+"nl": "Landschap"
+},
+"items": [
+{
+"w": {
+"ru": "гора",
+"en": "mountain",
+"nl": "berg"
+},
+"e": "26f0"
+},
+{
+"w": {
+"ru": "озеро",
+"en": "lake",
+"nl": "meer"
+}
+},
+{
+"w": {
+"ru": "пустыня",
+"en": "desert",
+"nl": "woestijn"
+},
+"e": "1f3dc"
+},
+{
+"w": {
+"ru": "остров",
+"en": "island",
+"nl": "eiland"
+},
+"e": "1f3dd"
+},
+{
+"w": {
+"ru": "вулкан",
+"en": "volcano",
+"nl": "vulkaan"
+},
+"e": "1f30b"
+},
+{
+"w": {
+"ru": "долина",
+"en": "valley",
+"nl": "vallei"
+}
+},
+{
+"w": {
+"ru": "каньон",
+"en": "canyon",
+"nl": "kloof"
+}
+},
+{
+"w": {
+"ru": "ледник",
+"en": "glacier",
+"nl": "gletsjer"
+}
+}
+]
+},
+{
+"id": "capitals",
+"tier": 2,
+"tag": "geo",
+"name": {
+"ru": "Столицы",
+"en": "Capital cities",
+"nl": "Hoofdsteden"
+},
+"items": [
+{
+"w": {
+"ru": "Париж",
+"en": "Paris",
+"nl": "Parijs"
+}
+},
+{
+"w": {
+"ru": "Рим",
+"en": "Rome",
+"nl": "Rome"
+}
+},
+{
+"w": {
+"ru": "Токио",
+"en": "Tokyo",
+"nl": "Tokio"
+}
+},
+{
+"w": {
+"ru": "Мадрид",
+"en": "Madrid",
+"nl": "Madrid"
+}
+},
+{
+"w": {
+"ru": "Берлин",
+"en": "Berlin",
+"nl": "Berlijn"
+}
+},
+{
+"w": {
+"ru": "Каир",
+"en": "Cairo",
+"nl": "Caïro"
+}
+},
+{
+"w": {
+"ru": "Осло",
+"en": "Oslo",
+"nl": "Oslo"
+}
+},
+{
+"w": {
+"ru": "Вена",
+"en": "Vienna",
+"nl": "Wenen"
+}
+}
+]
+},
+{
+"id": "rivers",
+"tier": 2,
+"tag": "geo",
+"name": {
+"ru": "Реки",
+"en": "Rivers",
+"nl": "Rivieren"
+},
+"items": [
+{
+"w": {
+"ru": "Нил",
+"en": "Nile",
+"nl": "Nijl"
+}
+},
+{
+"w": {
+"ru": "Амазонка",
+"en": "Amazon",
+"nl": "Amazone"
+}
+},
+{
+"w": {
+"ru": "Дунай",
+"en": "Danube",
+"nl": "Donau"
+}
+},
+{
+"w": {
+"ru": "Волга",
+"en": "Volga",
+"nl": "Wolga"
+}
+},
+{
+"w": {
+"ru": "Рейн",
+"en": "Rhine",
+"nl": "Rijn"
+}
+},
+{
+"w": {
+"ru": "Темза",
+"en": "Thames",
+"nl": "Theems"
+}
+},
+{
+"w": {
+"ru": "Ганг",
+"en": "Ganges",
+"nl": "Ganges"
+}
+},
+{
+"w": {
+"ru": "Сена",
+"en": "Seine",
+"nl": "Seine"
+}
+}
+]
+},
+{
+"id": "metals",
+"tier": 2,
+"tag": "science",
+"name": {
+"ru": "Металлы",
+"en": "Metals",
+"nl": "Metalen"
+},
+"items": [
+{
+"w": {
+"ru": "железо",
+"en": "iron",
+"nl": "ijzer"
+}
+},
+{
+"w": {
+"ru": "медь",
+"en": "copper",
+"nl": "koper"
+}
+},
+{
+"w": {
+"ru": "золото",
+"en": "gold",
+"nl": "goud"
+}
+},
+{
+"w": {
+"ru": "серебро",
+"en": "silver",
+"nl": "zilver"
+}
+},
+{
+"w": {
+"ru": "олово",
+"en": "tin",
+"nl": "tin"
+}
+},
+{
+"w": {
+"ru": "свинец",
+"en": "lead",
+"nl": "lood"
+}
+},
+{
+"w": {
+"ru": "цинк",
+"en": "zinc",
+"nl": "zink"
+}
+},
+{
+"w": {
+"ru": "алюминий",
+"en": "aluminium",
+"nl": "aluminium"
+}
+}
+]
+},
+{
+"id": "gems",
+"tier": 2,
+"tag": "science",
+"name": {
+"ru": "Драгоценные камни",
+"en": "Gemstones",
+"nl": "Edelstenen"
+},
+"items": [
+{
+"w": {
+"ru": "алмаз",
+"en": "diamond",
+"nl": "diamant"
+},
+"e": "1f48e"
+},
+{
+"w": {
+"ru": "рубин",
+"en": "ruby",
+"nl": "robijn"
+}
+},
+{
+"w": {
+"ru": "изумруд",
+"en": "emerald",
+"nl": "smaragd"
+}
+},
+{
+"w": {
+"ru": "сапфир",
+"en": "sapphire",
+"nl": "saffier"
+}
+},
+{
+"w": {
+"ru": "топаз",
+"en": "topaz",
+"nl": "topaas"
+}
+},
+{
+"w": {
+"ru": "аметист",
+"en": "amethyst",
+"nl": "amethist"
+}
+},
+{
+"w": {
+"ru": "опал",
+"en": "opal",
+"nl": "opaal"
+}
+},
+{
+"w": {
+"ru": "агат",
+"en": "agate",
+"nl": "agaat"
+}
+}
+]
+},
+{
+"id": "spices",
+"tier": 2,
+"tag": "food",
+"name": {
+"ru": "Специи",
+"en": "Spices",
+"nl": "Specerijen"
+},
+"items": [
+{
+"w": {
+"ru": "перец",
+"en": "pepper",
+"nl": "peper"
+}
+},
+{
+"w": {
+"ru": "корица",
+"en": "cinnamon",
+"nl": "kaneel"
+}
+},
+{
+"w": {
+"ru": "имбирь",
+"en": "ginger",
+"nl": "gember"
+}
+},
+{
+"w": {
+"ru": "шафран",
+"en": "saffron",
+"nl": "saffraan"
+}
+},
+{
+"w": {
+"ru": "ваниль",
+"en": "vanilla",
+"nl": "vanille"
+}
+},
+{
+"w": {
+"ru": "мускат",
+"en": "nutmeg",
+"nl": "nootmuskaat"
+}
+},
+{
+"w": {
+"ru": "гвоздика",
+"en": "clove",
+"nl": "kruidnagel"
+}
+},
+{
+"w": {
+"ru": "куркума",
+"en": "turmeric",
+"nl": "kurkuma"
+}
+}
+]
+},
+{
+"id": "nuts",
+"tier": 2,
+"tag": "food",
+"name": {
+"ru": "Орехи",
+"en": "Nuts",
+"nl": "Noten"
+},
+"items": [
+{
+"w": {
+"ru": "миндаль",
+"en": "almond",
+"nl": "amandel"
+}
+},
+{
+"w": {
+"ru": "фундук",
+"en": "hazelnut",
+"nl": "hazelnoot"
+}
+},
+{
+"w": {
+"ru": "кешью",
+"en": "cashew",
+"nl": "cashewnoot"
+}
+},
+{
+"w": {
+"ru": "фисташка",
+"en": "pistachio",
+"nl": "pistache"
+}
+},
+{
+"w": {
+"ru": "арахис",
+"en": "peanut",
+"nl": "pinda"
+},
+"e": "1f95c"
+},
+{
+"w": {
+"ru": "каштан",
+"en": "chestnut",
+"nl": "kastanje"
+},
+"e": "1f330"
+},
+{
+"w": {
+"ru": "пекан",
+"en": "pecan",
+"nl": "pecannoot"
+}
+},
+{
+"w": {
+"ru": "кокос",
+"en": "coconut",
+"nl": "kokosnoot"
+},
+"e": "1f965"
+}
+]
+},
+{
+"id": "dances",
+"tier": 2,
+"tag": "music",
+"name": {
+"ru": "Танцы",
+"en": "Dances",
+"nl": "Dansen"
+},
+"items": [
+{
+"w": {
+"ru": "вальс",
+"en": "waltz",
+"nl": "wals"
+}
+},
+{
+"w": {
+"ru": "танго",
+"en": "tango",
+"nl": "tango"
+}
+},
+{
+"w": {
+"ru": "сальса",
+"en": "salsa",
+"nl": "salsa"
+}
+},
+{
+"w": {
+"ru": "полька",
+"en": "polka",
+"nl": "polka"
+}
+},
+{
+"w": {
+"ru": "самба",
+"en": "samba",
+"nl": "samba"
+}
+},
+{
+"w": {
+"ru": "фокстрот",
+"en": "foxtrot",
+"nl": "foxtrot"
+}
+},
+{
+"w": {
+"ru": "балет",
+"en": "ballet",
+"nl": "ballet"
+}
+},
+{
+"w": {
+"ru": "фламенко",
+"en": "flamenco",
+"nl": "flamencodans"
+}
+}
+]
+},
+{
+"id": "genres",
+"tier": 2,
+"tag": "music",
+"name": {
+"ru": "Музыкальные жанры",
+"en": "Music genres",
+"nl": "Muziekgenres"
+},
+"items": [
+{
+"w": {
+"ru": "джаз",
+"en": "jazz",
+"nl": "jazz"
+}
+},
+{
+"w": {
+"ru": "рок",
+"en": "rock",
+"nl": "rock"
+}
+},
+{
+"w": {
+"ru": "блюз",
+"en": "blues",
+"nl": "blues"
+}
+},
+{
+"w": {
+"ru": "опера",
+"en": "opera",
+"nl": "opera"
+}
+},
+{
+"w": {
+"ru": "регги",
+"en": "reggae",
+"nl": "reggae"
+}
+},
+{
+"w": {
+"ru": "техно",
+"en": "techno",
+"nl": "techno"
+}
+},
+{
+"w": {
+"ru": "панк",
+"en": "punk",
+"nl": "punk"
+}
+},
+{
+"w": {
+"ru": "диско",
+"en": "disco",
+"nl": "disco"
+}
+}
+]
+},
+{
+"id": "boardgames",
+"tier": 2,
+"tag": "games",
+"name": {
+"ru": "Настольные игры",
+"en": "Board & card games",
+"nl": "Bord- en kaartspellen"
+},
+"items": [
+{
+"w": {
+"ru": "шахматы",
+"en": "chess",
+"nl": "schaken"
+}
+},
+{
+"w": {
+"ru": "шашки",
+"en": "checkers",
+"nl": "dammen"
+}
+},
+{
+"w": {
+"ru": "покер",
+"en": "poker",
+"nl": "poker"
+}
+},
+{
+"w": {
+"ru": "домино",
+"en": "dominoes",
+"nl": "domino"
+}
+},
+{
+"w": {
+"ru": "нарды",
+"en": "backgammon",
+"nl": "backgammon"
+}
+},
+{
+"w": {
+"ru": "бридж",
+"en": "bridge",
+"nl": "bridge"
+}
+},
+{
+"w": {
+"ru": "лото",
+"en": "bingo",
+"nl": "bingo"
+}
+},
+{
+"w": {
+"ru": "маджонг",
+"en": "mahjong",
+"nl": "mahjong"
+}
+}
+]
+},
+{
+"id": "chess",
+"tier": 2,
+"tag": "games",
+"name": {
+"ru": "Шахматные фигуры",
+"en": "Chess pieces",
+"nl": "Schaakstukken"
+},
+"items": [
+{
+"w": {
+"ru": "король",
+"en": "king",
+"nl": "koning"
+}
+},
+{
+"w": {
+"ru": "ферзь",
+"en": "queen",
+"nl": "dame"
+}
+},
+{
+"w": {
+"ru": "ладья",
+"en": "rook",
+"nl": "toren"
+}
+},
+{
+"w": {
+"ru": "слон",
+"en": "bishop",
+"nl": "loper"
+}
+},
+{
+"w": {
+"ru": "конь",
+"en": "knight",
+"nl": "paard"
+}
+},
+{
+"w": {
+"ru": "пешка",
+"en": "pawn",
+"nl": "pion"
+}
+}
+]
+},
+{
+"id": "zodiac",
+"tier": 2,
+"tag": "space",
+"name": {
+"ru": "Знаки зодиака",
+"en": "Zodiac signs",
+"nl": "Sterrenbeelden"
+},
+"items": [
+{
+"w": {
+"ru": "Овен",
+"en": "Aries",
+"nl": "Ram"
+}
+},
+{
+"w": {
+"ru": "Телец",
+"en": "Taurus",
+"nl": "Stier"
+}
+},
+{
+"w": {
+"ru": "Близнецы",
+"en": "Gemini",
+"nl": "Tweelingen"
+}
+},
+{
+"w": {
+"ru": "Рак",
+"en": "Cancer",
+"nl": "Kreeft"
+}
+},
+{
+"w": {
+"ru": "Лев",
+"en": "Leo",
+"nl": "Leeuw"
+}
+},
+{
+"w": {
+"ru": "Дева",
+"en": "Virgo",
+"nl": "Maagd"
+}
+},
+{
+"w": {
+"ru": "Весы",
+"en": "Libra",
+"nl": "Weegschaal"
+}
+},
+{
+"w": {
+"ru": "Скорпион",
+"en": "Scorpio",
+"nl": "Schorpioen"
+}
+}
+]
+},
+{
+"id": "gods",
+"tier": 2,
+"tag": "myth",
+"name": {
+"ru": "Греческие боги",
+"en": "Greek gods",
+"nl": "Griekse goden"
+},
+"items": [
+{
+"w": {
+"ru": "Зевс",
+"en": "Zeus",
+"nl": "Zeus"
+}
+},
+{
+"w": {
+"ru": "Гера",
+"en": "Hera",
+"nl": "Hera"
+}
+},
+{
+"w": {
+"ru": "Аполлон",
+"en": "Apollo",
+"nl": "Apollo"
+}
+},
+{
+"w": {
+"ru": "Афина",
+"en": "Athena",
+"nl": "Athene"
+}
+},
+{
+"w": {
+"ru": "Арес",
+"en": "Ares",
+"nl": "Ares"
+}
+},
+{
+"w": {
+"ru": "Посейдон",
+"en": "Poseidon",
+"nl": "Poseidon"
+}
+},
+{
+"w": {
+"ru": "Гермес",
+"en": "Hermes",
+"nl": "Hermes"
+}
+},
+{
+"w": {
+"ru": "Афродита",
+"en": "Aphrodite",
+"nl": "Aphrodite"
+}
+}
+]
+},
+{
+"id": "money",
+"tier": 2,
+"tag": "abstract",
+"name": {
+"ru": "Валюты",
+"en": "Currencies",
+"nl": "Valuta"
+},
+"items": [
+{
+"w": {
+"ru": "доллар",
+"en": "dollar",
+"nl": "dollar"
+}
+},
+{
+"w": {
+"ru": "евро",
+"en": "euro",
+"nl": "euro"
+}
+},
+{
+"w": {
+"ru": "фунт",
+"en": "pound",
+"nl": "pond"
+}
+},
+{
+"w": {
+"ru": "иена",
+"en": "yen",
+"nl": "yen"
+}
+},
+{
+"w": {
+"ru": "рубль",
+"en": "ruble",
+"nl": "roebel"
+}
+},
+{
+"w": {
+"ru": "франк",
+"en": "franc",
+"nl": "frank"
+}
+},
+{
+"w": {
+"ru": "песо",
+"en": "peso",
+"nl": "peso"
+}
+},
+{
+"w": {
+"ru": "рупия",
+"en": "rupee",
+"nl": "roepie"
+}
+}
+]
+},
+{
+"id": "units",
+"tier": 2,
+"tag": "science",
+"name": {
+"ru": "Единицы измерения",
+"en": "Units of measurement",
+"nl": "Meeteenheden"
+},
+"items": [
+{
+"w": {
+"ru": "метр",
+"en": "metre",
+"nl": "meter"
+}
+},
+{
+"w": {
+"ru": "литр",
+"en": "litre",
+"nl": "liter"
+}
+},
+{
+"w": {
+"ru": "грамм",
+"en": "gram",
+"nl": "gram"
+}
+},
+{
+"w": {
+"ru": "секунда",
+"en": "second",
+"nl": "seconde"
+}
+},
+{
+"w": {
+"ru": "вольт",
+"en": "volt",
+"nl": "volt"
+}
+},
+{
+"w": {
+"ru": "ватт",
+"en": "watt",
+"nl": "watt"
+}
+},
+{
+"w": {
+"ru": "герц",
+"en": "hertz",
+"nl": "hertz"
+}
+},
+{
+"w": {
+"ru": "джоуль",
+"en": "joule",
+"nl": "joule"
+}
+}
+]
+},
+{
+"id": "fabrics",
+"tier": 2,
+"tag": "things",
+"name": {
+"ru": "Ткани",
+"en": "Fabrics",
+"nl": "Stoffen"
+},
+"items": [
+{
+"w": {
+"ru": "шёлк",
+"en": "silk",
+"nl": "zijde"
+}
+},
+{
+"w": {
+"ru": "шерсть",
+"en": "wool",
+"nl": "wol"
+}
+},
+{
+"w": {
+"ru": "хлопок",
+"en": "cotton",
+"nl": "katoen"
+}
+},
+{
+"w": {
+"ru": "лён",
+"en": "linen",
+"nl": "linnen"
+}
+},
+{
+"w": {
+"ru": "бархат",
+"en": "velvet",
+"nl": "fluweel"
+}
+},
+{
+"w": {
+"ru": "деним",
+"en": "denim",
+"nl": "denim"
+}
+},
+{
+"w": {
+"ru": "атлас",
+"en": "satin",
+"nl": "satijn"
+}
+},
+{
+"w": {
+"ru": "вельвет",
+"en": "corduroy",
+"nl": "ribfluweel"
+}
+}
+]
+},
+{
+"id": "dogs",
+"tier": 2,
+"tag": "animals",
+"name": {
+"ru": "Породы собак",
+"en": "Dog breeds",
+"nl": "Hondenrassen"
+},
+"items": [
+{
+"w": {
+"ru": "пудель",
+"en": "poodle",
+"nl": "poedel"
+},
+"e": "1f429"
+},
+{
+"w": {
+"ru": "бульдог",
+"en": "bulldog",
+"nl": "buldog"
+}
+},
+{
+"w": {
+"ru": "такса",
+"en": "dachshund",
+"nl": "teckel"
+}
+},
+{
+"w": {
+"ru": "хаски",
+"en": "husky",
+"nl": "husky"
+}
+},
+{
+"w": {
+"ru": "лабрадор",
+"en": "labrador",
+"nl": "labrador"
+}
+},
+{
+"w": {
+"ru": "бигль",
+"en": "beagle",
+"nl": "beagle"
+}
+},
+{
+"w": {
+"ru": "колли",
+"en": "collie",
+"nl": "collie"
+}
+},
+{
+"w": {
+"ru": "мопс",
+"en": "pug",
+"nl": "mopshond"
+}
+}
+]
+},
+{
+"id": "fish",
+"tier": 2,
+"tag": "animals",
+"name": {
+"ru": "Рыбы",
+"en": "Fish",
+"nl": "Vissen"
+},
+"items": [
+{
+"w": {
+"ru": "лосось",
+"en": "salmon",
+"nl": "zalm"
+}
+},
+{
+"w": {
+"ru": "форель",
+"en": "trout",
+"nl": "forel"
+}
+},
+{
+"w": {
+"ru": "щука",
+"en": "pike",
+"nl": "snoek"
+}
+},
+{
+"w": {
+"ru": "карп",
+"en": "carp",
+"nl": "karper"
+}
+},
+{
+"w": {
+"ru": "треска",
+"en": "cod",
+"nl": "kabeljauw"
+}
+},
+{
+"w": {
+"ru": "тунец",
+"en": "tuna",
+"nl": "tonijn"
+}
+},
+{
+"w": {
+"ru": "сельдь",
+"en": "herring",
+"nl": "haring"
+}
+},
+{
+"w": {
+"ru": "окунь",
+"en": "perch",
+"nl": "baars"
+}
+}
+]
+},
+{
+"id": "cheese",
+"tier": 2,
+"tag": "food",
+"name": {
+"ru": "Сыры",
+"en": "Cheeses",
+"nl": "Kazen"
+},
+"items": [
+{
+"w": {
+"ru": "чеддер",
+"en": "cheddar",
+"nl": "cheddar"
+}
+},
+{
+"w": {
+"ru": "бри",
+"en": "brie",
+"nl": "brie"
+}
+},
+{
+"w": {
+"ru": "гауда",
+"en": "gouda",
+"nl": "gouda"
+}
+},
+{
+"w": {
+"ru": "пармезан",
+"en": "parmesan",
+"nl": "parmezaan"
+}
+},
+{
+"w": {
+"ru": "моцарелла",
+"en": "mozzarella",
+"nl": "mozzarella"
+}
+},
+{
+"w": {
+"ru": "фета",
+"en": "feta",
+"nl": "feta"
+}
+},
+{
+"w": {
+"ru": "камамбер",
+"en": "camembert",
+"nl": "camembert"
+}
+},
+{
+"w": {
+"ru": "эдам",
+"en": "edam",
+"nl": "edammer"
+}
+}
+]
+},
+{
+"id": "emotions",
+"tier": 2,
+"tag": "abstract",
+"name": {
+"ru": "Эмоции",
+"en": "Emotions",
+"nl": "Emoties"
+},
+"items": [
+{
+"w": {
+"ru": "радость",
+"en": "joy",
+"nl": "vreugde"
+}
+},
+{
+"w": {
+"ru": "грусть",
+"en": "sadness",
+"nl": "verdriet"
+}
+},
+{
+"w": {
+"ru": "гнев",
+"en": "anger",
+"nl": "woede"
+}
+},
+{
+"w": {
+"ru": "страх",
+"en": "fear",
+"nl": "angst"
+}
+},
+{
+"w": {
+"ru": "удивление",
+"en": "surprise",
+"nl": "verbazing"
+}
+},
+{
+"w": {
+"ru": "стыд",
+"en": "shame",
+"nl": "schaamte"
+}
+},
+{
+"w": {
+"ru": "зависть",
+"en": "envy",
+"nl": "jaloezie"
+}
+},
+{
+"w": {
+"ru": "гордость",
+"en": "pride",
+"nl": "trots"
+}
+}
+]
+},
+{
+"id": "creatures",
+"tier": 2,
+"tag": "myth",
+"name": {
+"ru": "Сказочные существа",
+"en": "Mythical creatures",
+"nl": "Fabeldieren"
+},
+"items": [
+{
+"w": {
+"ru": "дракон",
+"en": "dragon",
+"nl": "draak"
+},
+"e": "1f409"
+},
+{
+"w": {
+"ru": "единорог",
+"en": "unicorn",
+"nl": "eenhoorn"
+},
+"e": "1f984"
+},
+{
+"w": {
+"ru": "русалка",
+"en": "mermaid",
+"nl": "zeemeermin"
+}
+},
+{
+"w": {
+"ru": "эльф",
+"en": "elf",
+"nl": "elf"
+}
+},
+{
+"w": {
+"ru": "гном",
+"en": "gnome",
+"nl": "kabouter"
+}
+},
+{
+"w": {
+"ru": "великан",
+"en": "giant",
+"nl": "reus"
+}
+},
+{
+"w": {
+"ru": "фея",
+"en": "fairy",
+"nl": "fee"
+}
+},
+{
+"w": {
+"ru": "тролль",
+"en": "troll",
+"nl": "trol"
+},
+"e": "1f9cc"
+}
+]
+},
+{
+"id": "cosmos",
+"tier": 2,
+"tag": "space",
+"name": {
+"ru": "Космос",
+"en": "Outer space",
+"nl": "Heelal"
+},
+"items": [
+{
+"w": {
+"ru": "звезда",
+"en": "star",
+"nl": "ster"
+},
+"e": "2b50"
+},
+{
+"w": {
+"ru": "комета",
+"en": "comet",
+"nl": "komeet"
+},
+"e": "2604"
+},
+{
+"w": {
+"ru": "астероид",
+"en": "asteroid",
+"nl": "asteroïde"
+}
+},
+{
+"w": {
+"ru": "галактика",
+"en": "galaxy",
+"nl": "sterrenstelsel"
+},
+"e": "1f30c"
+},
+{
+"w": {
+"ru": "туманность",
+"en": "nebula",
+"nl": "nevel"
+}
+},
+{
+"w": {
+"ru": "спутник",
+"en": "satellite",
+"nl": "satelliet"
+},
+"e": "1f6f0"
+},
+{
+"w": {
+"ru": "метеор",
+"en": "meteor",
+"nl": "meteoor"
+}
+},
+{
+"w": {
+"ru": "квазар",
+"en": "quasar",
+"nl": "quasar"
+}
+}
+]
+},
+{
+"id": "reds",
+"tier": 2,
+"tag": "colors",
+"name": {
+"ru": "Оттенки красного",
+"en": "Shades of red",
+"nl": "Roodtinten"
+},
+"items": [
+{
+"w": {
+"ru": "алый",
+"en": "scarlet",
+"nl": "scharlaken"
+},
+"c": "#FF2400"
+},
+{
+"w": {
+"ru": "бордовый",
+"en": "burgundy",
+"nl": "bordeaux"
+},
+"c": "#800020"
+},
+{
+"w": {
+"ru": "малиновый",
+"en": "crimson",
+"nl": "karmozijn"
+},
+"c": "#DC143C"
+},
+{
+"w": {
+"ru": "коралловый",
+"en": "coral",
+"nl": "koraalrood"
+},
+"c": "#FF7F50"
+},
+{
+"w": {
+"ru": "розовый",
+"en": "pink",
+"nl": "roze"
+},
+"c": "#FFB6C8"
+},
+{
+"w": {
+"ru": "терракотовый",
+"en": "terracotta",
+"nl": "terracotta"
+},
+"c": "#E2725B"
+}
+]
+},
+{
+"id": "blues",
+"tier": 2,
+"tag": "colors",
+"name": {
+"ru": "Оттенки синего",
+"en": "Shades of blue",
+"nl": "Blauwtinten"
+},
+"items": [
+{
+"w": {
+"ru": "лазурный",
+"en": "azure",
+"nl": "azuur"
+},
+"c": "#007FFF"
+},
+{
+"w": {
+"ru": "бирюзовый",
+"en": "turquoise",
+"nl": "turkoois"
+},
+"c": "#30D5C8"
+},
+{
+"w": {
+"ru": "индиго",
+"en": "indigo",
+"nl": "indigo"
+},
+"c": "#4B0082"
+},
+{
+"w": {
+"ru": "ультрамарин",
+"en": "ultramarine",
+"nl": "ultramarijn"
+},
+"c": "#120A8F"
+},
+{
+"w": {
+"ru": "васильковый",
+"en": "cornflower",
+"nl": "korenbloemblauw"
+},
+"c": "#6495ED"
+},
+{
+"w": {
+"ru": "голубой",
+"en": "sky blue",
+"nl": "hemelsblauw"
+},
+"c": "#87CEEB"
+},
+{
+"w": {
+"ru": "кобальтовый",
+"en": "cobalt",
+"nl": "kobalt"
+},
+"c": "#0047AB"
+}
+]
+},
+{
+"id": "greens",
+"tier": 2,
+"tag": "colors",
+"name": {
+"ru": "Оттенки зелёного",
+"en": "Shades of green",
+"nl": "Groentinten"
+},
+"items": [
+{
+"w": {
+"ru": "изумрудный",
+"en": "emerald green",
+"nl": "smaragdgroen"
+},
+"c": "#50C878"
+},
+{
+"w": {
+"ru": "оливковый",
+"en": "olive",
+"nl": "olijfgroen"
+},
+"c": "#808000"
+},
+{
+"w": {
+"ru": "лаймовый",
+"en": "lime",
+"nl": "limoengroen"
+},
+"c": "#BFFF00"
+},
+{
+"w": {
+"ru": "мятный",
+"en": "mint",
+"nl": "mintgroen"
+},
+"c": "#98FF98"
+},
+{
+"w": {
+"ru": "хаки",
+"en": "khaki",
+"nl": "kaki"
+},
+"c": "#78866B"
+},
+{
+"w": {
+"ru": "малахитовый",
+"en": "malachite",
+"nl": "malachiet"
+},
+"c": "#0BDA51"
+},
+{
+"w": {
+"ru": "фисташковый",
+"en": "pistachio green",
+"nl": "pistachegroen"
+},
+"c": "#93C572"
+}
+]
+},
+{
+"id": "yellows",
+"tier": 2,
+"tag": "colors",
+"name": {
+"ru": "Оттенки жёлтого",
+"en": "Shades of yellow",
+"nl": "Geeltinten"
+},
+"items": [
+{
+"w": {
+"ru": "лимонный",
+"en": "lemon yellow",
+"nl": "citroengeel"
+},
+"c": "#FFF44F"
+},
+{
+"w": {
+"ru": "янтарный",
+"en": "amber",
+"nl": "amber"
+},
+"c": "#FFBF00"
+},
+{
+"w": {
+"ru": "горчичный",
+"en": "mustard",
+"nl": "mosterdgeel"
+},
+"c": "#E1AD01"
+},
+{
+"w": {
+"ru": "песочный",
+"en": "sand",
+"nl": "zandkleur"
+},
+"c": "#C2B280"
+},
+{
+"w": {
+"ru": "золотистый",
+"en": "golden",
+"nl": "goudgeel"
+},
+"c": "#FFD700"
+},
+{
+"w": {
+"ru": "кремовый",
+"en": "cream",
+"nl": "crème"
+},
+"c": "#FFFDD0"
+},
+{
+"w": {
+"ru": "охра",
+"en": "ochre",
+"nl": "oker"
+},
+"c": "#CC7722"
+}
+]
+},
+{
+"id": "wp_ru_0",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Золотой, золотая, золотые…"
+},
+"items": [
+{
+"w": {
+"ru": "рыбка"
+}
+},
+{
+"w": {
+"ru": "середина"
+}
+},
+{
+"w": {
+"ru": "руки"
+}
+},
+{
+"w": {
+"ru": "сечение"
+}
+},
+{
+"w": {
+"ru": "осень"
+}
+},
+{
+"w": {
+"ru": "век"
+}
+},
+{
+"w": {
+"ru": "жила"
+}
+}
+]
+},
+{
+"id": "wp_ru_1",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Слова, где спрятался «кот»"
+},
+"items": [
+{
+"w": {
+"ru": "котлета"
+}
+},
+{
+"w": {
+"ru": "котлован"
+}
+},
+{
+"w": {
+"ru": "икота"
+}
+},
+{
+"w": {
+"ru": "щекотка"
+}
+},
+{
+"w": {
+"ru": "котомка"
+}
+},
+{
+"w": {
+"ru": "скотч"
+}
+}
+]
+},
+{
+"id": "wp_ru_2",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Морской, морская…"
+},
+"items": [
+{
+"w": {
+"ru": "конёк"
+}
+},
+{
+"w": {
+"ru": "узел"
+}
+},
+{
+"w": {
+"ru": "бой"
+}
+},
+{
+"w": {
+"ru": "капуста"
+}
+},
+{
+"w": {
+"ru": "свинка"
+}
+},
+{
+"w": {
+"ru": "болезнь"
+}
+},
+{
+"w": {
+"ru": "ёж"
+}
+}
+]
+},
+{
+"id": "wp_ru_3",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Белый, белая…"
+},
+"items": [
+{
+"w": {
+"ru": "ворона"
+}
+},
+{
+"w": {
+"ru": "горячка"
+}
+},
+{
+"w": {
+"ru": "ночь"
+}
+},
+{
+"w": {
+"ru": "флаг"
+}
+},
+{
+"w": {
+"ru": "стих"
+}
+},
+{
+"w": {
+"ru": "гриб"
+}
+},
+{
+"w": {
+"ru": "билет"
+}
+}
+]
+},
+{
+"id": "wp_ru_4",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Какой бывает ключ"
+},
+"items": [
+{
+"w": {
+"ru": "скрипичный"
+}
+},
+{
+"w": {
+"ru": "родниковый"
+}
+},
+{
+"w": {
+"ru": "разводной"
+}
+},
+{
+"w": {
+"ru": "басовый"
+}
+},
+{
+"w": {
+"ru": "запасной"
+}
+},
+{
+"w": {
+"ru": "электронный"
+}
+}
+]
+},
+{
+"id": "wp_ru_5",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Палиндромы"
+},
+"items": [
+{
+"w": {
+"ru": "шалаш"
+}
+},
+{
+"w": {
+"ru": "казак"
+}
+},
+{
+"w": {
+"ru": "топот"
+}
+},
+{
+"w": {
+"ru": "потоп"
+}
+},
+{
+"w": {
+"ru": "заказ"
+}
+},
+{
+"w": {
+"ru": "радар"
+}
+},
+{
+"w": {
+"ru": "довод"
+}
+}
+]
+},
+{
+"id": "wp_ru_6",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Можно завести"
+},
+"items": [
+{
+"w": {
+"ru": "будильник"
+}
+},
+{
+"w": {
+"ru": "мотор"
+}
+},
+{
+"w": {
+"ru": "знакомство"
+}
+},
+{
+"w": {
+"ru": "дневник"
+}
+},
+{
+"w": {
+"ru": "привычку"
+}
+},
+{
+"w": {
+"ru": "разговор"
+}
+}
+]
+},
+{
+"id": "wp_ru_7",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Железный, железная…"
+},
+"items": [
+{
+"w": {
+"ru": "дорога"
+}
+},
+{
+"w": {
+"ru": "занавес"
+}
+},
+{
+"w": {
+"ru": "хватка"
+}
+},
+{
+"w": {
+"ru": "леди"
+}
+},
+{
+"w": {
+"ru": "логика"
+}
+},
+{
+"w": {
+"ru": "дровосек"
+}
+},
+{
+"w": {
+"ru": "нервы"
+}
+}
+]
+},
+{
+"id": "wp_ru_8",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Слова, где спрятался «рот»"
+},
+"items": [
+{
+"w": {
+"ru": "ворота"
+}
+},
+{
+"w": {
+"ru": "сирота"
+}
+},
+{
+"w": {
+"ru": "оборот"
+}
+},
+{
+"w": {
+"ru": "папоротник"
+}
+},
+{
+"w": {
+"ru": "протокол"
+}
+},
+{
+"w": {
+"ru": "широта"
+}
+}
+]
+},
+{
+"id": "wp_ru_9",
+"tier": 3,
+"tag": "wordplay",
+"lang": "ru",
+"name": {
+"ru": "Какие бывают часы"
+},
+"items": [
+{
+"w": {
+"ru": "песочные"
+}
+},
+{
+"w": {
+"ru": "солнечные"
+}
+},
+{
+"w": {
+"ru": "наручные"
+}
+},
+{
+"w": {
+"ru": "настенные"
+}
+},
+{
+"w": {
+"ru": "карманные"
+}
+},
+{
+"w": {
+"ru": "башенные"
+}
+}
+]
+},
+{
+"id": "wp_en_0",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Golden …"
+},
+"items": [
+{
+"w": {
+"en": "retriever"
+}
+},
+{
+"w": {
+"en": "gate"
+}
+},
+{
+"w": {
+"en": "ratio"
+}
+},
+{
+"w": {
+"en": "goose"
+}
+},
+{
+"w": {
+"en": "rule"
+}
+},
+{
+"w": {
+"en": "ticket"
+}
+},
+{
+"w": {
+"en": "age"
+}
+}
+]
+},
+{
+"id": "wp_en_1",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Words hiding a \"cat\""
+},
+"items": [
+{
+"w": {
+"en": "vacation"
+}
+},
+{
+"w": {
+"en": "education"
+}
+},
+{
+"w": {
+"en": "delicate"
+}
+},
+{
+"w": {
+"en": "scatter"
+}
+},
+{
+"w": {
+"en": "catalog"
+}
+},
+{
+"w": {
+"en": "duplicate"
+}
+}
+]
+},
+{
+"id": "wp_en_2",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Palindromes"
+},
+"items": [
+{
+"w": {
+"en": "level"
+}
+},
+{
+"w": {
+"en": "radar"
+}
+},
+{
+"w": {
+"en": "kayak"
+}
+},
+{
+"w": {
+"en": "civic"
+}
+},
+{
+"w": {
+"en": "rotor"
+}
+},
+{
+"w": {
+"en": "madam"
+}
+},
+{
+"w": {
+"en": "refer"
+}
+}
+]
+},
+{
+"id": "wp_en_3",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Sea…"
+},
+"items": [
+{
+"w": {
+"en": "shell"
+}
+},
+{
+"w": {
+"en": "weed"
+}
+},
+{
+"w": {
+"en": "food"
+}
+},
+{
+"w": {
+"en": "gull"
+}
+},
+{
+"w": {
+"en": "side"
+}
+},
+{
+"w": {
+"en": "shore"
+}
+},
+{
+"w": {
+"en": "bed"
+}
+}
+]
+},
+{
+"id": "wp_en_4",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Fire…"
+},
+"items": [
+{
+"w": {
+"en": "place"
+}
+},
+{
+"w": {
+"en": "works"
+}
+},
+{
+"w": {
+"en": "wall"
+}
+},
+{
+"w": {
+"en": "wood"
+}
+},
+{
+"w": {
+"en": "proof"
+}
+},
+{
+"w": {
+"en": "arm"
+}
+},
+{
+"w": {
+"en": "fighter"
+}
+}
+]
+},
+{
+"id": "wp_en_5",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Words hiding a number"
+},
+"items": [
+{
+"w": {
+"en": "stone"
+}
+},
+{
+"w": {
+"en": "network"
+}
+},
+{
+"w": {
+"en": "often"
+}
+},
+{
+"w": {
+"en": "canine"
+}
+},
+{
+"w": {
+"en": "freight"
+}
+},
+{
+"w": {
+"en": "attend"
+}
+},
+{
+"w": {
+"en": "money"
+}
+}
+]
+},
+{
+"id": "wp_en_6",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Sounds like a letter"
+},
+"items": [
+{
+"w": {
+"en": "sea"
+}
+},
+{
+"w": {
+"en": "why"
+}
+},
+{
+"w": {
+"en": "you"
+}
+},
+{
+"w": {
+"en": "are"
+}
+},
+{
+"w": {
+"en": "cue"
+}
+},
+{
+"w": {
+"en": "jay"
+}
+},
+{
+"w": {
+"en": "pea"
+}
+}
+]
+},
+{
+"id": "wp_en_7",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Black…"
+},
+"items": [
+{
+"w": {
+"en": "board"
+}
+},
+{
+"w": {
+"en": "bird"
+}
+},
+{
+"w": {
+"en": "mail"
+}
+},
+{
+"w": {
+"en": "smith"
+}
+},
+{
+"w": {
+"en": "out"
+}
+},
+{
+"w": {
+"en": "list"
+}
+},
+{
+"w": {
+"en": "jack"
+}
+}
+]
+},
+{
+"id": "wp_en_8",
+"tier": 3,
+"tag": "wordplay",
+"lang": "en",
+"name": {
+"en": "Things you can break"
+},
+"items": [
+{
+"w": {
+"en": "heart"
+}
+},
+{
+"w": {
+"en": "record"
+}
+},
+{
+"w": {
+"en": "promise"
+}
+},
+{
+"w": {
+"en": "silence"
+}
+},
+{
+"w": {
+"en": "ice"
+}
+},
+{
+"w": {
+"en": "habit"
+}
+},
+{
+"w": {
+"en": "bread"
+}
+}
+]
+},
+{
+"id": "wp_nl_0",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Palindromen"
+},
+"items": [
+{
+"w": {
+"nl": "lepel"
+}
+},
+{
+"w": {
+"nl": "negen"
+}
+},
+{
+"w": {
+"nl": "kajak"
+}
+},
+{
+"w": {
+"nl": "radar"
+}
+},
+{
+"w": {
+"nl": "rotor"
+}
+},
+{
+"w": {
+"nl": "redder"
+}
+},
+{
+"w": {
+"nl": "parterretrap"
+}
+}
+]
+},
+{
+"id": "wp_nl_1",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Zee…"
+},
+"items": [
+{
+"w": {
+"nl": "paardje"
+}
+},
+{
+"w": {
+"nl": "wier"
+}
+},
+{
+"w": {
+"nl": "meeuw"
+}
+},
+{
+"w": {
+"nl": "ziek"
+}
+},
+{
+"w": {
+"nl": "bodem"
+}
+},
+{
+"w": {
+"nl": "man"
+}
+},
+{
+"w": {
+"nl": "spiegel"
+}
+}
+]
+},
+{
+"id": "wp_nl_2",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Gouden …"
+},
+"items": [
+{
+"w": {
+"nl": "eeuw"
+}
+},
+{
+"w": {
+"nl": "regel"
+}
+},
+{
+"w": {
+"nl": "medaille"
+}
+},
+{
+"w": {
+"nl": "bruiloft"
+}
+},
+{
+"w": {
+"nl": "greep"
+}
+},
+{
+"w": {
+"nl": "koets"
+}
+},
+{
+"w": {
+"nl": "tip"
+}
+}
+]
+},
+{
+"id": "wp_nl_3",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Woorden met een verstopte 'kat'"
+},
+"items": [
+{
+"w": {
+"nl": "kathedraal"
+}
+},
+{
+"w": {
+"nl": "katrol"
+}
+},
+{
+"w": {
+"nl": "katern"
+}
+},
+{
+"w": {
+"nl": "katapult"
+}
+},
+{
+"w": {
+"nl": "katholiek"
+}
+},
+{
+"w": {
+"nl": "katalysator"
+}
+}
+]
+},
+{
+"id": "wp_nl_4",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Zwart(e) …"
+},
+"items": [
+{
+"w": {
+"nl": "markt"
+}
+},
+{
+"w": {
+"nl": "lijst"
+}
+},
+{
+"w": {
+"nl": "doos"
+}
+},
+{
+"w": {
+"nl": "gat"
+}
+},
+{
+"w": {
+"nl": "piste"
+}
+},
+{
+"w": {
+"nl": "rijder"
+}
+},
+{
+"w": {
+"nl": "werk"
+}
+}
+]
+},
+{
+"id": "wp_nl_5",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Brand…"
+},
+"items": [
+{
+"w": {
+"nl": "stof"
+}
+},
+{
+"w": {
+"nl": "netel"
+}
+},
+{
+"w": {
+"nl": "kast"
+}
+},
+{
+"w": {
+"nl": "hout"
+}
+},
+{
+"w": {
+"nl": "merk"
+}
+},
+{
+"w": {
+"nl": "punt"
+}
+}
+]
+},
+{
+"id": "wp_nl_6",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Woorden met een verstopt getal"
+},
+"items": [
+{
+"w": {
+"nl": "steen"
+}
+},
+{
+"w": {
+"nl": "wacht"
+}
+},
+{
+"w": {
+"nl": "tiener"
+}
+},
+{
+"w": {
+"nl": "tweeling"
+}
+},
+{
+"w": {
+"nl": "drietand"
+}
+},
+{
+"w": {
+"nl": "vijfkamp"
+}
+},
+{
+"w": {
+"nl": "elfje"
+}
+}
+]
+},
+{
+"id": "wp_nl_7",
+"tier": 3,
+"tag": "wordplay",
+"lang": "nl",
+"name": {
+"nl": "Water…"
+},
+"items": [
+{
+"w": {
+"nl": "val"
+}
+},
+{
+"w": {
+"nl": "meloen"
+}
+},
+{
+"w": {
+"nl": "pas"
+}
+},
+{
+"w": {
+"nl": "kant"
+}
+},
+{
+"w": {
+"nl": "koker"
+}
+},
+{
+"w": {
+"nl": "polo"
+}
+},
+{
+"w": {
+"nl": "schade"
+}
+}
+]
+}
+]
+}

@@ -1,0 +1,6 @@
+.godot/
+build/
+*.tmp
+*.apk
+__pycache__/
+tools/emoji_svg/
