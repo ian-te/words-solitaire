@@ -10,7 +10,7 @@ Connect API, so nobody has to type the version number on the website:
 
 Environment: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the whole .p8 file, as for the
 TestFlight upload), VERSION (1.2.3), BUILD (the build number, the CI run number),
-BUNDLE_ID (default xyz.iante.wordpatience), WAIT_MINUTES (default 45).
+BUNDLE_ID (default xyz.iante.solitaire), WAIT_MINUTES (default 45).
 Needs PyJWT and cryptography: pip install pyjwt cryptography.
 """
 import json
@@ -55,7 +55,7 @@ class ApiError(RuntimeError):
 def main() -> None:
     version = os.environ["VERSION"].lstrip("v")   # a tag's name works too
     build = os.environ["BUILD"]
-    bundle = os.environ.get("BUNDLE_ID", "xyz.iante.wordpatience")
+    bundle = os.environ.get("BUNDLE_ID", "xyz.iante.solitaire")
     wait = float(os.environ.get("WAIT_MINUTES", "45"))
 
     apps = call("GET", "/apps", query={"filter[bundleId]": bundle})["data"]

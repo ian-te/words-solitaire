@@ -1,6 +1,6 @@
 # App Store: what goes where
 
-The texts of the App Store Connect page of Word Patience: Sort Solitaire, field by field. Generated from
+The texts of the App Store Connect page of Solitaire: Words and Icons, field by field. Generated from
 `docs/store/listing.json` by `tools/ci/asc_metadata.py`: change them there. Actions →
 "app store metadata" sends them to App Store Connect; this page is for reading and for
 pasting by hand.
@@ -21,13 +21,13 @@ pasting by hand.
 **Name** (30)
 
 ```text
-Word Patience: Sort Solitaire
+Solitaire: Words and Icons
 ```
 
 **Subtitle** (30)
 
 ```text
-Sort words into categories
+Category sorting card game
 ```
 
 **Promotional Text** (170)
@@ -39,7 +39,7 @@ Solitaire with words instead of suits: put the categories into slots and find th
 **Description** (4000)
 
 ```text
-Word Patience is solitaire played with words instead of suits.
+This is solitaire played with words instead of suits.
 
 Coloured cards are categories, the rest are words. Put a category into a slot, then find the words that belong to it. Turn over the piles, stack words that go together, and clear the table.
 
@@ -59,7 +59,7 @@ It starts gently with fruit and birds. Later the categories look alike (berries 
 **Keywords** (100; commas, no spaces; no words from the name or subtitle)
 
 ```text
-associations,connections,puzzle,brain,vocabulary,language,learn,cards,klondike,relaxing,offline
+associations,connections,puzzle,brain,vocabulary,language,learn,patience,klondike,relaxing,offline
 ```
 
 **Support URL**
@@ -85,13 +85,13 @@ https://ian-te.github.io/words-solitaire/privacy/
 **Name** (30)
 
 ```text
-Словесный пасьянс: категории
+Пасьянс: слова и картинки
 ```
 
 **Subtitle** (30)
 
 ```text
-Разложи слова по смыслу
+Разложи карты по категориям
 ```
 
 **Promotional Text** (170)
@@ -103,7 +103,7 @@ https://ian-te.github.io/words-solitaire/privacy/
 **Description** (4000)
 
 ```text
-«Словесный пасьянс» — это пасьянс, в котором вместо мастей слова.
+Это пасьянс, в котором вместо мастей слова.
 
 Цветные карты — категории, остальные — слова. Положите категорию в ячейку и найдите слова, которые к ней подходят. Открывайте стопки, складывайте подходящие слова друг на друга и разберите стол.
 
@@ -123,7 +123,7 @@ https://ian-te.github.io/words-solitaire/privacy/
 **Keywords** (100; commas, no spaces; no words from the name or subtitle)
 
 ```text
-ассоциации,головоломка,карты,косынка,словарь,язык,учить,логика,сортировка,офлайн,солитер
+ассоциации,головоломка,косынка,словарь,язык,учить,логика,сортировка,офлайн,солитер
 ```
 
 **Support URL**
@@ -149,13 +149,13 @@ https://ian-te.github.io/words-solitaire/ru/privacy/
 **Name** (30)
 
 ```text
-Woordpatience: sorteerspel
+Patience: woorden en plaatjes
 ```
 
 **Subtitle** (30)
 
 ```text
-Sorteer woorden op betekenis
+Sorteer kaarten op betekenis
 ```
 
 **Promotional Text** (170)
@@ -167,7 +167,7 @@ Patience met woorden in plaats van kleuren: leg de categorieën in de vakken en 
 **Description** (4000)
 
 ```text
-Woordpatience is patience met woorden in plaats van kleuren.
+Dit is patience met woorden in plaats van kleuren.
 
 Gekleurde kaarten zijn categorieën, de rest zijn woorden. Leg een categorie in een vak en zoek de woorden die erbij horen. Draai de stapels om, leg woorden die bij elkaar horen op elkaar en maak de tafel leeg.
 
@@ -187,7 +187,7 @@ Het begint rustig met fruit en vogels. Daarna gaan de categorieën op elkaar lij
 **Keywords** (100; commas, no spaces; no words from the name or subtitle)
 
 ```text
-associaties,puzzel,kaarten,solitaire,woordenschat,taal,leren,brein,ontspannen,offline,kaartspel
+associaties,puzzel,solitaire,woordenschat,taal,leren,brein,ontspannen,offline,kaartspel
 ```
 
 **Support URL**
@@ -221,7 +221,7 @@ https://ian-te.github.io/words-solitaire/nl/privacy/
 **App Review Information → Notes**
 
 ```text
-Word Patience is an offline, single-player card game with words. There is no sign-in, no account, no network use, no ads and no in-app purchases; it collects no data.
+This is an offline, single-player card game with words. There is no sign-in, no account, no network use, no ads and no in-app purchases; it collects no data.
 
 How to play: coloured cards are categories. Drag one into a free slot at the top, then drag the word cards that belong to it into that slot (or tap a card and then tap its destination). Words of the same category can be stacked in the columns; any card may go into an empty column. Tap the deck (bottom left) to turn over the next card. Hint shows a good move; Undo takes a move back; both are unlimited.
 

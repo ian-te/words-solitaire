@@ -46,7 +46,7 @@ being `config/version` in `project.godot`. The run number is the build number.
 Without a set of secrets its job says so and is skipped (the APK gets a throwaway key).
 
 - **TestFlight** runs only for releases: Actions > build > Run workflow with a release
-  version, or push a tag. The app `xyz.iante.wordpatience` must exist in App Store Connect
+  version, or push a tag. The app `xyz.iante.solitaire` must exist in App Store Connect
   first. The job revokes the development certificates the API key made, which is shared
   with other apps on the same Apple account: do not run two iPhone builds at once.
 - **Public TestFlight link**: after each upload `asc-beta.yml` (`tools/ci/asc_beta.py`) adds the

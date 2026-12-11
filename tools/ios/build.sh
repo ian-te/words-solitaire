@@ -16,7 +16,7 @@
 set -euo pipefail
 
 GODOT_VERSION=4.5.1
-BUNDLE_ID=xyz.iante.wordpatience
+BUNDLE_ID=xyz.iante.solitaire
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="$ROOT/build/ios"
 

@@ -24,7 +24,7 @@ from asc_version import ApiError, call  # noqa: E402
 
 
 def main() -> None:
-    bundle = os.environ.get("BUNDLE_ID", "xyz.iante.wordpatience")
+    bundle = os.environ.get("BUNDLE_ID", "xyz.iante.solitaire")
     group_name = os.environ.get("GROUP") or "Public testers"
     build_no = os.environ.get("BUILD", "")
     wait = float(os.environ.get("WAIT_MINUTES", "45"))
