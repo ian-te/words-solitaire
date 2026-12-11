@@ -189,6 +189,16 @@ def push(listing: dict) -> list:
                      ("contactEmail", "BETA_CONTACT_EMAIL"), ("contactPhone", "BETA_CONTACT_PHONE")):
         if os.environ.get(env):
             attrs[api] = os.environ[env]
+    src = os.environ.get("COPY_CONTACT_FROM", "xyz.iante.squeeze")
+    if src and not all(k in attrs for k in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone")):
+        try:  # missing fields from another app of the same account; nothing leaves App Store Connect
+            other = call("GET", "/apps", query={"filter[bundleId]": src})["data"]
+            at = call("GET", f"/betaAppReviewDetails/{other[0]['id']}")["data"]["attributes"] if other else {}
+            for k in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone"):
+                if k not in attrs and at.get(k):
+                    attrs[k] = at[k]
+        except Exception as e:
+            print(f"  contact not copied from {src}: {str(e)[:200]}")
     detail = call("GET", f"/appStoreVersions/{vid}/appStoreReviewDetail").get("data")
     if detail:
         step("notes for App Review", lambda: call("PATCH", f"/appStoreReviewDetails/{detail['id']}",
@@ -289,6 +299,16 @@ def pull() -> None:
             state["screenshots"][at["locale"]][ss["attributes"]["screenshotDisplayType"]] = [
                 f"{x['attributes'].get('fileName')} {x['attributes'].get('imageAsset', {}) and x['attributes']['imageAsset'].get('width')}x"
                 f"{x['attributes'].get('imageAsset', {}) and x['attributes']['imageAsset'].get('height')}" for x in shots]
+    src = os.environ.get("COPY_CONTACT_FROM", "xyz.iante.squeeze")
+    if src and not all(k in attrs for k in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone")):
+        try:  # missing fields from another app of the same account; nothing leaves App Store Connect
+            other = call("GET", "/apps", query={"filter[bundleId]": src})["data"]
+            at = call("GET", f"/betaAppReviewDetails/{other[0]['id']}")["data"]["attributes"] if other else {}
+            for k in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone"):
+                if k not in attrs and at.get(k):
+                    attrs[k] = at[k]
+        except Exception as e:
+            print(f"  contact not copied from {src}: {str(e)[:200]}")
     detail = call("GET", f"/appStoreVersions/{vid}/appStoreReviewDetail").get("data")
     if detail:
         at = detail["attributes"]

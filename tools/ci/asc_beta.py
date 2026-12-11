@@ -70,6 +70,25 @@ def main() -> None:
         ("contactFirstName", "BETA_CONTACT_FIRST_NAME"), ("contactLastName", "BETA_CONTACT_LAST_NAME"),
         ("contactEmail", "BETA_CONTACT_EMAIL"), ("contactPhone", "BETA_CONTACT_PHONE"))}
     contact = {k: v for k, v in contact.items() if v}
+    # what the secrets do not give is taken from another app of the same account (stays inside App Store Connect)
+    src = os.environ.get("COPY_CONTACT_FROM", "xyz.iante.squeeze")
+    other = call("GET", "/apps", query={"filter[bundleId]": src})["data"] if src else []
+    if other and len(contact) < 4:
+        at = call("GET", f"/betaAppReviewDetails/{other[0]['id']}")["data"]["attributes"]
+        for k in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone"):
+            if not contact.get(k) and at.get(k):
+                contact[k] = at[k]
+        print(f"review contact: {len(contact)} of 4 fields, missing ones copied from {src}")
+    if other and not email:
+        for loc in call("GET", f"/apps/{other[0]['id']}/betaAppLocalizations")["data"]:
+            fb = loc["attributes"].get("feedbackEmail")
+            if fb:
+                mine = call("GET", f"/apps/{app}/betaAppLocalizations")["data"]
+                for m in mine:
+                    call("PATCH", f"/betaAppLocalizations/{m['id']}", {"data": {
+                        "type": "betaAppLocalizations", "id": m["id"], "attributes": {"feedbackEmail": fb}}})
+                print(f"feedback email copied from {src}")
+                break
     if contact:
         call("PATCH", f"/betaAppReviewDetails/{app}", {"data": {
             "type": "betaAppReviewDetails", "id": app, "attributes": dict(contact, demoAccountRequired=False)}})
@@ -104,7 +123,7 @@ def main() -> None:
     except ApiError as e:
         # already sent or already approved for this version: the link works as it is
         if " 409 " in str(e) or " 422 " in str(e):
-            print(f"not sent to review again: {str(e)[:300]}")
+            print(f"not sent to review again: {str(e)[:900]}")
         else:
             raise
 
