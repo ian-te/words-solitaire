@@ -154,7 +154,11 @@ def push(listing: dict) -> list:
                            "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}}))
     if a.get("free"):
         def free():
-            if call("GET", f"/apps/{app}/appPriceSchedule/manualPrices", query={"limit": "1"}).get("data"):
+            try:
+                have = call("GET", f"/appPriceSchedules/{app}/manualPrices", query={"limit": "1"}).get("data")
+            except Exception:
+                have = None  # no price schedule yet
+            if have:
                 print("  a price is already set, left alone")
                 return
             points = call("GET", f"/apps/{app}/appPricePoints", query={"filter[territory]": "USA", "limit": "200"})["data"]
