@@ -224,7 +224,9 @@ def sync_screenshots(call, vloc_id: str, folder: str, loc: str, display_type: st
                     "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": vloc_id}}}}})["data"]
     sid = sset["id"]
     have = call("GET", f"/appScreenshotSets/{sid}/appScreenshots")["data"]
-    if [x["attributes"].get("fileName") for x in have] == want:
+    sums = [hashlib.md5(open(os.path.join(folder, f), "rb").read()).hexdigest() for f in files]
+    if [x["attributes"].get("fileName") for x in have] == want and \
+            [x["attributes"].get("sourceFileChecksum") for x in have] == sums:
         print(f"  {loc}: {len(want)} screenshots already there")
         return
     for x in have:
