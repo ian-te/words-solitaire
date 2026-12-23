@@ -101,9 +101,11 @@ func _metrics() -> void:
 	var ncols = game.cols.size()
 	cw = floor((bw - gap * (ncols + 1)) / ncols)
 	ch = floor(cw * 1.2)
-	# from the top: slots, then the deck row, then the tableau; the whole block sits at
-	# the bottom of the screen, where the thumbs are, and spare height stays above it
-	var need = ch * 2 + gap * 4.2 + ch * 2.2
+	# from the top: the tray of slots, the deck row, the columns and a bar with Undo and
+	# Hint; the whole block sits at the bottom of the screen, where the thumbs are, and
+	# spare height stays above it
+	var bar = 56.0
+	var need = ch * 2 + gap * 6.4 + bar + ch * 2.2
 	if need > h:
 		var f = h / need
 		cw = floor(cw * f)
@@ -111,29 +113,21 @@ func _metrics() -> void:
 		bw = cw * ncols + gap * (ncols + 1)
 	ox = (w - bw) / 2
 	strip = floor(ch * 0.36)
-	var fixed = ch * 2 + gap * 4.2
+	var fixed = ch * 2 + gap * 6.4 + bar
 	var tab_h = clamp(h - fixed, ch * 1.2, ch + strip * 6)
-	tab_bottom = h - gap
+	tab_bottom = h - gap * 1.6 - bar
 	tab_y = tab_bottom - tab_h
 	stock_y = tab_y - gap * 1.6 - ch
-	slots_y = stock_y - gap * 1.6 - ch
+	slots_y = stock_y - gap * 2.6 - ch
 	_count.add_theme_font_size_override("font_size", int(cw * 0.26))
-	# action buttons share the deck row, to the left of the waste pile
-	var bx = ox + gap
-	var bwid = cw * (ncols - 2) + gap * (ncols - 3)
-	if buttons.size() == 3:
-		var bh = (ch - 8) / 2
-		buttons[0].position = Vector2(bx, stock_y)
-		buttons[0].size = Vector2((bwid - 8) / 2, bh)
-		buttons[1].position = Vector2(bx + (bwid + 8) / 2, stock_y)
-		buttons[1].size = Vector2((bwid - 8) / 2, bh)
-		buttons[2].position = Vector2(bx, stock_y + bh + 8)
-		buttons[2].size = Vector2(bwid, bh)
-		for b in buttons:
-			var fs = 19
-			while fs > 11 and font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > b.size.x - 30:
-				fs -= 1
-			b.add_theme_font_size_override("font_size", fs)
+	# Undo and Hint: two wide buttons under the columns
+	if buttons.size() == 2:
+		var bwid = (bw - gap * 3) / 2
+		for i in 2:
+			var b = buttons[i]
+			b.position = Vector2(ox + gap + i * (bwid + gap), h - bar - gap * 0.4)
+			b.size = Vector2(bwid, bar)
+			b.add_theme_font_size_override("font_size", 21)
 
 
 func slot_pos(j: int) -> Vector2:
@@ -163,7 +157,9 @@ func relayout(anim := true, shake: Array = []) -> void:
 	for i in game.stock.size():
 		target[game.stock[i]] = [stock_pos(), i >= game.stock.size() - 2, 10 + i]
 	for i in game.waste.size():
-		target[game.waste[i]] = [waste_pos(), i >= game.waste.size() - 2, 100 + i]
+		# the last three opened cards lie fanned out to the left; only the top one can be taken
+		var k = min(game.waste.size() - 1 - i, 2)
+		target[game.waste[i]] = [waste_pos() - Vector2(k * cw * 0.3, 0), i >= game.waste.size() - 4, 100 + i]
 	var tab_h = tab_bottom - tab_y
 	col_y = []
 	for c in game.cols.size():
@@ -270,6 +266,14 @@ func _outline(pos: Vector2, color: Color, width := 2) -> void:
 func _draw() -> void:
 	if game == null:
 		return
+	# the tray the categories are collected in
+	var tray = StyleBoxFlat.new()
+	tray.bg_color = th.get("tray", Color(0, 0, 0, 0.05))
+	tray.border_color = Color(1, 1, 1, 0.10)
+	tray.set_border_width_all(1)
+	tray.set_corner_radius_all(int(cw * 0.17))
+	tray.anti_aliasing = true
+	draw_style_box(tray, Rect2(ox + gap * 0.25, slots_y - gap * 0.75, bw - gap * 0.5, ch + gap * 1.5))
 	for j in game.slots.size():
 		var hl = hint_dst != null and hint_dst.k == "slot" and hint_dst.i == j
 		_outline(slot_pos(j), th.hint if hl else th.slot, 4 if hl else 2)

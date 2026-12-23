@@ -17,6 +17,8 @@ const T = {
 	"undo": {"ru": "Отмена", "en": "Undo", "nl": "Terug"},
 	"hint": {"ru": "Подсказка", "en": "Hint", "nl": "Hint"},
 	"restart": {"ru": "Заново", "en": "Restart", "nl": "Opnieuw"},
+	"restart_q": {"ru": "Начать уровень заново?", "en": "Start the level again?", "nl": "Level opnieuw beginnen?"},
+	"back": {"ru": "Назад", "en": "Back", "nl": "Terug naar spel"},
 	"moves": {"ru": "Ходы: %d", "en": "Moves: %d", "nl": "Zetten: %d"},
 	"moves_left": {"ru": "Осталось: %d", "en": "Left: %d", "nl": "Over: %d"},
 	"win": {"ru": "Уровень пройден!", "en": "Level complete!", "nl": "Level gehaald!"},

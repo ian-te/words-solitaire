@@ -206,6 +206,7 @@ func _table_theme(n: int) -> Dictionary:
 	d.hud = Color.WHITE if deep else th.text
 	d.shadow = th.shadow * (1.5 if st.on_dark and not dark else 1.0)
 	d.pat = st.pat
+	d.tray = Color(0, 0, 0, 0.17) if deep else Color(0, 0, 0, 0.055)
 	d.ink = Color(1, 1, 1, 0.06) if deep else Color(0, 0, 0, 0.045)
 	return d
 
@@ -505,6 +506,10 @@ func start_level(n: int) -> void:
 	var mb = mk_button(t("menu"), show_menu, false, 18)
 	mb.custom_minimum_size = Vector2(96, 48)
 	hud.add_child(mb)
+	# Restart sits up here, away from the thumbs, and asks first
+	var rb = mk_button(t("restart"), _ask_restart, false, 17)
+	rb.custom_minimum_size = Vector2(104, 48)
+	hud.add_child(rb)
 	lbl_level = mk_label(t("level") % n, 20, gth.hud, true)
 	lbl_level.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud.add_child(lbl_level)
@@ -523,9 +528,8 @@ func start_level(n: int) -> void:
 	board.offset_top = top + 66
 	board.offset_bottom = -6 - _safe_bottom()
 	screen.add_child(board)
-	board.buttons = [mk_button(t("undo"), func(): board.do_undo(), false, 19),
-		mk_button(t("hint"), func(): board.do_hint(), false, 19),
-		mk_button(t("restart"), func(): start_level(level), false, 19)]
+	board.buttons = [mk_button(t("undo"), func(): board.do_undo(), false, 21),
+		mk_button(t("hint"), func(): board.do_hint(), false, 21)]
 	for b in board.buttons:
 		b.custom_minimum_size = Vector2.ZERO
 		board.add_child(b)
@@ -547,6 +551,17 @@ func start_level(n: int) -> void:
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(toast)
 	_update_hud()
+
+
+func _ask_restart() -> void:
+	if game == null or game.moves == 0:
+		start_level(level)
+		return
+	var box = _panel(360)
+	box.add_child(mk_label(t("restart_q"), 24, null, true))
+	box.add_child(_spacer(4))
+	box.add_child(mk_button(t("restart"), func(): start_level(level), true))
+	box.add_child(mk_button(t("back"), func(): _clear(overlay)))
 
 
 func show_toast(text: String) -> void:
