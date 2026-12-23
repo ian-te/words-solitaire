@@ -33,7 +33,7 @@ Category sorting card game
 **Promotional Text** (170)
 
 ```text
-Solitaire with words instead of suits: put the categories into slots and find the words that belong. Hundreds of levels, three languages, no ads.
+Solitaire with words instead of suits: put the categories into slots and find the words that belong. 1200 levels, three languages, no ads.
 ```
 
 **Description** (4000)
@@ -45,7 +45,7 @@ Coloured cards are categories, the rest are words. Put a category into a slot, t
 
 It starts gently with fruit and birds. Later the categories look alike (berries next to fruit, four sets of colour shades), and then the wordplay begins: palindromes, hidden words, things that can all be "golden".
 
-• Hundreds of levels, and every deal is checked to be winnable
+• 1200 levels in four difficulties, all open, and every deal is checked to be winnable
 • Themes as well as kinds: Sleep, Pirates, Wedding, Detective
 • Picture cards, flags and colour swatches, not only words
 • English, Russian and Dutch
@@ -97,7 +97,7 @@ https://ian-te.github.io/words-solitaire/privacy/
 **Promotional Text** (170)
 
 ```text
-Пасьянс, в котором вместо мастей слова: кладите категории в ячейки и находите слова, которые к ним подходят. Сотни уровней, три языка, без рекламы.
+Пасьянс, в котором вместо мастей слова: кладите категории в ячейки и находите слова, которые к ним подходят. 1200 уровней, три языка, без рекламы.
 ```
 
 **Description** (4000)
@@ -109,7 +109,7 @@ https://ian-te.github.io/words-solitaire/privacy/
 
 Начинается всё спокойно: фрукты, птицы. Потом категории становятся похожими (ягоды рядом с фруктами, четыре набора оттенков), а затем начинается игра слов: палиндромы, спрятанные слова, всё, что бывает «золотым».
 
-• Сотни уровней, и каждая раздача проверена на проходимость
+• 1200 уровней четырёх сложностей, все открыты, и каждая раздача проверена на проходимость
 • Не только виды, но и темы: «Сон», «Пираты», «Свадьба», «Детектив»
 • Карты с картинками, флагами и образцами цвета, а не только слова
 • Русский, английский и нидерландский
@@ -161,7 +161,7 @@ Sorteer kaarten op betekenis
 **Promotional Text** (170)
 
 ```text
-Patience met woorden in plaats van kleuren: leg de categorieën in de vakken en zoek de woorden die erbij horen. Honderden levels, drie talen, geen reclame.
+Patience met woorden in plaats van kleuren: leg de categorieën in de vakken en zoek de woorden die erbij horen. 1200 levels, drie talen, geen reclame.
 ```
 
 **Description** (4000)
@@ -173,7 +173,7 @@ Gekleurde kaarten zijn categorieën, de rest zijn woorden. Leg een categorie in 
 
 Het begint rustig met fruit en vogels. Daarna gaan de categorieën op elkaar lijken (bessen naast fruit, vier sets kleurtinten) en dan begint het woordspel: palindromen, verstopte woorden, alles wat 'gouden' kan zijn.
 
-• Honderden levels, en elke deling is gecontroleerd op oplosbaarheid
+• 1200 levels in vier moeilijkheden, allemaal open, en elke deling is gecontroleerd op oplosbaarheid
 • Ook thema's: Slapen, Piraten, Bruiloft, Detective
 • Kaarten met plaatjes, vlaggen en kleurstalen, niet alleen woorden
 • Nederlands, Engels en Russisch

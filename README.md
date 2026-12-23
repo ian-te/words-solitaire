@@ -86,3 +86,7 @@ static hosts. Web start parameters: `index.html?level=12&lang=ru&words=nl&theme=
 
 ## Credits
 Emoji graphics: Twemoji (CC BY 4.0, https://github.com/jdecked/twemoji).
+
+Font: Nunito (SIL Open Font License, `assets/fonts/OFL.txt`). Interface icons in `assets/ui` are shared with the Sudoku game.
+
+Levels: four difficulties of 300 deals each (`Content.params`), all open from the start; progress is kept per `difficulty:level`.

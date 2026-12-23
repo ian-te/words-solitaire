@@ -150,7 +150,15 @@ func _draw() -> void:
 		elif tex != null:
 			var s = min(body.size.x, body.size.y) * (0.92 if card.pic else 0.8)
 			draw_texture_rect(tex, Rect2(body.position.x + (body.size.x - s) / 2, body.position.y + (body.size.y - s) / 2, s, s), false)
-		elif known:
-			draw_style_box(_box(Color(cat_color, 0.14), Color.TRANSPARENT, 0, rad * 0.6), body.grow_individual(0, -2, 0, 0))
+		else:
+			# no picture for this word: a soft well with its first letter, like a dictionary tab
+			var well = body.grow_individual(0, -2, 0, 0)
+			draw_style_box(_box(Color(cat_color, 0.14) if known else Color(th.text, 0.045), Color.TRANSPARENT, 0, rad * 0.6), well)
+			var ch = String(card.text).substr(0, 1).to_upper()
+			var fs = int(min(well.size.x, well.size.y) * 0.62)
+			var w = bold.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var base = well.position.y + (well.size.y - bold.get_height(fs)) / 2 + bold.get_ascent(fs)
+			bold.draw_string(get_canvas_item(), Vector2(well.get_center().x - w / 2, base), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+				Color(cat_color, 0.55) if known else Color(th.text, 0.13))
 	if selected or hinted:
 		draw_style_box(_box(Color.TRANSPARENT, th.accent if selected else th.hint, 4, rad), r.grow(1))

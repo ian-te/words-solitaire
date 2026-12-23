@@ -3,7 +3,7 @@ extends RefCounted
 ## Loads the category bank and deals levels. Level N is the same deal for
 ## everyone who plays with the same language settings.
 
-const PALETTE = ["E4572E", "2E86AB", "3BA55D", "A23B72", "D98E1F", "6C5CE7", "17A2A2", "8D6E63"]
+const PALETTE = ["EF6548", "3B8AD6", "2FA883", "B25BCB", "E58E26", "E2588F", "1D9FB3", "7F6DDC"]
 
 static var _cats: Array = []
 
@@ -15,30 +15,42 @@ static func load_data() -> void:
 	_cats = JSON.parse_string(txt).categories
 
 
-static func params(n: int) -> Dictionary:
+const DIFFS = 4
+const LEVELS = 300   # per difficulty; every one is open from the start
+
+
+## What a deal of difficulty `diff` (0 easy .. 3 expert) is made of. The level number
+## only varies the size a little, so a difficulty feels the same from 1 to 300.
+static func params(diff: int, n: int) -> Dictionary:
 	var p = {}
-	if n <= 2:
-		p.cats = 3
-	elif n <= 5:
-		p.cats = 4
-	elif n <= 10:
-		p.cats = 5
-	elif n <= 20:
-		p.cats = 6
-	else:
-		p.cats = 6 + (n % 2)
-	if n <= 2:
-		p.words = 3
-	elif n <= 8:
-		p.words = 4
-	elif n <= 16:
-		p.words = 5
-	else:
-		p.words = 6
+	match diff:
+		0:
+			p.cats = 3 if n <= 3 else 4
+			p.words = 3 if n <= 3 else 4
+			p.max_tier = 1
+			p.hard = 0.0
+			p.similar = 0.1
+		1:
+			p.cats = 5
+			p.words = 4 + (n % 2)
+			p.max_tier = 2
+			p.hard = 0.25
+			p.similar = 0.35
+		2:
+			p.cats = 6
+			p.words = 5 + (n % 2)
+			p.max_tier = 3
+			p.hard = 0.5
+			p.similar = 0.6
+		_:
+			p.cats = 6 + (n % 2)
+			p.words = 6
+			p.max_tier = 3
+			p.hard = 0.75      # chance to accept a tier 2-3 category
+			p.similar = 0.8    # chance to pick a look-alike category
 	p.slots = 4
-	p.max_tier = 1 if n < 6 else (2 if n < 14 else 3)
-	p.hard = clamp((n - 5) * 0.05, 0.0, 0.75)      # chance to accept a tier 2-3 category
-	p.similar = clamp(0.1 + n * 0.03, 0.1, 0.8)   # chance to pick a look-alike category
+	p.pics = diff > 0 or n >= 4      # picture-only cards
+	p.swatches = diff > 0            # colour-only cards
 	return p
 
 
@@ -50,13 +62,13 @@ static func _shuffle(a: Array, rng: RandomNumberGenerator) -> void:
 		a[j] = t
 
 
-static func build(n: int, word_lang: String, cat_lang: String, use_emoji: bool) -> Game:
+static func build(diff: int, n: int, word_lang: String, cat_lang: String, use_emoji: bool) -> Game:
 	load_data()
 	var g: Game = null
 	for attempt in 80:
 		var rng = RandomNumberGenerator.new()
-		rng.seed = ("level:%d:%d:%s" % [n, attempt, word_lang]).hash()
-		g = _make(n, word_lang, cat_lang, use_emoji, rng)
+		rng.seed = ("level:%d:%d:%d:%s" % [diff, n, attempt, word_lang]).hash()
+		g = _make(params(diff, n), word_lang, cat_lang, use_emoji, rng)
 		var sol = g.solve(24, rng.randi())
 		if not sol.is_empty():
 			g.par = sol.size()
@@ -65,8 +77,7 @@ static func build(n: int, word_lang: String, cat_lang: String, use_emoji: bool) 
 	return g
 
 
-static func _make(n: int, wl: String, cl: String, use_emoji: bool, rng: RandomNumberGenerator) -> Game:
-	var p = params(n)
+static func _make(p: Dictionary, wl: String, cl: String, use_emoji: bool, rng: RandomNumberGenerator) -> Game:
 	var mixed = wl != cl
 	var pool = []
 	for c in _cats:
@@ -141,10 +152,10 @@ static func _make(n: int, wl: String, cl: String, use_emoji: bool, rng: RandomNu
 			if it.has("e") and use_emoji:
 				card.emoji = it.e
 				var chance = 0.5 if c.id == "countries" else 0.22
-				card.pic = n >= 4 and rng.randf() < chance
+				card.pic = p.pics and rng.randf() < chance
 			if it.has("c"):
 				card.color = it.c
-				card.pic = n >= 8 and rng.randf() < 0.35
+				card.pic = p.swatches and rng.randf() < 0.35
 			g.cards.append(card)
 
 	var total = g.cards.size()

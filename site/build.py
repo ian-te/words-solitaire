@@ -24,7 +24,7 @@ T = {
     "en": {
         "title": "Word Patience", "tagline": "A word-sorting solitaire. No ads.",
         "intro": "Coloured cards are categories, the rest are words. Put a category into a slot, collect its words, and clear the table. It starts with fruit and birds and ends with wordplay.",
-        "points": ["Hundreds of levels, each one checked to be winnable", "Russian, English and Dutch, or two languages at once to learn words",
+        "points": ["1200 levels in four difficulties, all open, each one checked to be winnable", "Russian, English and Dutch, or two languages at once to learn words",
                    "Free undo and hints, no timers unless you ask for them", "No ads, no purchases, no account, works offline"],
         "play": "Play in the browser", "home": "Home", "support": "Support", "privacy": "Privacy",
         "support_h": "Support", "support_p": "Found a wrong word, a bug, or have an idea? Write to us and we will answer.",
@@ -40,7 +40,7 @@ T = {
     "ru": {
         "title": "Словесный пасьянс", "tagline": "Пасьянс из слов. Без рекламы.",
         "intro": "Цветные карты — категории, остальные — слова. Положите категорию в ячейку, соберите её слова и разберите стол. Начинается с фруктов и птиц, заканчивается игрой слов.",
-        "points": ["Сотни уровней, каждый проверен на проходимость", "Русский, английский и нидерландский — или два языка сразу, чтобы учить слова",
+        "points": ["1200 уровней четырёх сложностей, все открыты, каждый проверен на проходимость", "Русский, английский и нидерландский — или два языка сразу, чтобы учить слова",
                    "Отмена хода и подсказки бесплатны, таймер только по желанию", "Без рекламы, покупок и регистрации, работает без интернета"],
         "play": "Играть в браузере", "home": "Главная", "support": "Поддержка", "privacy": "Конфиденциальность",
         "support_h": "Поддержка", "support_p": "Нашли неверное слово или ошибку, есть идея? Напишите нам, мы ответим.",
@@ -56,7 +56,7 @@ T = {
     "nl": {
         "title": "Woordpatience", "tagline": "Patience met woorden. Zonder reclame.",
         "intro": "Gekleurde kaarten zijn categorieën, de rest zijn woorden. Leg een categorie in een vak, verzamel de woorden en maak de tafel leeg. Het begint met fruit en vogels en eindigt met woordspel.",
-        "points": ["Honderden levels, allemaal gecontroleerd op oplosbaarheid", "Nederlands, Engels en Russisch, of twee talen tegelijk om woorden te leren",
+        "points": ["1200 levels in vier moeilijkheden, allemaal open en gecontroleerd op oplosbaarheid", "Nederlands, Engels en Russisch, of twee talen tegelijk om woorden te leren",
                    "Gratis terugzetten en hints, alleen een timer als je dat wilt", "Geen reclame, aankopen of account, werkt offline"],
         "play": "Speel in de browser", "home": "Home", "support": "Hulp", "privacy": "Privacy",
         "support_h": "Hulp", "support_p": "Een fout woord of een bug gevonden, of een idee? Schrijf ons en we antwoorden.",

@@ -132,7 +132,7 @@
 волейбол;volleyball;volleybal;1f3d0
 хоккей;hockey;hockey;1f3d2
 бокс;boxing;boksen;1f94a
-плавание;swimming;zwemmen
+плавание;swimming;zwemmen;1f3ca
 гольф;golf;golf;26f3
 @weather|1|nature|Погода|Weather|Weer
 дождь;rain;regen;1f327
@@ -144,16 +144,16 @@
 радуга;rainbow;regenboog;1f308
 смерч;tornado;tornado;1f32a
 @jobs|1|people|Профессии|Professions|Beroepen
-врач;doctor;dokter
-учитель;teacher;leraar
-повар;chef;kok
-пилот;pilot;piloot
-пожарный;firefighter;brandweerman
-фермер;farmer;boer
-судья;judge;rechter
-художник;painter;schilder
+врач;doctor;dokter;1f9d1-200d-2695-fe0f
+учитель;teacher;leraar;1f9d1-200d-1f3eb
+повар;chef;kok;1f9d1-200d-1f373
+пилот;pilot;piloot;1f9d1-200d-2708-fe0f
+пожарный;firefighter;brandweerman;1f9d1-200d-1f692
+фермер;farmer;boer;1f9d1-200d-1f33e
+судья;judge;rechter;1f9d1-200d-2696-fe0f
+художник;painter;schilder;1f9d1-200d-1f3a8
 @body|1|people|Части тела|Body parts|Lichaamsdelen
-рука;hand;hand
+рука;hand;hand;270b
 нога;leg;been;1f9b5
 ухо;ear;oor;1f442
 нос;nose;neus;1f443
@@ -166,8 +166,8 @@
 отец;father;vader
 сестра;sister;zus
 брат;brother;broer
-бабушка;grandmother;oma
-дедушка;grandfather;opa
+бабушка;grandmother;oma;1f475
+дедушка;grandfather;opa;1f474
 тётя;aunt;tante
 дядя;uncle;oom
 @flowers|1|plants|Цветы|Flowers|Bloemen
@@ -211,17 +211,17 @@
 ручка;pen;pen;1f58a
 линейка;ruler;liniaal;1f4cf
 ластик;eraser;gum
-тетрадь;notebook;schrift
+тетрадь;notebook;schrift;1f4d4
 ножницы;scissors;schaar;2702
 рюкзак;backpack;rugzak;1f392
 клей;glue;lijm
 @shapes|1|abstract|Фигуры|Shapes|Vormen
-круг;circle;cirkel
-квадрат;square;vierkant
-треугольник;triangle;driehoek
+круг;circle;cirkel;1f535
+квадрат;square;vierkant;1f7e6
+треугольник;triangle;driehoek;1f53a
 прямоугольник;rectangle;rechthoek
 овал;oval;ovaal
-ромб;rhombus;ruit
+ромб;rhombus;ruit;1f537
 трапеция;trapezoid;trapezium
 @days|1|time|Дни недели|Days of the week|Dagen van de week
 понедельник;Monday;maandag
@@ -332,7 +332,7 @@
 @spices|2|food|Специи|Spices|Specerijen
 перец;pepper;peper
 корица;cinnamon;kaneel
-имбирь;ginger;gember
+имбирь;ginger;gember;1fada
 шафран;saffron;saffraan
 ваниль;vanilla;vanille
 мускат;nutmeg;nootmuskaat
@@ -354,7 +354,7 @@
 полька;polka;polka
 самба;samba;samba
 фокстрот;foxtrot;foxtrot
-балет;ballet;ballet
+балет;ballet;ballet;1fa70
 фламенко;flamenco;flamencodans
 @genres|2|music|Музыкальные жанры|Music genres|Muziekgenres
 джаз;jazz;jazz
@@ -364,7 +364,7 @@
 регги;reggae;reggae
 техно;techno;techno
 панк;punk;punk
-диско;disco;disco
+диско;disco;disco;1faa9
 @boardgames|2|games|Настольные игры|Board & card games|Bord- en kaartspellen
 шахматы;chess;schaken
 шашки;checkers;dammen
@@ -373,23 +373,23 @@
 нарды;backgammon;backgammon
 бридж;bridge;bridge
 лото;bingo;bingo
-маджонг;mahjong;mahjong
+маджонг;mahjong;mahjong;1f004
 @chess|2|games|Шахматные фигуры|Chess pieces|Schaakstukken
 король;king;koning
 ферзь;queen;dame
 ладья;rook;toren
 слон;bishop;loper
 конь;knight;paard
-пешка;pawn;pion
+пешка;pawn;pion;265f
 @zodiac|2|space|Знаки зодиака|Zodiac signs|Sterrenbeelden
-Овен;Aries;Ram
-Телец;Taurus;Stier
-Близнецы;Gemini;Tweelingen
-Рак;Cancer;Kreeft
-Лев;Leo;Leeuw
-Дева;Virgo;Maagd
-Весы;Libra;Weegschaal
-Скорпион;Scorpio;Schorpioen
+Овен;Aries;Ram;2648
+Телец;Taurus;Stier;2649
+Близнецы;Gemini;Tweelingen;264a
+Рак;Cancer;Kreeft;264b
+Лев;Leo;Leeuw;264c
+Дева;Virgo;Maagd;264d
+Весы;Libra;Weegschaal;264e
+Скорпион;Scorpio;Schorpioen;264f
 @gods|2|myth|Греческие боги|Greek gods|Griekse goden
 Зевс;Zeus;Zeus
 Гера;Hera;Hera
@@ -400,10 +400,10 @@
 Гермес;Hermes;Hermes
 Афродита;Aphrodite;Aphrodite
 @money|2|abstract|Валюты|Currencies|Valuta
-доллар;dollar;dollar
-евро;euro;euro
-фунт;pound;pond
-иена;yen;yen
+доллар;dollar;dollar;1f4b5
+евро;euro;euro;1f4b6
+фунт;pound;pond;1f4b7
+иена;yen;yen;1f4b4
 рубль;ruble;roebel
 франк;franc;frank
 песо;peso;peso
@@ -454,22 +454,22 @@
 камамбер;camembert;camembert
 эдам;edam;edammer
 @emotions|2|abstract|Эмоции|Emotions|Emoties
-радость;joy;vreugde
-грусть;sadness;verdriet
-гнев;anger;woede
-страх;fear;angst
-удивление;surprise;verbazing
+радость;joy;vreugde;1f604
+грусть;sadness;verdriet;1f622
+гнев;anger;woede;1f620
+страх;fear;angst;1f628
+удивление;surprise;verbazing;1f62e
 стыд;shame;schaamte
 зависть;envy;jaloezie
 гордость;pride;trots
 @creatures|2|myth|Сказочные существа|Mythical creatures|Fabeldieren
 дракон;dragon;draak;1f409
 единорог;unicorn;eenhoorn;1f984
-русалка;mermaid;zeemeermin
-эльф;elf;elf
+русалка;mermaid;zeemeermin;1f9dc-200d-2640-fe0f
+эльф;elf;elf;1f9dd
 гном;gnome;kabouter
 великан;giant;reus
-фея;fairy;fee
+фея;fairy;fee;1f9da
 тролль;troll;trol;1f9cc
 @cosmos|2|space|Космос|Outer space|Heelal
 звезда;star;ster;2b50
@@ -529,16 +529,16 @@
 полотенце;towel;handdoek
 купальник;swimsuit;badpak;1fa71
 @a_wedding|1|assoc|Свадьба|Wedding|Bruiloft
-невеста;bride;bruid
-жених;groom;bruidegom
+невеста;bride;bruid;1f470
+жених;groom;bruidegom;1f935
 кольцо;ring;ring;1f48d
 букет;bouquet;boeket;1f490
 фата;veil;sluier
-тост;toast;toost
+тост;toast;toost;1f942
 свидетель;best man;getuige
 @a_circus|1|assoc|Цирк|Circus|Circus
 клоун;clown;clown;1f921
-жонглёр;juggler;jongleur
+жонглёр;juggler;jongleur;1f939
 акробат;acrobat;acrobaat
 шатёр;big top;circustent;1f3aa
 фокусник;magician;goochelaar
@@ -590,7 +590,7 @@
 алиби;alibi;alibi
 лупа;magnifier;vergrootglas;1f50d
 подозреваемый;suspect;verdachte
-отпечаток;fingerprint;vingerafdruk
+отпечаток;fingerprint;vingerafdruk;1fac6
 мотив;motive;motief
 допрос;interrogation;verhoor
 @a_theatre|2|assoc|Театр|Theatre|Theater
@@ -622,7 +622,7 @@
 @a_garden|1|assoc|Сад|Garden|Tuin
 лейка;watering can;gieter
 грабли;rake;hark
-лопата;spade;schop
+лопата;spade;schop;1fa8f
 грядка;flower bed;perk
 теплица;greenhouse;kas
 семена;seeds;zaden

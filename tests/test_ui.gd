@@ -17,7 +17,8 @@ func _run() -> void:
 		main.S.ui_lang = lang
 		main.S.move_limit = lang == "nl"
 		for n in [1, 9, 25]:
-			main.start_level(n)
+			var d = [0, 1, 3][[1, 9, 25].find(n)]
+			main.start_level(n, d)
 			await process_frame
 			var board = main.board
 			board.do_hint()
@@ -42,9 +43,13 @@ func _run() -> void:
 			if main.overlay.get_child_count() == 0:
 				print("no win dialog: ", lang, " ", n)
 				fails += 1
-			if int(main.stars.get(n, 0)) < 1:
+			if int(main.stars.get("%d:%d" % [d, n], 0)) < 1:
 				fails += 1
 	main.show_menu()
+	await process_frame
+	main.show_levels(2)
+	await process_frame
+	main.show_settings()
 	await process_frame
 	print("UI FAILS: ", fails)
 	quit(1 if fails > 0 else 0)
