@@ -817,6 +817,10 @@ func start_level(n: int, d := -1) -> void:
 	board = Board.new()
 	board.th = gth
 	board.left_hand = S.hand == "hand_left"
+	if OS.has_feature("web"):
+		var cs = str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('count') || ''", true))
+		if cs != "":
+			board.count_style = cs
 	board.font = font
 	board.bold = bold
 	board.set_anchors_preset(Control.PRESET_FULL_RECT)

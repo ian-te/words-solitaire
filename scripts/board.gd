@@ -19,6 +19,7 @@ var hint_ids: Array = []
 var hint_dst = null
 var hint_stock := false
 var locked := false
+var count_style := "corner"   # how the number on the deck is drawn
 var left_hand := false   # the deck and Undo on the left instead of the right
 var done_pos: Dictionary = {}
 
@@ -141,20 +142,37 @@ func setup(g: Game) -> void:
 		_count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_count.add_theme_font_override("font", bold)
 		_count.add_theme_color_override("font_color", Color.WHITE)
-		# the number is a small badge on the corner of the deck: the card back stays clean
 		var plate = StyleBoxFlat.new()
-		plate.bg_color = th.accent
 		plate.set_corner_radius_all(100)
+		plate.anti_aliasing = true
 		plate.content_margin_left = 8
 		plate.content_margin_right = 8
 		plate.content_margin_top = 0
 		plate.content_margin_bottom = 2
-		plate.border_color = Color.WHITE
-		plate.set_border_width_all(3)
-		plate.shadow_color = Color(0, 0, 0, 0.22)
-		plate.shadow_size = 4
-		plate.shadow_offset = Vector2(0, 2)
-		plate.anti_aliasing = true
+		match count_style:
+			"medal":   # a medallion in the deck's own colour, part of the card back
+				plate.bg_color = th.back.darkened(0.32)
+				plate.border_color = th.back.lightened(0.45)
+				plate.set_border_width_all(3)
+			"ivory":   # a light medallion with a dark number
+				plate.bg_color = Color("FFF8EC")
+				plate.border_color = th.back.darkened(0.25)
+				plate.set_border_width_all(3)
+				_count.add_theme_color_override("font_color", th.back.darkened(0.45))
+			"outline":  # no plate: a big number with a thick outline
+				plate.bg_color = Color(0, 0, 0, 0)
+				_count.add_theme_color_override("font_outline_color", th.back.darkened(0.45))
+				_count.add_theme_constant_override("outline_size", 12)
+			"glass":   # a pale see-through pill
+				plate.bg_color = Color(1, 1, 1, 0.88)
+				_count.add_theme_color_override("font_color", Color("2B2638"))
+			_:         # corner: a badge on the corner of the deck
+				plate.bg_color = th.accent
+				plate.border_color = Color.WHITE
+				plate.set_border_width_all(3)
+				plate.shadow_color = Color(0, 0, 0, 0.22)
+				plate.shadow_size = 4
+				plate.shadow_offset = Vector2(0, 2)
 		_count.add_theme_stylebox_override("normal", plate)
 		add_child(_count)
 	if fx == null:
@@ -190,7 +208,7 @@ func _metrics() -> void:
 	tab_y = tab_bottom - tab_h
 	stock_y = tab_y - gap * 1.6 - ch
 	slots_y = stock_y - gap * 2.6 - ch
-	_count.add_theme_font_size_override("font_size", int(cw * 0.19))
+	_count.add_theme_font_size_override("font_size", int(cw * (0.19 if count_style == "corner" else (0.34 if count_style == "outline" else 0.24))))
 	# Undo and Hint: two wide buttons under the columns
 	if buttons.size() == 2:
 		var bwid = (bw - gap * 3) / 2
@@ -328,7 +346,13 @@ func relayout(anim := true, shake: Array = []) -> void:
 	var cs = _count.get_minimum_size()
 	cs.x = max(cs.x, cs.y)
 	_count.size = cs
-	_count.position = stock_pos() + Vector2((-cs.x * 0.3) if left_hand else (cw - cs.x * 0.7), -cs.y * 0.3)
+	if count_style == "corner":
+		_count.position = stock_pos() + Vector2((-cs.x * 0.3) if left_hand else (cw - cs.x * 0.7), -cs.y * 0.3)
+	else:
+		if count_style != "glass":
+			cs = Vector2(max(cs.x, cw * 0.46), max(cs.x, cw * 0.46))
+			_count.size = cs
+		_count.position = stock_pos() + (Vector2(cw, ch) - cs) / 2
 	queue_redraw()
 
 
