@@ -40,7 +40,8 @@ var bg_grad: TextureRect
 var bg_pat: TableBg
 var gth: Dictionary   # the theme on the table: th with the table style's colours
 var screen: Control
-var overlay: Control
+var overlay: Control       # dialogs: see _panel
+var toast_layer: Control   # short messages: see show_toast
 var board: Board
 var game: Game
 var diff := 0
@@ -70,10 +71,11 @@ func _ready() -> void:
 	screen = Control.new()
 	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(screen)
-	overlay = Control.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(overlay)
+	# Layers, bottom to top: the screen (menus or the table, where cards order
+	# themselves with z_index), dialogs, toasts. Dialogs and toasts live on their own
+	# canvas layers, so nothing on the table can ever be drawn over them.
+	overlay = _layer(10)
+	toast_layer = _layer(20)
 	for i in 4:
 		var p = AudioStreamPlayer.new()
 		add_child(p)
@@ -92,6 +94,17 @@ func _ready() -> void:
 
 ## Web only: index.html?level=12&lang=ru&words=nl&theme=dark jumps straight into a level.
 ## Handy for testing and for sharing a particular deal.
+func _layer(order: int) -> Control:
+	var cl = CanvasLayer.new()
+	cl.layer = order
+	add_child(cl)
+	var c = Control.new()
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(c)
+	return c
+
+
 func _nunito(weight: int) -> Font:
 	var f = FontVariation.new()
 	f.base_font = load("res://assets/fonts/Nunito.ttf")
@@ -679,35 +692,65 @@ func show_levels(d: int) -> void:
 			scroll.scroll_vertical = int(max(0.0, target.global_position.y - scroll.global_position.y - scroll.size.y * 0.4))
 
 
-func _panel(width: float) -> VBoxContainer:
+## Opens a dialog over everything and returns the column to fill. The table under it
+## is dimmed and takes no taps; with `dismiss` a tap beside the dialog closes it.
+func _panel(width: float, dismiss := false) -> VBoxContainer:
 	_clear(overlay)
 	var dim = ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.45)
+	dim.color = Color(0.07, 0.05, 0.1, 0.5)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	if dismiss:
+		dim.gui_input.connect(func(e):
+			if e is InputEventMouseButton and e.pressed:
+				close_panel())
 	overlay.add_child(dim)
 	var center = CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(center)
 	var pc = PanelContainer.new()
-	var sb = _sb(th.panel, 22)
+	var sb = _sb(th.panel, 24)
 	sb.set_content_margin_all(24)
+	sb.border_width_bottom = 5
+	sb.border_color = th.edge
+	sb.shadow_size = 18
+	sb.shadow_color = Color(0, 0, 0, 0.22)
+	sb.shadow_offset = Vector2(0, 8)
 	pc.add_theme_stylebox_override("panel", sb)
 	center.add_child(pc)
 	var box = VBoxContainer.new()
 	box.custom_minimum_size = Vector2(min(width, size.x - 80), 0)
 	box.add_theme_constant_override("separation", 12)
 	pc.add_child(box)
+	# the dialog pops in
+	dim.modulate.a = 0.0
+	pc.modulate.a = 0.0
+	var tw = create_tween().set_parallel(true)
+	tw.tween_property(dim, "modulate:a", 1.0, 0.16)
+	tw.tween_property(pc, "modulate:a", 1.0, 0.12)
+	pc.scale = Vector2(0.9, 0.9)
+	pc.resized.connect(func(): pc.pivot_offset = pc.size / 2)
+	tw.tween_property(pc, "scale", Vector2.ONE, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	return box
 
 
+func close_panel() -> void:
+	_clear(overlay)
+
+
+func has_panel() -> bool:
+	return overlay.get_child_count() > 0
+
+
 func show_how() -> void:
-	var box = _panel(430)
+	var box = _panel(430, true)
 	box.add_child(mk_label(t("how"), 28, null, true))
 	var l = mk_label(t("how_text"), 18)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(l)
-	box.add_child(mk_button(t("close"), func(): _clear(overlay), true))
+	box.add_child(mk_button(t("close"), close_panel, true))
 
 
 func _set_opt(key: String, v) -> void:
@@ -843,10 +886,11 @@ func start_level(n: int, d := -1) -> void:
 	toast = mk_label("", 18, Color.WHITE)
 	toast.add_theme_stylebox_override("normal", _sb(Color(0.1, 0.1, 0.12, 0.92), 14))
 	toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	toast.z_index = 2000
 	toast.visible = false
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(toast)
+	for c in toast_layer.get_children():
+		c.queue_free()
+	toast_layer.add_child(toast)
 	_update_hud()
 
 
@@ -854,11 +898,11 @@ func _ask_restart() -> void:
 	if game == null or game.moves == 0:
 		start_level(level)
 		return
-	var box = _panel(360)
+	var box = _panel(360, true)
 	box.add_child(mk_label(t("restart_q"), 24, null, true))
 	box.add_child(_spacer(4))
 	box.add_child(mk_button(t("restart"), func(): start_level(level), true))
-	box.add_child(mk_button(t("back"), func(): _clear(overlay)))
+	box.add_child(mk_button(t("back"), close_panel))
 
 
 func show_toast(text: String) -> void:

@@ -53,6 +53,17 @@ func _fit(f: Font, text: String, w: float, h: float, max_size: int, min_size: in
 	return s
 
 
+## Light catching the top of the card, and a little shade gathering at the bottom.
+func _sheen(r: Rect2, rad: float) -> void:
+	var hi = _box(Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.5 if th.card.get_luminance() > 0.5 else 0.16), 0, rad)
+	hi.border_width_top = 2
+	draw_style_box(hi, r.grow(-1))
+	var lo = _box(Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.07), 0, rad)
+	lo.border_width_bottom = int(max(3.0, r.size.y * 0.035))
+	lo.border_blend = true
+	draw_style_box(lo, r.grow(-1))
+
+
 func _text(f: Font, text: String, rect: Rect2, max_size: int, color: Color) -> void:
 	var s = _fit(f, text, rect.size.x, rect.size.y, max_size, 9)
 	var sz = f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, s)
@@ -70,8 +81,15 @@ func _draw() -> void:
 	sh.shadow_size = int(size.x * (0.13 if lifted else 0.05))
 	sh.shadow_offset = Vector2(0, size.x * (0.07 if lifted else 0.022))
 	draw_style_box(sh, r.grow(-1))
+	# the thickness of the card: a darker rim showing under its lower edge
+	var thick = max(2.0, size.x * 0.028)
+	var rim = th.back.darkened(0.38)
+	if face_up:
+		rim = cat_color.darkened(0.42) if card.is_cat else th.card.darkened(0.2 if th.card.get_luminance() > 0.5 else 0.45)
+	draw_style_box(_box(rim, Color.TRANSPARENT, 0, rad), Rect2(0, thick, size.x, size.y))
 	if not face_up:
 		draw_style_box(_box(th.back, th.back.lightened(0.22), 2, rad), r)
+		_sheen(r, rad)
 		var inner = r.grow(-size.x * 0.1)
 		draw_style_box(_box(th.back.darkened(0.1), th.back.lightened(0.3), 2, rad * 0.6), inner)
 		var col = th.back.lightened(0.28)
@@ -137,6 +155,9 @@ func _draw() -> void:
 	else:
 		var border = cat_color if known else th.border
 		draw_style_box(_box(th.card, border, 3 if known else 2, rad), r)
+		if not known:
+			# a printed frame a little inside the edge, as on a playing card
+			draw_style_box(_box(Color.TRANSPARENT, Color(th.text, 0.07), 1, rad * 0.72), r.grow(-size.x * 0.035))
 		var has_color = card.color != ""
 		if card.pic and has_color:
 			draw_style_box(_box(Color.html(card.color), th.border, 1, rad * 0.5), head.grow_individual(0, -3, 0, -1))
@@ -160,5 +181,6 @@ func _draw() -> void:
 			var base = well.position.y + (well.size.y - bold.get_height(fs)) / 2 + bold.get_ascent(fs)
 			bold.draw_string(get_canvas_item(), Vector2(well.get_center().x - w / 2, base), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
 				Color(cat_color, 0.55) if known else Color(th.text, 0.13))
+	_sheen(r, rad)
 	if selected or hinted:
 		draw_style_box(_box(Color.TRANSPARENT, th.accent if selected else th.hint, 4, rad), r.grow(1))

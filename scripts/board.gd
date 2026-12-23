@@ -207,7 +207,9 @@ func relayout(anim := true, shake: Array = []) -> void:
 	_metrics()
 	var target = {}   # id -> [pos, visible, z]
 	for i in game.stock.size():
-		target[game.stock[i]] = [stock_pos(), i >= game.stock.size() - 2, 10 + i]
+		# the deck has height: the cards under the top one peek out below it
+		var depth = min(game.stock.size() - 1 - i, 3)
+		target[game.stock[i]] = [stock_pos() + Vector2(0, depth * cw * 0.022), i >= game.stock.size() - 5, 10 + i]
 	for i in game.waste.size():
 		# the last three opened cards lie fanned out to the left; only the top one can be taken
 		var k = min(game.waste.size() - 1 - i, 2)
