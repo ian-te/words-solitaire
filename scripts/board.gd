@@ -141,16 +141,19 @@ func setup(g: Game) -> void:
 		_count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_count.add_theme_font_override("font", bold)
 		_count.add_theme_color_override("font_color", Color.WHITE)
-		# the number sits on its own dark plate, so it reads on any card back
+		# the number is a small badge on the corner of the deck: the card back stays clean
 		var plate = StyleBoxFlat.new()
-		plate.bg_color = Color(0.09, 0.08, 0.13, 0.82)
+		plate.bg_color = th.accent
 		plate.set_corner_radius_all(100)
-		plate.content_margin_left = 12
-		plate.content_margin_right = 12
-		plate.content_margin_top = 1
-		plate.content_margin_bottom = 3
-		plate.border_color = Color(1, 1, 1, 0.35)
-		plate.set_border_width_all(2)
+		plate.content_margin_left = 8
+		plate.content_margin_right = 8
+		plate.content_margin_top = 0
+		plate.content_margin_bottom = 2
+		plate.border_color = Color.WHITE
+		plate.set_border_width_all(3)
+		plate.shadow_color = Color(0, 0, 0, 0.22)
+		plate.shadow_size = 4
+		plate.shadow_offset = Vector2(0, 2)
 		plate.anti_aliasing = true
 		_count.add_theme_stylebox_override("normal", plate)
 		add_child(_count)
@@ -187,7 +190,7 @@ func _metrics() -> void:
 	tab_y = tab_bottom - tab_h
 	stock_y = tab_y - gap * 1.6 - ch
 	slots_y = stock_y - gap * 2.6 - ch
-	_count.add_theme_font_size_override("font_size", int(cw * 0.22))
+	_count.add_theme_font_size_override("font_size", int(cw * 0.19))
 	# Undo and Hint: two wide buttons under the columns
 	if buttons.size() == 2:
 		var bwid = (bw - gap * 3) / 2
@@ -325,7 +328,7 @@ func relayout(anim := true, shake: Array = []) -> void:
 	var cs = _count.get_minimum_size()
 	cs.x = max(cs.x, cs.y)
 	_count.size = cs
-	_count.position = stock_pos() + (Vector2(cw, ch) - cs) / 2
+	_count.position = stock_pos() + Vector2((-cs.x * 0.3) if left_hand else (cw - cs.x * 0.7), -cs.y * 0.3)
 	queue_redraw()
 
 
