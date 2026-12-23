@@ -42,6 +42,7 @@ var _pressed := false
 var _dragging := false
 var _drag_ids: Array = []
 var _grab := Vector2.ZERO
+var _drag_to := Vector2.ZERO
 var _count: Label
 var _tip: Label
 var _tip_tw: Tween
@@ -52,6 +53,60 @@ var _tex_cache: Dictionary = {}
 
 func _ready() -> void:
 	resized.connect(func(): relayout(false))
+	set_process(false)
+
+
+## While a card is in the hand it follows the finger with a little weight: it leans into
+## the movement, and the cards under it trail behind.
+func _process(dt: float) -> void:
+	if not _dragging:
+		set_process(false)
+		return
+	for i in _drag_ids.size():
+		var v: CardView = views[_drag_ids[i]]
+		var goal = _drag_to + Vector2(0, i * strip)
+		var before = v.position
+		v.position = before.lerp(goal, 1.0 - exp(-dt * (34.0 - min(i, 4) * 5.0)))
+		var vx = (v.position.x - before.x) / max(dt, 0.001)
+		var lean = clamp(vx * 0.00045, -0.22, 0.22)
+		v.rotation = lerp(v.rotation, lean, 1.0 - exp(-dt * 12.0))
+
+
+## Deals the cards out of the deck one after another when a level starts.
+func deal_in() -> void:
+	var k = 0
+	var rows = 0
+	for col in game.cols:
+		rows = max(rows, col.size())
+	for i in rows:
+		for c in game.cols.size():
+			if i >= game.cols[c].size():
+				continue
+			var v: CardView = views[game.cols[c][i]]
+			var to = v.position
+			v.position = stock_pos()
+			v.modulate.a = 0.0
+			v.rotation = -0.25
+			if v.tw != null:
+				v.tw.kill()
+			v.tw = create_tween()
+			v.tw.tween_interval(0.12 + k * 0.028)
+			v.tw.tween_property(v, "modulate:a", 1.0, 0.05)
+			v.tw.parallel().tween_property(v, "position", to, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			v.tw.parallel().tween_property(v, "rotation", 0.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			k += 1
+
+
+## A small bounce of the cards that have just landed.
+func _land(ids: Array) -> void:
+	for id in ids:
+		var v: CardView = views[id]
+		if not v.visible:
+			continue
+		var tw = create_tween()
+		tw.tween_interval(0.13)
+		tw.tween_property(v, "scale", Vector2(1.09, 0.94), 0.06)
+		tw.tween_property(v, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func setup(g: Game) -> void:
@@ -219,11 +274,14 @@ func relayout(anim := true, shake: Array = []) -> void:
 			v.visible = t[1]
 			v.modulate.a = 1.0
 			v.scale = Vector2.ONE
+			v.rotation = 0.0
 			continue
+		if v.rotation != 0.0:
+			create_tween().tween_property(v, "rotation", 0.0, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		if t[1]:
 			v.visible = true
 			v.modulate.a = 1.0
-			v.scale = Vector2.ONE
+			v.scale = Vector2(1.05, 1.05) if v.selected else Vector2.ONE
 			if v.position.distance_to(t[0]) > 0.5 or id in shake:
 				v.tw = create_tween()
 				v.tw.tween_property(v, "position", t[0], 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -449,13 +507,14 @@ func _gui_input(e: InputEvent) -> void:
 			_drag_ids = game.src_cards(_press_src)
 			_grab = _press_pos - views[_drag_ids[0]].position
 			relayout(false)
+			set_process(true)
 			emit_signal("sfx", "select")
 		if _dragging:
+			_drag_to = e.position - _grab
 			for i in _drag_ids.size():
 				var v: CardView = views[_drag_ids[i]]
 				if v.tw != null:
 					v.tw.kill()
-				v.position = e.position - _grab + Vector2(0, i * strip)
 				v.z_index = 1000 + i
 				if not v.lifted:
 					v.lifted = true
@@ -512,6 +571,7 @@ func attempt(src: Dictionary, dst: Dictionary) -> void:
 			else:
 				emit_signal("sfx", "place")
 			relayout()
+			_land(ids)
 			emit_signal("moved", ev)
 		Game.WRONG:
 			game.mistakes += 1
@@ -557,3 +617,8 @@ func do_hint() -> void:
 					hint_ids.append(id)
 	emit_signal("sfx", "hint")
 	relayout()
+	# the hinted cards give a little wiggle
+	for id in hint_ids:
+		var tw = create_tween()
+		for r in [0.07, -0.07, 0.045, -0.045, 0.0]:
+			tw.tween_property(views[id], "rotation", r, 0.07)

@@ -549,6 +549,8 @@ func start_level(n: int) -> void:
 		if n == "place":
 			buzz(10))
 	board.setup(game)
+	board.deal_in()
+	play("draw")
 
 	toast = mk_label("", 18, Color.WHITE)
 	toast.add_theme_stylebox_override("normal", _sb(Color(0.1, 0.1, 0.12, 0.92), 14))
@@ -651,6 +653,13 @@ func _win() -> void:
 	unlocked = max(unlocked, level + 1)
 	_save()
 	play("win")
+	# confetti over the whole table
+	var b = board
+	for i in 5:
+		get_tree().create_timer(0.25 + i * 0.13).timeout.connect(func():
+			if board == b and b != null:
+				var c = Color.html(Content.PALETTE[i % Content.PALETTE.size()])
+				b.fx.burst(Vector2(b.size.x * (0.15 + 0.175 * i), b.size.y * (0.45 if i % 2 else 0.6)), c, b.cw, 26))
 	# let the last category finish its bow first
 	await get_tree().create_timer(0.95).timeout
 	buzz_pattern([30, 0.07, 30, 0.07, 90])
