@@ -38,7 +38,7 @@ func _run() -> void:
 			if not main.game.is_won():
 				print("not won: ", lang, " ", n)
 				fails += 1
-			await create_timer(0.7).timeout
+			await create_timer(1.3).timeout
 			if main.overlay.get_child_count() == 0:
 				print("no win dialog: ", lang, " ", n)
 				fails += 1

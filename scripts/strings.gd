@@ -39,6 +39,13 @@ const T = {
 	"off": {"ru": "Выкл", "en": "Off", "nl": "Uit"},
 	"same": {"ru": "Как интерфейс", "en": "Same as interface", "nl": "Zelfde als de app"},
 	"auto": {"ru": "Системная", "en": "System", "nl": "Systeem"},
+	"s_table": {"ru": "Стол", "en": "Table", "nl": "Tafel"},
+	"tbl_auto": {"ru": "Меняется", "en": "Changes", "nl": "Wisselt"},
+	"tbl_sand": {"ru": "Лён", "en": "Linen", "nl": "Linnen"},
+	"tbl_felt": {"ru": "Сукно", "en": "Felt", "nl": "Vilt"},
+	"tbl_sea": {"ru": "Море", "en": "Sea", "nl": "Zee"},
+	"tbl_plum": {"ru": "Слива", "en": "Plum", "nl": "Pruim"},
+	"tbl_rose": {"ru": "Роза", "en": "Rose", "nl": "Roos"},
 	"light": {"ru": "Светлая", "en": "Light", "nl": "Licht"},
 	"dark": {"ru": "Тёмная", "en": "Dark", "nl": "Donker"},
 	"mixed_note": {
@@ -46,7 +53,7 @@ const T = {
 		"en": "If the word language differs from the interface language, categories are shown in one language and words in the other. Handy for learning a language.",
 		"nl": "Als de woordtaal anders is dan de taal van de app, staan de categorieën in de ene taal en de woorden in de andere. Handig om een taal te leren."},
 	"how_text": {
-		"ru": "Цветные карты — это категории. Положи такую карту в свободную ячейку наверху.\n\nПотом переноси в эту ячейку слова, которые к ней подходят. Когда собраны все слова, категория уходит, а ячейка освобождается.\n\nСлова одной категории можно складывать друг на друга и в столбцах. В пустой столбец можно положить любую карту.\n\nНажми на колоду, чтобы открыть следующую карту.\n\nКарты можно перетаскивать. Можно и нажимать: сначала на карту, потом на место для неё.\n\nОтмена хода и подсказки бесплатны и не ограничены.",
-		"en": "Coloured cards are categories. Put one into a free slot at the top.\n\nThen move the words that belong to it into that slot. When all its words are collected, the category leaves and the slot is free again.\n\nWords of the same category can also be stacked on each other in the columns. Any card may go into an empty column.\n\nTap the deck to turn over the next card.\n\nYou can drag cards, or tap a card and then tap where it should go.\n\nUndo and hints are free and unlimited.",
-		"nl": "Gekleurde kaarten zijn categorieën. Leg er een in een vrij vak bovenaan.\n\nVerplaats daarna de woorden die erbij horen naar dat vak. Zijn alle woorden verzameld, dan verdwijnt de categorie en is het vak weer vrij.\n\nWoorden van dezelfde categorie mag je ook in de kolommen op elkaar leggen. In een lege kolom mag elke kaart.\n\nTik op de stapel om de volgende kaart om te draaien.\n\nJe kunt kaarten slepen, of eerst op een kaart tikken en dan op de plek ervoor.\n\nTerug en hints zijn gratis en onbeperkt."},
+		"ru": "Цветные карты — это категории. Положи такую карту в свободную ячейку наверху.\n\nПотом переноси в эту ячейку слова, которые к ней подходят. Когда собраны все слова, категория уходит, а ячейка освобождается.\n\nСлова одной категории можно складывать друг на друга и в столбцах. В пустой столбец можно положить любую карту.\n\nНажми на колоду, чтобы открыть следующую карту.\n\nКарты можно перетаскивать. Можно и нажимать: сначала на карту, потом на место для неё.\n\nЕсли слова на другом языке, подержи палец на карте — покажется перевод.\n\nОтмена хода и подсказки бесплатны и не ограничены.",
+		"en": "Coloured cards are categories. Put one into a free slot at the top.\n\nThen move the words that belong to it into that slot. When all its words are collected, the category leaves and the slot is free again.\n\nWords of the same category can also be stacked on each other in the columns. Any card may go into an empty column.\n\nTap the deck to turn over the next card.\n\nYou can drag cards, or tap a card and then tap where it should go.\n\nIf the words are in another language, press and hold a card to see its translation.\n\nUndo and hints are free and unlimited.",
+		"nl": "Gekleurde kaarten zijn categorieën. Leg er een in een vrij vak bovenaan.\n\nVerplaats daarna de woorden die erbij horen naar dat vak. Zijn alle woorden verzameld, dan verdwijnt de categorie en is het vak weer vrij.\n\nWoorden van dezelfde categorie mag je ook in de kolommen op elkaar leggen. In een lege kolom mag elke kaart.\n\nTik op de stapel om de volgende kaart om te draaien.\n\nJe kunt kaarten slepen, of eerst op een kaart tikken en dan op de plek ervoor.\n\nStaan de woorden in een andere taal, houd dan een kaart ingedrukt om de vertaling te zien.\n\nTerug en hints zijn gratis en onbeperkt."},
 }

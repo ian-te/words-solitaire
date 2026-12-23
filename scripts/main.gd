@@ -4,13 +4,23 @@ extends Control
 const SAVE = "user://save.cfg"
 const LIGHT = {"bg": Color("F3F1EC"), "card": Color("FFFFFF"), "border": Color("D5D0C5"), "text": Color("23262B"),
 	"muted": Color("7A7F87"), "back": Color("56688C"), "slot": Color("C4BEB0"), "accent": Color("2E86AB"),
-	"hint": Color("E08A00"), "panel": Color("FFFFFF"), "btn": Color("E7E3DA")}
+	"hint": Color("E08A00"), "panel": Color("FFFFFF"), "btn": Color("FFFFFF"), "bg2": Color("E3DED2"), "shadow": 0.16}
 const DARK = {"bg": Color("15171C"), "card": Color("272B34"), "border": Color("3C424F"), "text": Color("ECEDEF"),
 	"muted": Color("9AA0AA"), "back": Color("3E4D73"), "slot": Color("3A3F4B"), "accent": Color("4FA8CF"),
-	"hint": Color("F2A541"), "panel": Color("21242C"), "btn": Color("2E323C")}
+	"hint": Color("F2A541"), "panel": Color("21242C"), "btn": Color("2A2E38"), "bg2": Color("0D0F13"), "shadow": 0.45}
+# Table styles: cloth colours (top, bottom), card back, its pattern and the cloth pattern,
+# for the light and the dark theme. The cards themselves stay the same.
+const TABLES = ["sand", "felt", "sea", "plum", "rose"]
+const TABLE = {
+	"sand": {"light": ["F3F1EC", "E3DED2", "56688C"], "dark": ["15171C", "0D0F13", "3E4D73"], "back_pat": 0, "pat": 0, "on_dark": false},
+	"felt": {"light": ["3E9470", "2A6B50", "B8483D"], "dark": ["17402F", "0D261C", "8C3A32"], "back_pat": 1, "pat": 1, "on_dark": true},
+	"sea": {"light": ["4F93BD", "2C618C", "E0A030"], "dark": ["15344F", "0A1C2E", "A87420"], "back_pat": 2, "pat": 2, "on_dark": true},
+	"plum": {"light": ["7D5F93", "523A68", "2B9A94"], "dark": ["2C2038", "171020", "1F6F6B"], "back_pat": 3, "pat": 3, "on_dark": true},
+	"rose": {"light": ["F6E3E1", "EBC9CB", "B4506E"], "dark": ["2A1A1F", "180E12", "7E3A50"], "back_pat": 2, "pat": 1, "on_dark": false},
+}
 
 var S = {"ui_lang": "en", "word_lang": "same", "move_limit": false, "timer": false, "emoji": true,
-	"sound": true, "vibro": true, "theme": "auto"}
+	"sound": true, "vibro": true, "theme": "auto", "table": "auto"}
 var unlocked := 1
 var stars := {}
 var seen_how := false
@@ -19,6 +29,9 @@ var th: Dictionary
 var font: Font
 var bold: Font
 var bg: ColorRect
+var bg_grad: TextureRect
+var bg_pat: TableBg
+var gth: Dictionary   # the theme on the table: th with the table style's colours
 var screen: Control
 var overlay: Control
 var board: Board
@@ -93,6 +106,8 @@ func _debug_start() -> bool:
 		S.word_lang = args.words
 	if args.get("theme", "") in ["light", "dark"]:
 		S.theme = args.theme
+	if args.get("table", "") in TABLES:
+		S.table = args.table
 	_apply_theme()
 	start_level(max(1, int(args.level)))
 	# play=N makes the first N moves of a winning line at once (store screenshots)
@@ -112,7 +127,25 @@ func _debug_start() -> bool:
 		_win()
 	elif args.has("hint"):
 		board.do_hint()
+	elif args.has("auto"):
+		_auto_play(float(args.auto))
 	return true
+
+
+## auto=SECONDS plays a winning line through the real board, one move per interval.
+func _auto_play(step: float) -> void:
+	var b = board
+	while playing and board == b:
+		await get_tree().create_timer(max(0.1, step)).timeout
+		if not playing or board != b:
+			return
+		var sol = game.solve(30, game.moves + 1)
+		if sol.is_empty():
+			return
+		if sol[0].has("draw"):
+			board.do_draw()
+		else:
+			board.attempt(sol[0].src, sol[0].dst)
 
 
 # ------------------------------------------------------------- persistence --
@@ -152,8 +185,59 @@ func _apply_theme() -> void:
 	if S.theme == "auto":
 		dark = DisplayServer.is_dark_mode_supported() and DisplayServer.is_dark_mode()
 	th = DARK if dark else LIGHT
-	bg.color = th.bg
-	RenderingServer.set_default_clear_color(th.bg)
+	gth = th
+	_paint_bg(th.bg, th.bg2, Color(0, 0, 0, 0.0), 0, 0.0)
+
+
+## The style of the table for level n: the chosen one, or a new one every five levels.
+func _table_theme(n: int) -> Dictionary:
+	var name = S.table if S.table in TABLES else TABLES[int((n - 1) / 5) % TABLES.size()]
+	var st = TABLE[name]
+	var dark = th == DARK
+	var c = st.dark if dark else st.light
+	var d = th.duplicate()
+	d.bg = Color(c[0])
+	d.bg2 = Color(c[1])
+	d.back = Color(c[2])
+	d.back_pat = st.back_pat
+	var deep = st.on_dark or dark
+	d.slot = Color(1, 1, 1, 0.34) if deep else th.slot
+	d.muted = Color(1, 1, 1, 0.7) if deep else th.muted
+	d.hud = Color.WHITE if deep else th.text
+	d.shadow = th.shadow * (1.5 if st.on_dark and not dark else 1.0)
+	d.pat = st.pat
+	d.ink = Color(1, 1, 1, 0.06) if deep else Color(0, 0, 0, 0.045)
+	return d
+
+
+func _paint_bg(top: Color, bottom: Color, ink: Color, pat: int, edge: float) -> void:
+	bg.color = top
+	# the table: lighter at the top, a little deeper towards the bottom
+	if bg_grad == null:
+		bg_grad = TextureRect.new()
+		bg_grad.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg_grad.stretch_mode = TextureRect.STRETCH_SCALE
+		bg_grad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bg.add_child(bg_grad)
+	var gr = Gradient.new()
+	gr.set_color(0, top)
+	gr.set_color(1, bottom)
+	var gt = GradientTexture2D.new()
+	gt.gradient = gr
+	gt.fill_from = Vector2(0.5, 0.0)
+	gt.fill_to = Vector2(0.5, 1.0)
+	gt.width = 8
+	gt.height = 256
+	bg_grad.texture = gt
+	if bg_pat == null:
+		bg_pat = TableBg.new()
+		bg_pat.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.add_child(bg_pat)
+	bg_pat.ink = ink
+	bg_pat.pattern = pat
+	bg_pat.edge = edge
+	bg_pat.queue_redraw()
+	RenderingServer.set_default_clear_color(top)
 
 
 func _sb(color: Color, radius := 14, border = null) -> StyleBoxFlat:
@@ -162,6 +246,9 @@ func _sb(color: Color, radius := 14, border = null) -> StyleBoxFlat:
 	sb.set_corner_radius_all(radius)
 	sb.set_content_margin_all(12)
 	sb.anti_aliasing = true
+	sb.shadow_color = Color(0, 0, 0, th.shadow * 0.55)
+	sb.shadow_size = 4
+	sb.shadow_offset = Vector2(0, 2)
 	if border != null:
 		sb.border_color = border
 		sb.set_border_width_all(2)
@@ -221,6 +308,31 @@ func _clear(node: Node) -> void:
 		c.queue_free()
 
 
+func _safe_bottom() -> float:
+	# ... and of the home indicator at the bottom.
+	if not OS.has_feature("mobile") or OS.has_feature("web"):
+		return 0.0
+	var win = DisplayServer.window_get_size()
+	if win.y <= 0:
+		return 0.0
+	var safe = DisplayServer.get_display_safe_area()
+	return max(0.0, win.y - safe.position.y - safe.size.y) * size.y / win.y * 0.6
+
+
+## A short pattern of pulses: [milliseconds on, pause in seconds, ...].
+func buzz_pattern(pattern: Array) -> void:
+	if not S.vibro:
+		return
+	var at = 0.0
+	for i in range(0, pattern.size(), 2):
+		var ms = pattern[i]
+		if at <= 0.0:
+			Input.vibrate_handheld(ms)
+		else:
+			get_tree().create_timer(at).timeout.connect(func(): Input.vibrate_handheld(ms))
+		at += ms / 1000.0 + (pattern[i + 1] if i + 1 < pattern.size() else 0.0)
+
+
 func _safe_top() -> float:
 	# On phones keep clear of the notch / status bar.
 	if not OS.has_feature("mobile") or OS.has_feature("web"):
@@ -255,6 +367,8 @@ func show_menu() -> void:
 	board = null
 	_clear(screen)
 	_clear(overlay)
+	gth = th
+	_paint_bg(th.bg, th.bg2, Color(0, 0, 0, 0.0), 0, 0.0)
 	pick = clamp(pick, 1, unlocked)
 	var box = _column(380)
 	box.add_child(mk_label(t("title"), 40, null, true))
@@ -326,6 +440,8 @@ func _value_text(key: String, v) -> String:
 		return t("on") if v else t("off")
 	if key == "ui_lang" or (key == "word_lang" and v != "same"):
 		return Strings.LANG_NAMES[v]
+	if key == "table":
+		return t("tbl_" + v)
 	return t(v)
 
 
@@ -334,7 +450,7 @@ func show_settings() -> void:
 	box.add_child(mk_label(t("settings"), 28, null, true))
 	var defs = [["ui_lang", Strings.LANGS], ["word_lang", ["same"] + Strings.LANGS], ["move_limit", [false, true]],
 		["timer", [false, true]], ["emoji", [true, false]], ["sound", [true, false]], ["vibro", [true, false]],
-		["theme", ["auto", "light", "dark"]]]
+		["theme", ["auto", "light", "dark"]], ["table", ["auto"] + TABLES]]
 	for d in defs:
 		var key = d[0]
 		var opts = d[1]
@@ -375,6 +491,8 @@ func start_level(n: int) -> void:
 	elapsed = 0.0
 	playing = true
 
+	gth = _table_theme(n)
+	_paint_bg(gth.bg, gth.bg2, gth.ink, gth.pat, 0.14 if th == DARK else 0.1)
 	var top = _safe_top()
 	var hud = HBoxContainer.new()
 	hud.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -387,23 +505,23 @@ func start_level(n: int) -> void:
 	var mb = mk_button(t("menu"), show_menu, false, 18)
 	mb.custom_minimum_size = Vector2(96, 48)
 	hud.add_child(mb)
-	lbl_level = mk_label(t("level") % n, 20, null, true)
+	lbl_level = mk_label(t("level") % n, 20, gth.hud, true)
 	lbl_level.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud.add_child(lbl_level)
-	lbl_moves = mk_label("", 18, th.muted)
+	lbl_moves = mk_label("", 18, gth.muted)
 	hud.add_child(lbl_moves)
-	lbl_time = mk_label("", 18, th.muted)
+	lbl_time = mk_label("", 18, gth.muted)
 	lbl_time.custom_minimum_size = Vector2(56, 0)
 	lbl_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hud.add_child(lbl_time)
 
 	board = Board.new()
-	board.th = th
+	board.th = gth
 	board.font = font
 	board.bold = bold
 	board.set_anchors_preset(Control.PRESET_FULL_RECT)
 	board.offset_top = top + 66
-	board.offset_bottom = -6
+	board.offset_bottom = -6 - _safe_bottom()
 	screen.add_child(board)
 	board.buttons = [mk_button(t("undo"), func(): board.do_undo(), false, 19),
 		mk_button(t("hint"), func(): board.do_hint(), false, 19),
@@ -413,8 +531,12 @@ func start_level(n: int) -> void:
 		board.add_child(b)
 	board.moved.connect(_on_moved)
 	board.mistake.connect(func(): buzz(60); _update_hud(); _check_lose())
+	board.peeked.connect(func(): buzz(12))
 	board.message.connect(func(key): show_toast(t(key)))
-	board.sfx.connect(play)
+	board.sfx.connect(func(n):
+		play(n)
+		if n == "place":
+			buzz(10))
 	board.setup(game)
 
 	toast = mk_label("", 18, Color.WHITE)
@@ -472,7 +594,7 @@ func _process(delta: float) -> void:
 func _on_moved(ev: Dictionary) -> void:
 	_update_hud()
 	if ev.completed >= 0:
-		buzz(30)
+		buzz_pattern([18, 0.08, 18, 0.08, 45])
 	if game.is_won():
 		_win()
 	else:
@@ -507,8 +629,9 @@ func _win() -> void:
 	unlocked = max(unlocked, level + 1)
 	_save()
 	play("win")
-	buzz(80)
-	await get_tree().create_timer(0.45).timeout
+	# let the last category finish its bow first
+	await get_tree().create_timer(0.95).timeout
+	buzz_pattern([30, 0.07, 30, 0.07, 90])
 	if board == null or playing:
 		return
 	var box = _panel(400)

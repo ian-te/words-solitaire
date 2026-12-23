@@ -223,7 +223,7 @@ https://ian-te.github.io/words-solitaire/nl/privacy/
 ```text
 This is an offline, single-player card game with words. There is no sign-in, no account, no network use, no ads and no in-app purchases; it collects no data.
 
-How to play: coloured cards are categories. Drag one into a free slot at the top, then drag the word cards that belong to it into that slot (or tap a card and then tap its destination). Words of the same category can be stacked in the columns; any card may go into an empty column. Tap the deck (bottom left) to turn over the next card. Hint shows a good move; Undo takes a move back; both are unlimited.
+How to play: coloured cards are categories. Drag one into a free slot at the top, then drag the word cards that belong to it into that slot (or tap a card and then tap its destination). Words of the same category can be stacked in the columns; any card may go into an empty column. Tap the deck (above the columns, on the right) to turn over the next card. Hint shows a good move; Undo takes a move back; both are unlimited.
 
 Settings (from the menu) change the interface language (English, Russian, Dutch), the language of the words, an optional move limit and timer, and the theme. The emoji pictures on the cards are Twemoji, used under CC BY 4.0 (credited on the website).
 ```

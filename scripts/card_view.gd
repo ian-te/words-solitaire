@@ -8,6 +8,8 @@ var face_up := false
 var known := false
 var selected := false
 var hinted := false
+var lifted := false      # being dragged: a deeper shadow
+var done_mark := false   # the category is collected: a tick instead of the count
 var progress := ""
 var th: Dictionary
 var font: Font
@@ -60,21 +62,78 @@ func _text(f: Font, text: String, rect: Rect2, max_size: int, color: Color) -> v
 
 func _draw() -> void:
 	var r = Rect2(Vector2.ZERO, size)
-	var rad = size.x * 0.1
+	var rad = size.x * 0.12
 	var pad = size.x * 0.06
-	# soft shadow
-	draw_style_box(_box(Color(0, 0, 0, 0.10), Color.TRANSPARENT, 0, rad), Rect2(Vector2(0, 2), size))
+	# soft shadow, deeper while the card is in the hand
+	var sh = _box(Color(0, 0, 0, 0.0), Color.TRANSPARENT, 0, rad)
+	sh.shadow_color = Color(0, 0, 0, th.shadow * (1.6 if lifted else 1.0))
+	sh.shadow_size = int(size.x * (0.13 if lifted else 0.05))
+	sh.shadow_offset = Vector2(0, size.x * (0.07 if lifted else 0.022))
+	draw_style_box(sh, r.grow(-1))
 	if not face_up:
-		draw_style_box(_box(th.back, th.back.lightened(0.18), 2, rad), r)
-		draw_style_box(_box(Color.TRANSPARENT, th.back.lightened(0.28), 2, rad * 0.6), r.grow(-size.x * 0.12))
+		draw_style_box(_box(th.back, th.back.lightened(0.22), 2, rad), r)
+		var inner = r.grow(-size.x * 0.1)
+		draw_style_box(_box(th.back.darkened(0.1), th.back.lightened(0.3), 2, rad * 0.6), inner)
+		var col = th.back.lightened(0.28)
+		var pat = int(th.get("back_pat", 0))
+		if pat == 0 or pat == 3:
+			# a lattice of diamonds (0) or of little stars (3)
+			var step = size.x * 0.17
+			var nx = int(inner.size.x / step)
+			var ny = int(inner.size.y / step)
+			var o = inner.position + (inner.size - Vector2(nx - 1, ny - 1) * step) / 2
+			for iy in ny:
+				for ix in nx:
+					var c = o + Vector2(ix, iy) * step
+					var d = step * (0.3 if (ix + iy) % 2 == 0 else 0.16)
+					if pat == 0:
+						draw_colored_polygon([c + Vector2(0, -d), c + Vector2(d, 0), c + Vector2(0, d), c + Vector2(-d, 0)], col)
+					else:
+						for k in 4:
+							var a = k * PI / 4
+							draw_line(c - Vector2(cos(a), sin(a)) * d, c + Vector2(cos(a), sin(a)) * d, col, max(1.5, size.x * 0.016), true)
+		elif pat == 1:
+			# one large diamond with a smaller one inside, and corner dots
+			var c = inner.get_center()
+			var hx = inner.size.x * 0.36
+			var hy = inner.size.y * 0.38
+			var lw = max(2.0, size.x * 0.022)
+			for k in [1.0, 0.55]:
+				draw_polyline([c + Vector2(0, -hy * k), c + Vector2(hx * k, 0), c + Vector2(0, hy * k), c + Vector2(-hx * k, 0), c + Vector2(0, -hy * k)], col, lw, true)
+			draw_circle(c, size.x * 0.045, col)
+			for q in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+				draw_circle(c + Vector2(hx * q.x, hy * q.y) * 0.86, size.x * 0.03, col)
+		else:
+			# rings, like ripples
+			var c = inner.get_center()
+			var lw = max(2.0, size.x * 0.02)
+			for k in [0.1, 0.2, 0.3]:
+				draw_arc(c, size.x * k, 0, TAU, 40, col, lw, true)
+			for q in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+				var cc = c + Vector2(inner.size.x * 0.34 * q.x, inner.size.y * 0.38 * q.y)
+				draw_circle(cc, size.x * 0.028, col)
 		return
 	var body = Rect2(pad, strip, size.x - pad * 2, size.y - strip - pad)
 	var head = Rect2(pad, 3, size.x - pad * 2, strip - 5)
 	if card.is_cat:
-		draw_style_box(_box(cat_color, cat_color.darkened(0.2), 2, rad), r)
+		draw_style_box(_box(cat_color, cat_color.darkened(0.22), 2, rad), r)
+		# a lighter band along the top edge
+		var gloss = _box(Color(1, 1, 1, 0.13), Color.TRANSPARENT, 0, rad)
+		gloss.corner_radius_bottom_left = 0
+		gloss.corner_radius_bottom_right = 0
+		draw_style_box(gloss, Rect2(2, 2, size.x - 4, strip - 2))
 		_text(bold, card.text, head, 20, Color.WHITE)
-		draw_style_box(_box(Color(1, 1, 1, 0.2), Color.TRANSPARENT, 0, rad * 0.6), body.grow_individual(0, -2, 0, 0))
-		_text(bold, progress, body, int(size.x * 0.26), Color.WHITE)
+		var well = body.grow_individual(0, -2, 0, 0)
+		draw_style_box(_box(Color(1, 1, 1, 0.95 if done_mark else 0.2), Color.TRANSPARENT, 0, rad * 0.6), well)
+		if done_mark:
+			var c = well.get_center()
+			var u = min(well.size.x, well.size.y) * 0.26
+			var w = max(4.0, u * 0.42)
+			draw_polyline([c + Vector2(-u, 0), c + Vector2(-u * 0.3, u * 0.7), c + Vector2(u, -u * 0.7)], cat_color, w, true)
+			for q in [c + Vector2(-u, 0), c + Vector2(-u * 0.3, u * 0.7), c + Vector2(u, -u * 0.7)]:
+				draw_circle(q, w / 2, cat_color)
+		else:
+			_text(bold, progress, body, int(size.x * 0.26), Color.WHITE)
 	else:
 		var border = cat_color if known else th.border
 		draw_style_box(_box(th.card, border, 3 if known else 2, rad), r)

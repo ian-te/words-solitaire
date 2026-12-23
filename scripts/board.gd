@@ -6,6 +6,7 @@ signal moved(ev)
 signal mistake
 signal message(key)
 signal sfx(name)
+signal peeked
 
 var game: Game
 var th: Dictionary
@@ -29,6 +30,8 @@ var bw := 540.0
 var slots_y := 0.0
 var tab_y := 0.0
 var stock_y := 0.0
+var tab_bottom := 0.0
+var fx: Fx
 var col_y: Array = []
 
 var _press_pos := Vector2.ZERO
@@ -39,6 +42,10 @@ var _dragging := false
 var _drag_ids: Array = []
 var _grab := Vector2.ZERO
 var _count: Label
+var _tip: Label
+var _tip_tw: Tween
+var _press_n := 0
+var _peeked := false
 var _tex_cache: Dictionary = {}
 
 
@@ -79,6 +86,10 @@ func setup(g: Game) -> void:
 		_count.add_theme_font_override("font", bold)
 		_count.add_theme_color_override("font_color", Color.WHITE)
 		add_child(_count)
+	if fx == null:
+		fx = Fx.new()
+		fx.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(fx)
 	relayout(false)
 
 
@@ -90,8 +101,9 @@ func _metrics() -> void:
 	var ncols = game.cols.size()
 	cw = floor((bw - gap * (ncols + 1)) / ncols)
 	ch = floor(cw * 1.2)
-	# keep room for at least a modest tableau between the slot row and the stock row
-	var need = ch * 2 + gap * 4 + ch * 2.4
+	# from the top: slots, then the deck row, then the tableau; the whole block sits at
+	# the bottom of the screen, where the thumbs are, and spare height stays above it
+	var need = ch * 2 + gap * 4.2 + ch * 2.2
 	if need > h:
 		var f = h / need
 		cw = floor(cw * f)
@@ -99,13 +111,16 @@ func _metrics() -> void:
 		bw = cw * ncols + gap * (ncols + 1)
 	ox = (w - bw) / 2
 	strip = floor(ch * 0.36)
-	slots_y = gap
-	tab_y = slots_y + ch + gap * 1.6
-	stock_y = h - ch - gap
+	var fixed = ch * 2 + gap * 4.2
+	var tab_h = clamp(h - fixed, ch * 1.2, ch + strip * 6)
+	tab_bottom = h - gap
+	tab_y = tab_bottom - tab_h
+	stock_y = tab_y - gap * 1.6 - ch
+	slots_y = stock_y - gap * 1.6 - ch
 	_count.add_theme_font_size_override("font_size", int(cw * 0.26))
-	# action buttons share the stock row, to the right of the waste pile
-	var bx = ox + gap * 3 + cw * 2
-	var bwid = ox + bw - gap - bx
+	# action buttons share the deck row, to the left of the waste pile
+	var bx = ox + gap
+	var bwid = cw * (ncols - 2) + gap * (ncols - 3)
 	if buttons.size() == 3:
 		var bh = (ch - 8) / 2
 		buttons[0].position = Vector2(bx, stock_y)
@@ -132,11 +147,11 @@ func col_x(c: int) -> float:
 
 
 func stock_pos() -> Vector2:
-	return Vector2(ox + gap, stock_y)
+	return Vector2(col_x(game.cols.size() - 1), stock_y)
 
 
 func waste_pos() -> Vector2:
-	return Vector2(ox + gap * 2 + cw, stock_y)
+	return Vector2(col_x(game.cols.size() - 2), stock_y)
 
 
 ## Recomputes where every card belongs and moves it there.
@@ -149,7 +164,7 @@ func relayout(anim := true, shake: Array = []) -> void:
 		target[game.stock[i]] = [stock_pos(), i >= game.stock.size() - 2, 10 + i]
 	for i in game.waste.size():
 		target[game.waste[i]] = [waste_pos(), i >= game.waste.size() - 2, 100 + i]
-	var tab_h = stock_y - gap - tab_y
+	var tab_h = tab_bottom - tab_y
 	col_y = []
 	for c in game.cols.size():
 		var col: Array = game.cols[c]
@@ -185,7 +200,10 @@ func relayout(anim := true, shake: Array = []) -> void:
 		var c = game.cards[id]
 		v.size = Vector2(cw, ch)
 		v.strip = strip
+		var flipped = anim and game.up[id] and not v.face_up and v.visible
 		v.face_up = game.up[id]
+		v.lifted = false
+		v.done_mark = false
 		v.known = game.known[id]
 		v.selected = sel != null and id in game.src_cards(sel)
 		v.hinted = id in hint_ids
@@ -214,13 +232,24 @@ func relayout(anim := true, shake: Array = []) -> void:
 				if id in shake:
 					for dx in [9, -9, 6, -6, 0]:
 						v.tw.tween_property(v, "position:x", t[0].x + dx, 0.045)
+			if flipped:
+				v.scale.x = 0.0
+				create_tween().tween_property(v, "scale:x", 1.0, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		elif v.visible:
 			v.z_index = 900
 			v.tw = create_tween()
 			v.tw.tween_property(v, "position", t[0], 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			if game.done[c.cat]:
-				v.tw.tween_property(v, "scale", Vector2(1.15, 1.15), 0.12)
-			v.tw.tween_property(v, "modulate:a", 0.0, 0.14)
+			if game.done[c.cat] and c.is_cat:
+				# the collected category: a tick, a bounce, then it leaves the table
+				v.z_index = 940
+				v.done_mark = true
+				v.queue_redraw()
+				v.tw.tween_property(v, "scale", Vector2(1.28, 1.28), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				v.tw.tween_interval(0.34)
+				v.tw.tween_property(v, "scale", Vector2(0.5, 0.5), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+				v.tw.parallel().tween_property(v, "modulate:a", 0.0, 0.2)
+			else:
+				v.tw.tween_property(v, "modulate:a", 0.0, 0.14)
 			v.tw.tween_callback(func(): v.visible = false)
 	_count.position = stock_pos()
 	_count.size = Vector2(cw, ch)
@@ -272,10 +301,10 @@ func _src_at(p: Vector2):
 		var col: Array = game.cols[c]
 		if col.is_empty():
 			continue
+		# the face-up cards of a column are always one category, so they move together
 		var first = game.first_up(c)
-		for i in range(col.size() - 1, first - 1, -1):
-			if Rect2(Vector2(col_x(c), col_y[c][i]), Vector2(cw, ch)).has_point(p):
-				return {"k": "col", "i": c, "idx": i}
+		if Rect2(col_x(c), col_y[c][first], cw, col_y[c][-1] + ch - col_y[c][first]).has_point(p):
+			return {"k": "col", "i": c, "idx": first}
 	return null
 
 
@@ -283,11 +312,86 @@ func _dst_at(p: Vector2):
 	for j in game.slots.size():
 		if Rect2(slot_pos(j), Vector2(cw, ch)).grow(gap / 2).has_point(p):
 			return {"k": "slot", "i": j}
-	if p.y > tab_y - gap and p.y < stock_y - gap / 2:
+	if p.y > tab_y - gap / 2:
 		for c in game.cols.size():
 			if p.x >= col_x(c) - gap / 2 and p.x < col_x(c) + cw + gap / 2:
 				return {"k": "col", "i": c}
 	return null
+
+
+## The face-up card under the pointer (a single card, also inside a stack), or -1.
+func _card_at(p: Vector2) -> int:
+	if not game.waste.is_empty() and Rect2(waste_pos(), Vector2(cw, ch)).has_point(p):
+		return game.waste[-1]
+	for c in game.cols.size():
+		var col: Array = game.cols[c]
+		for i in range(col.size() - 1, game.first_up(c) - 1, -1):
+			if i >= 0 and Rect2(Vector2(col_x(c), col_y[c][i]), Vector2(cw, ch)).has_point(p):
+				return col[i]
+	return -1
+
+
+## Long press: a bubble above the card with the word in the interface language.
+func _peek(p: Vector2) -> void:
+	var id = _card_at(p)
+	if id < 0:
+		return
+	var c = game.cards[id]
+	var text = ""
+	if c.tr != "":
+		text = "%s  =  %s" % [c.text, c.tr]
+	elif c.pic and not c.is_cat:
+		text = c.text
+	if text == "":
+		return
+	_peeked = true
+	if _tip == null:
+		_tip = Label.new()
+		_tip.z_index = 1500
+		_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_tip.add_theme_font_override("font", bold)
+		_tip.add_theme_color_override("font_color", Color.WHITE)
+		var sb = StyleBoxFlat.new()
+		sb.bg_color = Color(0.1, 0.11, 0.14, 0.95)
+		sb.set_corner_radius_all(14)
+		sb.content_margin_left = 16
+		sb.content_margin_right = 16
+		sb.content_margin_top = 10
+		sb.content_margin_bottom = 10
+		sb.shadow_color = Color(0, 0, 0, 0.25)
+		sb.shadow_size = 8
+		sb.shadow_offset = Vector2(0, 3)
+		_tip.add_theme_stylebox_override("normal", sb)
+		add_child(_tip)
+	if _tip_tw != null:
+		_tip_tw.kill()
+	_tip.add_theme_font_size_override("font_size", 24)
+	_tip.text = text
+	_tip.reset_size()
+	var sz = _tip.get_minimum_size()
+	_tip.size = sz
+	var vp = views[id].position
+	_tip.position = Vector2(clamp(vp.x + cw / 2 - sz.x / 2, 6, size.x - sz.x - 6), max(4.0, vp.y - sz.y - 14))
+	_tip.pivot_offset = Vector2(sz.x / 2, sz.y)
+	_tip.visible = true
+	_tip.modulate.a = 1.0
+	_tip.scale = Vector2(0.7, 0.7)
+	_tip_tw = create_tween()
+	_tip_tw.tween_property(_tip, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	emit_signal("sfx", "select")
+	emit_signal("peeked")
+
+
+func _hide_tip(delay := 0.9) -> void:
+	if _tip == null or not _tip.visible:
+		return
+	if _tip_tw != null:
+		_tip_tw.kill()
+	_tip_tw = create_tween()
+	_tip_tw.tween_interval(delay)
+	_tip_tw.tween_property(_tip, "modulate:a", 0.0, 0.18)
+	_tip_tw.tween_callback(func(): _tip.visible = false)
 
 
 func clear_hint() -> void:
@@ -306,9 +410,19 @@ func _gui_input(e: InputEvent) -> void:
 			_press_pos = e.position
 			_press_stock = Rect2(stock_pos(), Vector2(cw, ch)).has_point(e.position)
 			_press_src = null if _press_stock else _src_at(e.position)
+			_peeked = false
+			_hide_tip(0.0)
+			_press_n += 1
+			var n = _press_n
+			var at = e.position
+			get_tree().create_timer(0.42).timeout.connect(func():
+				if _pressed and not _dragging and n == _press_n:
+					_peek(at))
 		elif _pressed:
 			_pressed = false
-			if _dragging:
+			if _peeked:
+				_hide_tip()
+			elif _dragging:
 				_dragging = false
 				var src = _press_src
 				var dst = _dst_at(e.position)
@@ -321,7 +435,7 @@ func _gui_input(e: InputEvent) -> void:
 					attempt(src, dst)
 			else:
 				_tap(e.position)
-	elif e is InputEventMouseMotion and _pressed and _press_src != null:
+	elif e is InputEventMouseMotion and _pressed and _press_src != null and not _peeked:
 		if not _dragging and e.position.distance_to(_press_pos) > 10:
 			_dragging = true
 			clear_hint()
@@ -337,6 +451,9 @@ func _gui_input(e: InputEvent) -> void:
 					v.tw.kill()
 				v.position = e.position - _grab + Vector2(0, i * strip)
 				v.z_index = 1000 + i
+				if not v.lifted:
+					v.lifted = true
+					v.queue_redraw()
 
 
 func _tap(p: Vector2) -> void:
@@ -383,6 +500,9 @@ func attempt(src: Dictionary, dst: Dictionary) -> void:
 			if ev.completed >= 0:
 				done_pos[ev.completed] = slot_pos(ev.slot)
 				emit_signal("sfx", "complete")
+				var at = slot_pos(ev.slot) + Vector2(cw, ch) / 2
+				var col = game.cats[ev.completed].color
+				create_tween().tween_callback(func(): fx.burst(at, col, cw)).set_delay(0.18)
 			else:
 				emit_signal("sfx", "place")
 			relayout()

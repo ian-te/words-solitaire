@@ -35,9 +35,7 @@ static func params(n: int) -> Dictionary:
 		p.words = 5
 	else:
 		p.words = 6
-	p.slots = 3 if p.cats <= 5 else 4
-	if n == 3 or n == 4:
-		p.slots = 2
+	p.slots = 4
 	p.max_tier = 1 if n < 6 else (2 if n < 14 else 3)
 	p.hard = clamp((n - 5) * 0.05, 0.0, 0.75)      # chance to accept a tier 2-3 category
 	p.similar = clamp(0.1 + n * 0.03, 0.1, 0.8)   # chance to pick a look-alike category
@@ -134,9 +132,12 @@ static func _make(n: int, wl: String, cl: String, use_emoji: bool, rng: RandomNu
 		var c = chosen[ci][0]
 		var name_lang = c.lang if c.has("lang") else cl
 		g.cats.append({"name": c.name[name_lang], "color": Color.html(colors[ci % colors.size()]), "total": chosen[ci][1].size()})
-		g.cards.append({"cat": ci, "is_cat": true, "text": c.name[name_lang], "emoji": "", "color": "", "pic": false})
+		g.cards.append({"cat": ci, "is_cat": true, "text": c.name[name_lang], "emoji": "", "color": "", "pic": false, "tr": ""})
 		for it in chosen[ci][1]:
-			var card = {"cat": ci, "is_cat": false, "text": it.w[wl], "emoji": "", "color": "", "pic": false}
+			var card = {"cat": ci, "is_cat": false, "text": it.w[wl], "emoji": "", "color": "", "pic": false, "tr": ""}
+			# the same word in the interface language, shown on a long press
+			if wl != cl and it.w.has(cl) and it.w[cl] != it.w[wl]:
+				card.tr = it.w[cl]
 			if it.has("e") and use_emoji:
 				card.emoji = it.e
 				var chance = 0.5 if c.id == "countries" else 0.22
