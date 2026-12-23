@@ -19,6 +19,7 @@ var hint_ids: Array = []
 var hint_dst = null
 var hint_stock := false
 var locked := false
+var left_hand := false   # the deck and Undo on the left instead of the right
 var done_pos: Dictionary = {}
 
 var cw := 100.0
@@ -124,7 +125,8 @@ func _metrics() -> void:
 	if buttons.size() == 2:
 		var bwid = (bw - gap * 3) / 2
 		for i in 2:
-			var b = buttons[i]
+			# Undo (the first button) goes on the side of the playing hand
+			var b = buttons[i if left_hand else 1 - i]
 			b.position = Vector2(ox + gap + i * (bwid + gap), h - bar - gap * 0.4)
 			b.size = Vector2(bwid, bar)
 			b.add_theme_font_size_override("font_size", 21)
@@ -141,11 +143,11 @@ func col_x(c: int) -> float:
 
 
 func stock_pos() -> Vector2:
-	return Vector2(col_x(game.cols.size() - 1), stock_y)
+	return Vector2(col_x(0 if left_hand else game.cols.size() - 1), stock_y)
 
 
 func waste_pos() -> Vector2:
-	return Vector2(col_x(game.cols.size() - 2), stock_y)
+	return Vector2(col_x(1 if left_hand else game.cols.size() - 2), stock_y)
 
 
 ## Recomputes where every card belongs and moves it there.
@@ -159,7 +161,7 @@ func relayout(anim := true, shake: Array = []) -> void:
 	for i in game.waste.size():
 		# the last three opened cards lie fanned out to the left; only the top one can be taken
 		var k = min(game.waste.size() - 1 - i, 2)
-		target[game.waste[i]] = [waste_pos() - Vector2(k * cw * 0.3, 0), i >= game.waste.size() - 4, 100 + i]
+		target[game.waste[i]] = [waste_pos() + Vector2(k * cw * (0.3 if left_hand else -0.3), 0), i >= game.waste.size() - 4, 100 + i]
 	var tab_h = tab_bottom - tab_y
 	col_y = []
 	for c in game.cols.size():

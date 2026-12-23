@@ -20,7 +20,7 @@ const TABLE = {
 }
 
 var S = {"ui_lang": "en", "word_lang": "same", "move_limit": false, "timer": false, "emoji": true,
-	"sound": true, "vibro": true, "theme": "auto", "table": "auto"}
+	"sound": true, "vibro": true, "theme": "auto", "table": "auto", "hand": "hand_right"}
 var unlocked := 1
 var stars := {}
 var seen_how := false
@@ -106,6 +106,8 @@ func _debug_start() -> bool:
 		S.word_lang = args.words
 	if args.get("theme", "") in ["light", "dark"]:
 		S.theme = args.theme
+	if args.get("hand", "") == "left":
+		S.hand = "hand_left"
 	if args.get("table", "") in TABLES:
 		S.table = args.table
 	_apply_theme()
@@ -310,14 +312,18 @@ func _clear(node: Node) -> void:
 
 
 func _safe_bottom() -> float:
-	# ... and of the home indicator at the bottom.
-	if not OS.has_feature("mobile") or OS.has_feature("web"):
+	# ... and of the home indicator / gesture bar at the bottom: the buttons there must
+	# stay above the strip the system takes swipes from.
+	if OS.has_feature("web"):
+		var v = JavaScriptBridge.eval("(function(){var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;height:env(safe-area-inset-bottom,0px)';document.body.appendChild(d);var h=d.offsetHeight;d.remove();return h*1.0/window.innerHeight;})()", true)
+		return (float(v) if v != null else 0.0) * size.y
+	if not OS.has_feature("mobile"):
 		return 0.0
 	var win = DisplayServer.window_get_size()
 	if win.y <= 0:
 		return 0.0
 	var safe = DisplayServer.get_display_safe_area()
-	return max(0.0, win.y - safe.position.y - safe.size.y) * size.y / win.y * 0.6
+	return max(0.0, win.y - safe.position.y - safe.size.y) * size.y / win.y
 
 
 ## A short pattern of pulses: [milliseconds on, pause in seconds, ...].
@@ -451,7 +457,7 @@ func show_settings() -> void:
 	box.add_child(mk_label(t("settings"), 28, null, true))
 	var defs = [["ui_lang", Strings.LANGS], ["word_lang", ["same"] + Strings.LANGS], ["move_limit", [false, true]],
 		["timer", [false, true]], ["emoji", [true, false]], ["sound", [true, false]], ["vibro", [true, false]],
-		["theme", ["auto", "light", "dark"]], ["table", ["auto"] + TABLES]]
+		["theme", ["auto", "light", "dark"]], ["table", ["auto"] + TABLES], ["hand", ["hand_right", "hand_left"]]]
 	for d in defs:
 		var key = d[0]
 		var opts = d[1]
@@ -522,6 +528,7 @@ func start_level(n: int) -> void:
 
 	board = Board.new()
 	board.th = gth
+	board.left_hand = S.hand == "hand_left"
 	board.font = font
 	board.bold = bold
 	board.set_anchors_preset(Control.PRESET_FULL_RECT)
